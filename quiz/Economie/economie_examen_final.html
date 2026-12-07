@@ -1,0 +1,1096 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Économie — Examen final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--pan:#fbf9f4;--ink:#1c1b19;--mut:#6b665c;--line:#d9d2c3;--red:#c23a22;--ok:#2f7a3a;--no:#b3261e;--hl:#f0e3b8;--a:var(--red);--b:var(--ink)}
+@media(prefers-color-scheme:dark){:root{--paper:#181713;--pan:#211f1a;--ink:#ece6d8;--mut:#a39d8f;--line:#38342c;--hl:#4a4024;--ok:#5fae6a;--no:#e26a5c}
+ .card h2[style],.tag,td:first-child{filter:brightness(1.7) saturate(.8)}}
+*{box-sizing:border-box}
+body{font:15.5px/1.55 "IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0;padding:0 16px 40px}
+.wrap{max-width:860px;margin:auto}
+header{padding:28px 0 14px;border-bottom:1px solid var(--ink)}
+header .k{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+header h1{font:600 2.1em/1.1 Newsreader,serif;margin:.15em 0 .2em}
+header p{color:var(--mut);margin:0}
+nav{display:flex;overflow-x:auto;position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--line);margin-bottom:18px;counter-reset:t;scrollbar-width:none}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:12px 12px 10px;cursor:pointer;font:500 14px "IBM Plex Sans",sans-serif;margin:0;white-space:nowrap;border-radius:0}
+nav button::before{counter-increment:t;content:"0" counter(t) " ";font:500 11px "IBM Plex Mono",monospace;color:var(--mut)}
+nav button.on{color:var(--ink);border-bottom-color:var(--red)}
+nav button.on::before{color:var(--red)}
+.card{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--a);border-radius:3px;padding:20px 22px;margin-bottom:14px}
+h2{font:600 1.45em/1.2 Newsreader,serif;margin:.1em 0 .6em}
+h3{font:600 1.12em Newsreader,serif;margin:1.3em 0 .45em;padding-bottom:3px;border-bottom:1px solid var(--line)}
+button{font:600 14.5px "IBM Plex Sans",sans-serif;padding:9px 15px;border:0;border-radius:3px;cursor:pointer;margin:6px 6px 0 0}
+.p{background:var(--ink);color:var(--paper)}.p:hover{background:var(--red);color:#fff}
+.s{background:transparent;color:var(--ink);border:1px solid var(--line)}.s:hover{border-color:var(--ink)}
+input{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:11px 12px;border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink)}
+input:focus{outline:none;border-bottom-color:var(--a)}
+.fb{margin-top:12px;padding:11px 14px;border-radius:2px}.ok{background:color-mix(in srgb,var(--ok) 11%,transparent);border-left:3px solid var(--ok)}.no{background:color-mix(in srgb,var(--no) 9%,transparent);border-left:3px solid var(--no)}
+.tip{margin-top:9px;padding:9px 12px;background:var(--paper);border:1px dashed var(--line);font-size:.93em}
+.mut{color:var(--mut);font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.chip{border:1px solid var(--a);background:transparent;color:var(--ink);border-radius:2px;padding:6px 11px;margin:0;font-weight:500;font-size:.88em}
+.chip.on{background:var(--a);color:#fff}
+.tag{display:inline-block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--a);border:1px solid currentColor;padding:2px 7px;border-radius:2px}
+.big{font:500 1.18em/1.4 Newsreader,serif;margin:.6em 0 .5em}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:7px;margin-top:10px}
+.opts button,.duel button{margin:0;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-align:left;font-weight:500}
+.opts button{border-left:3px solid var(--a)}
+.opts button:hover,.duel button:hover{border-color:var(--ink)}
+.good{background:color-mix(in srgb,var(--ok) 16%,var(--paper))!important;border-color:var(--ok)!important}.bad{background:color-mix(in srgb,var(--no) 14%,var(--paper))!important;border-color:var(--no)!important}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.duel button{padding:16px 12px;font-size:1.02em;text-align:center}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font:500 12px "IBM Plex Mono",monospace;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}.stat b{color:var(--ink)}
+.bar{height:3px;background:var(--line);margin:6px 0 14px}.bar div{height:100%;background:var(--a);transition:.3s}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border:1px solid var(--line);border-left:3px solid var(--a);border-radius:2px;padding:9px 11px;cursor:pointer;background:var(--paper);font-size:.93em;user-select:none;margin-bottom:7px}
+.tile.sel{background:var(--hl);border-color:var(--ink)}
+.tile.done{border-color:var(--ok);opacity:.45;cursor:default}
+ol li,ul li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.93em;margin:6px 0}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+td:first-child{font-weight:600;color:var(--a);width:30%}
+.leg{display:flex;flex-wrap:wrap;gap:6px}.leg span{color:#fff;border-radius:2px;padding:3px 9px;font:500 11.5px "IBM Plex Mono",monospace}
+.warn{background:var(--hl);border-left:3px solid #b8860b;padding:9px 12px;margin:10px 0;font-size:.93em}
+.g{font:500 11px "IBM Plex Mono",monospace;color:#8a5d00;background:var(--hl);padding:0 4px;border-radius:2px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.g{color:#f0c86a}}
+ul.err li{margin:7px 0}
+.steps{font:13.5px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;margin-top:7px}
+.form{border:1px solid var(--line);background:var(--paper);padding:8px 12px;margin:6px 0;font:14px "IBM Plex Mono",monospace}
+table.st{font:13.5px/1.5 "IBM Plex Mono",monospace;max-width:520px;border:1px solid var(--line);background:var(--paper)}
+.st td{padding:3px 10px;border:0;width:auto!important;color:var(--ink)!important;font-weight:400;filter:none!important}.st td:last-child{text-align:right;white-space:nowrap}.st tr.h td{font-weight:600;text-align:center;border-bottom:1px solid var(--ink)}.st tr.t td{border-top:1px solid var(--ink);font-weight:600}.st tr.s td{font-weight:600;padding-top:8px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.flow span{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.9em}.flow i{color:var(--mut);font-style:normal}
+.ex{display:inline-block;vertical-align:middle;font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);padding:2px 7px;border-radius:2px;margin-left:4px}
+@media print{
+ :root{--paper:#fff;--pan:#fff;--ink:#1c1b19;--mut:#555;--line:#ccc;--hl:#f3ead0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font-size:11pt;padding:0;background:#fff}
+ nav,.noprint,section:not(#v-fiche){display:none!important}
+ #v-fiche{display:block!important}
+ header{padding:0 0 8px}
+ .card{border:0;border-left:3px solid var(--a);padding:8px 0 4px 12px;margin:0 0 10px}
+ .card h2{break-after:avoid;filter:none!important}
+ h3{break-after:avoid}
+ tr,.form,.flow,.warn,table.st{break-inside:avoid}
+ td:first-child,.tag{filter:none!important}
+ @page{size:letter;margin:14mm 13mm}
+}
+.sim{width:100%;max-width:420px;display:block;margin:10px 0;background:var(--paper);border:1px solid var(--line)}
+.sim text{font:11px "IBM Plex Mono",monospace;fill:var(--mut)}
+.pickrow{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin:7px 0}
+.pickrow b{font-size:.9em}.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{margin:0;padding:7px 11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.88em}
+.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:600px){.pickrow{grid-template-columns:1fr;gap:4px}}
+@media(max-width:600px){.cols,.duel{grid-template-columns:1fr}td:first-child{width:auto}header h1{font-size:1.7em}.card{padding:16px}}
+</style></head><body><div class="wrap">
+<header><div class="k">Économie · examen final (non récapitulatif)</div><h1>Cours 11, 12 et 13</h1><p>DA-OA · rôle de l'État · politique budgétaire · budget et dette · impôts · finances personnelles · monnaie et politique monétaire</p></header>
+<nav id="nav"></nav>
+<section id="v-plan"></section>
+<section id="v-fiche" hidden></section>
+<section id="v-piege" hidden></section>
+<section id="v-assoc" hidden></section>
+<section id="v-cas" hidden></section>
+<section id="v-calc" hidden></section>
+<section id="v-daoa" hidden></section>
+<section id="v-exam" hidden></section>
+<section id="v-quiz" hidden></section>
+</div>
+<script>
+
+const COL_B={cyc:"#b23a24",da:"#2b4c7e",oa:"#4f7a2a",eq:"#a86d12",eco:"#6b4a2b"};
+const COLN_B={cyc:"Cycles économiques",da:"Demande agrégée",oa:"Offre agrégée",eq:"Équilibre & PIB potentiel",eco:"Écoles de pensée"};
+
+const PG_B=[
+["Portrait de la situation de l'économie à un moment donné","Conjoncture économique","Cycle économique","Conjoncture = portrait momentané. Cycle = variation dans le temps.","cyc"],
+["Fluctuations périodiques mais irrégulières du PIB réel dans le temps","Cycle économique","Conjoncture économique","Cycle = variation dans le temps.","cyc"],
+["Phase où le PIB et l'emploi augmentent","Expansion","Récession","Expansion = ça monte.","cyc"],
+["Phase où le PIB et l'emploi diminuent","Récession","Expansion","Récession = ça baisse.","cyc"],
+["Point qui sépare la fin d'une expansion et le début d'une récession","Sommet","Creux","En haut de la courbe = sommet.","cyc"],
+["Point qui sépare la fin d'une récession et le début d'une expansion","Creux","Sommet","En bas de la courbe = creux.","cyc"],
+["Part du creux jusqu'au niveau du sommet précédent","Reprise","Expansion","La reprise = le début de l'expansion, jusqu'au niveau de l'ancien sommet.","cyc"],
+["Le sommet et le creux sont des…","Points de retournement","Phases","2 phases (expansion, récession) + 2 points de retournement (sommet, creux).","cyc"],
+["Les cycles économiques sont…","Périodiques mais irréguliers","Réguliers et prévisibles","Ils reviennent, mais pas à intervalles fixes.","cyc"],
+
+["Le niveau des prix augmente : la quantité demandée de PIB réel baisse","Déplacement SUR la courbe DA","Déplacement DE la courbe DA","Variation du niveau des prix = mouvement le long de la courbe.","da"],
+["Les ménages dépensent plus parce que leurs revenus augmentent","Déplacement DE la courbe DA","Déplacement SUR la courbe DA","Un facteur autre que le prix = toute la courbe bouge.","da"],
+["Axe vertical du graphique DA-OA","Niveau des prix (IIP)","PIB réel","Vertical = niveau des prix. Horizontal = PIB réel.","da"],
+["Axe horizontal du graphique DA-OA","PIB réel","Niveau des prix","Horizontal = PIB réel.","da"],
+["Pente de la courbe DA","Négative (descend)","Positive (monte)","Prix ↑ → quantité demandée ↓.","da"],
+["Hausse des taux d'intérêt","DA à gauche","DA à droite","Emprunter coûte plus cher → C et I ↓.","da"],
+["Baisse des impôts sur le revenu des ménages","DA à droite","DA à gauche","Plus de revenu disponible → C ↑.","da"],
+["Récession chez nos partenaires commerciaux","DA à gauche","DA à droite","Leur revenu réel ↓ → ils achètent moins → XN ↓.","da"],
+["Le gouvernement construit des routes et des écoles","G augmente","I augmente","Investissements PUBLICS = G (pas I, qui est privé).","da"],
+["Une entreprise privée achète de la machinerie","I augmente","G augmente","Investissement privé brut = I.","da"],
+["Les entreprises prévoient de gros profits l'an prochain","I augmente","C augmente","Profits anticipés = facteur de l'investissement.","da"],
+["Le revenu réel des autres pays augmente","XN augmente","C augmente","Le revenu étranger influence les exportations nettes.","da"],
+["Le taux de change est un facteur de…","Exportations nettes (XN)","Consommation (C)","XN : revenu réel des autres pays + taux de change.","da"],
+["La richesse (épargne, dettes) est un facteur de…","Consommation (C)","Investissement (I)","C : revenu, richesse, attentes, taux d'intérêt, impôts.","da"],
+["Les dépenses dans DA = Cp + Ip + Gp + XNp sont…","Planifiées","Réalisées","La DA = des intentions de dépenses (p = planifiées).","da"],
+
+["Pente de la courbe OA","Positive (monte)","Négative (descend)","Prix ↑ → plus de profits → on produit plus.","oa"],
+["Hausse du prix du pétrole","OA à gauche","DA à droite","Coût de l'énergie ↑ → coûts de production ↑ → OA à gauche.","oa"],
+["Nouvelle technologie qui rend les usines plus efficaces","OA à droite","DA à droite","Productivité du capital ↑ → OA à droite.","oa"],
+["Hausse des salaires (coût pour les entreprises)","OA à gauche","OA à droite","Salaires = coût de production → OA à gauche.","oa"],
+["Le gouvernement impose un tarif sur l'acier importé","OA à gauche","OA à droite","Taxes/tarifs = réglementation qui augmente les coûts.","oa"],
+["Subvention à la production","OA à droite","OA à gauche","Subvention = baisse des coûts → OA à droite.","oa"],
+["Sécheresse qui détruit les récoltes","OA à gauche","DA à gauche","Conditions climatiques = facteur de l'OA.","oa"],
+["Les prix augmentent et les entreprises produisent plus","Déplacement SUR la courbe OA","Déplacement DE la courbe OA","Variation du niveau des prix = le long de la courbe.","oa"],
+["Le climat politique est un facteur de…","Offre agrégée","Demande agrégée","OA : coûts, productivité, réglementation, climat, climat politique.","oa"],
+
+["PIB réel > PIB potentiel","Suremploi","Sous-emploi","Au-delà du potentiel = suremploi → écart inflationniste.","eq"],
+["PIB réel < PIB potentiel","Sous-emploi","Suremploi","Sous le potentiel = sous-emploi → écart déflationniste.","eq"],
+["Chômage observé < chômage naturel","Suremploi","Sous-emploi","Moins de chômage que normal = suremploi.","eq"],
+["Chômage observé > chômage naturel","Sous-emploi","Suremploi","Plus de chômage que normal = sous-emploi.","eq"],
+["Pression à la hausse sur les prix","Écart inflationniste","Écart déflationniste","Suremploi → écart inflationniste.","eq"],
+["Pression à la baisse sur les prix","Écart déflationniste","Écart inflationniste","Sous-emploi → écart déflationniste.","eq"],
+["Relation entre le PIB réel et le taux de chômage","Inverse","Directe","PIB ↑ → chômage ↓.","eq"],
+["Autre nom du PIB potentiel","Offre agrégée à long terme (OALT)","Demande agrégée","PIB potentiel = OALT, ligne verticale.","eq"],
+["À court terme, les 4 facteurs de production sont…","Fixes","Variables","Capacité de production fixe à court terme.","eq"],
+["DA à droite : effet sur les prix","Hausse","Baisse","DA → droite : PIB ↑, prix ↑, chômage ↓.","eq"],
+["OA à droite : effet sur les prix","Baisse","Hausse","OA → droite : PIB ↑, prix ↓, chômage ↓.","eq"],
+["OA à gauche : effet sur le chômage","Hausse","Baisse","OA → gauche : PIB ↓, prix ↑, chômage ↑.","eq"],
+
+["L'économie s'autorégule, les salaires s'ajustent instantanément","École classique","École keynésienne","Classiques = salaires flexibles, laisser-faire.","eco"],
+["Les salaires sont rigides : l'État doit soutenir la demande agrégée","École keynésienne","École classique","Keynes = intervention, agir sur la DA.","eco"],
+["Toute récession ou inflation vient d'une mauvaise politique monétaire","École monétariste","École keynésienne","Friedman = tout est une question de monnaie.","eco"],
+["« À long terme, nous sommes tous morts. »","Keynes","Friedman","Keynes : on ne peut pas attendre que le marché se règle seul.","eco"],
+["« L'inflation est monétaire et n'est que monétaire. »","Friedman","Adam Smith","Friedman = monétariste.","eco"],
+["Le boucher, le brasseur et le boulanger (intérêt personnel)","Adam Smith","Keynes","Smith = classique.","eco"],
+["Salaires rigides à court terme, ET rôle minimal de l'État","École monétariste","École classique","Rigides comme les keynésiens, État minimal comme les classiques.","eco"],
+["David Ricardo et John Stuart Mill","École classique","École monétariste","Classiques : Smith, Ricardo, Mill.","eco"],
+["Laisser-faire et liberté des échanges","École classique","École keynésienne","Keynes prône la FIN du laisser-faire.","eco"],
+["Selon les classiques, la courbe qui se déplace rapidement pour revenir au plein-emploi","OA","DA","Ajustement des salaires → coûts de production → OA.","eco"],
+["Selon les keynésiens, la courbe sur laquelle il faut agir","DA","OA","OA fixe à court terme → on agit sur la DA.","eco"]
+];
+
+const AS_B={
+"Le cycle économique":{c:"cyc",p:[["Expansion","PIB et emploi augmentent"],["Récession","PIB et emploi diminuent"],["Sommet","Fin d'une expansion, début d'une récession"],["Creux","Fin d'une récession, début d'une expansion"],["Reprise","Du creux jusqu'au niveau du sommet précédent"],["Conjoncture","Portrait à un moment donné"],["Cycle économique","Variation du PIB réel dans le temps"]]},
+"Demande agrégée":{c:"da",p:[["DA","Somme des dépenses prévues à chaque niveau de prix"],["DA = ","Cp + Ip + Gp + XNp"],["Sur la courbe","Le niveau des prix varie"],["De la courbe","Un autre facteur fait varier les dépenses"],["Ceteris paribus","Toutes choses étant égales par ailleurs"],["Pente de la DA","Négative"]]},
+"Facteurs de la DA":{c:"da",p:[["Consommation (C)","Revenu, richesse, attentes, taux d'intérêt, impôts"],["Investissement (I)","Taux d'intérêt, profits anticipés, impôt sur les profits"],["Dépenses publiques (G)","B&S courants, investissements publics"],["Exportations nettes (XN)","Revenu réel étranger, taux de change"]]},
+"Facteurs de l'OA":{c:"oa",p:[["Coûts de production","Salaires, matériaux, énergie"],["Productivité","Du travail et du capital (technologie)"],["Réglementation","Taxes, tarifs, subventions"],["Autres facteurs","Conditions climatiques, climat politique"],["OA","B&S que les entreprises veulent produire à chaque prix"],["Pente de l'OA","Positive (plus de profits)"]]},
+"Équilibres":{c:"eq",p:[["Plein-emploi","PIB réel = PIB potentiel"],["Suremploi","PIB réel > PIB potentiel"],["Sous-emploi","PIB réel < PIB potentiel"],["Écart inflationniste","Pression à la hausse sur les prix"],["Écart déflationniste","Pression à la baisse sur les prix"],["PIB potentiel","Plein-emploi sans poussée inflationniste"],["4 facteurs de production","Terre, travail, capital, technologie"]]},
+"Effets des déplacements":{c:"eq",p:[["DA → droite","PIB ↑ · prix ↑ · chômage ↓"],["DA → gauche","PIB ↓ · prix ↓ · chômage ↑"],["OA → droite","PIB ↑ · prix ↓ · chômage ↓"],["OA → gauche","PIB ↓ · prix ↑ · chômage ↑"]]},
+"Écoles de pensée":{c:"eco",p:[["Classique","Autorégulation, salaires flexibles, laisser-faire"],["Keynésienne","Salaires rigides, intervention sur la DA"],["Monétariste","Croissance constante de la monnaie"],["Adam Smith","Boucher, brasseur, boulanger"],["Keynes","« À long terme, nous sommes tous morts »"],["Friedman","« L'inflation est monétaire et n'est que monétaire »"]]}
+};
+
+const CAS_B={
+"Quelle phase ou quel point du cycle?":{c:"cyc",o:["Expansion","Sommet","Récession","Creux","Reprise"],q:[
+["Le PIB réel augmente depuis 3 ans et le chômage baisse.","Expansion"],["Les entreprises embauchent et produisent de plus en plus.","Expansion"],
+["L'économie atteint son niveau le plus haut avant de commencer à ralentir.","Sommet"],["Dernier moment de croissance avant que le PIB commence à baisser.","Sommet"],
+["Le PIB réel baisse pendant plusieurs trimestres et les mises à pied augmentent.","Récession"],["L'emploi diminue et la production recule.","Récession"],
+["Le PIB a fini de baisser et va recommencer à monter.","Creux"],["Le point le plus bas de l'activité économique.","Creux"],
+["L'économie remonte après le creux, mais n'a pas encore retrouvé le niveau du dernier sommet.","Reprise"],["Début de l'expansion, avant de rattraper le niveau d'avant la récession.","Reprise"]]},
+"Conjoncture ou cycle?":{c:"cyc",o:["Conjoncture économique","Cycle économique"],q:[
+["Un rapport décrit la situation de l'économie québécoise ce mois-ci.","Conjoncture économique"],["On analyse l'état actuel de l'emploi et des prix à court terme.","Conjoncture économique"],
+["On étudie les hauts et les bas du PIB réel de 1990 à 2025.","Cycle économique"],["Les périodes de croissance et de récession se succèdent à intervalles irréguliers.","Cycle économique"]]},
+"Quel poste de dépense change?":{c:"da",o:["Consommation (C)","Investissement (I)","Dépenses publiques (G)","Exportations nettes (XN)"],q:[
+["Les ménages reçoivent une hausse de salaire et magasinent plus.","Consommation (C)"],["La Bourse monte : les ménages se sentent plus riches et dépensent plus.","Consommation (C)"],["Les ménages s'attendent à perdre leur emploi et dépensent moins.","Consommation (C)"],["Baisse des impôts sur le revenu des particuliers.","Consommation (C)"],["Les ménages sont très endettés et coupent leurs dépenses.","Consommation (C)"],
+["Une entreprise construit une nouvelle usine.","Investissement (I)"],["Les entreprises prévoient des profits plus faibles et reportent leurs achats d'équipement.","Investissement (I)"],["Hausse de l'impôt sur les profits des entreprises.","Investissement (I)"],
+["Québec augmente le budget des hôpitaux.","Dépenses publiques (G)"],["Le gouvernement construit un nouveau pont.","Dépenses publiques (G)"],["Ottawa coupe dans le fonctionnement des ministères.","Dépenses publiques (G)"],["La ville aménage de nouveaux parcs.","Dépenses publiques (G)"],
+["Les États-Unis entrent en récession.","Exportations nettes (XN)"],["Le dollar canadien baisse par rapport au dollar américain.","Exportations nettes (XN)"],["L'économie européenne est en forte croissance.","Exportations nettes (XN)"],["Le dollar canadien s'apprécie fortement.","Exportations nettes (XN)"]]},
+"Quel facteur de l'OA?":{c:"oa",o:["Coûts de production","Productivité","Réglementation gouvernementale","Autres facteurs (climat)"],q:[
+["Le prix de l'électricité augmente pour les usines.","Coûts de production"],["Les salaires augmentent dans le secteur manufacturier.","Coûts de production"],["Le prix du bois d'œuvre explose.","Coûts de production"],
+["Des robots permettent de produire deux fois plus vite.","Productivité"],["Les travailleurs sont mieux formés et plus efficaces.","Productivité"],["Une nouvelle technologie améliore les machines.","Productivité"],
+["Le gouvernement impose un tarif sur les matériaux importés.","Réglementation gouvernementale"],["Une subvention réduit les coûts des producteurs.","Réglementation gouvernementale"],["Une nouvelle norme environnementale coûteuse est imposée.","Réglementation gouvernementale"],
+["Un verglas majeur paralyse la production.","Autres facteurs (climat)"],["Une instabilité politique fait fuir les entreprises.","Autres facteurs (climat)"],["Une sécheresse réduit les récoltes.","Autres facteurs (climat)"]]},
+"Sur la courbe ou de la courbe?":{c:"da",o:["Déplacement SUR la courbe","Déplacement DE la courbe"],q:[
+["Le niveau général des prix augmente; la quantité demandée de PIB réel baisse.","Déplacement SUR la courbe"],["Le niveau des prix baisse; les entreprises produisent moins.","Déplacement SUR la courbe"],["Les prix montent, la quantité offerte de PIB réel augmente.","Déplacement SUR la courbe"],
+["Les taux d'intérêt baissent.","Déplacement DE la courbe"],["Le prix du pétrole augmente.","Déplacement DE la courbe"],["Le gouvernement augmente ses dépenses en éducation.","Déplacement DE la courbe"],["Une nouvelle technologie augmente la productivité.","Déplacement DE la courbe"]]},
+"Quel type d'équilibre?":{c:"eq",o:["Plein-emploi","Suremploi","Sous-emploi"],q:[
+["PIB réel = 1 000 G$, PIB potentiel = 1 000 G$.","Plein-emploi"],["Le chômage observé est égal au taux de chômage naturel.","Plein-emploi"],["Aucune pression sur le niveau des prix.","Plein-emploi"],
+["PIB réel = 1 050 G$, PIB potentiel = 1 000 G$.","Suremploi"],["Le chômage observé (4 %) est sous le taux naturel (6 %).","Suremploi"],["On observe un écart inflationniste.","Suremploi"],["L'économie produit plus que sa capacité normale et les prix montent.","Suremploi"],
+["PIB réel = 950 G$, PIB potentiel = 1 000 G$.","Sous-emploi"],["Le chômage observé (9 %) dépasse le taux naturel (6 %).","Sous-emploi"],["On observe un écart déflationniste.","Sous-emploi"],["Pression à la baisse sur les prix.","Sous-emploi"]]},
+"Quelle école de pensée?":{c:"eco",o:["Classique","Keynésienne","Monétariste"],q:[
+["Il faut laisser le marché fonctionner, il revient tout seul au plein-emploi.","Classique"],["Les salaires baissent vite quand il y a du chômage, donc pas besoin de l'État.","Classique"],["Liberté des échanges internationaux.","Classique"],["Le PIB réel est toujours égal au PIB potentiel.","Classique"],
+["En récession, le gouvernement doit dépenser plus pour relancer la demande.","Keynésienne"],["Les salaires sont rigides, donc le chômage peut durer longtemps.","Keynésienne"],["Il faut utiliser la politique budgétaire et monétaire pour atteindre le plein-emploi.","Keynésienne"],["On ne peut pas attendre le long terme.","Keynésienne"],
+["La banque centrale doit faire croître la monnaie à un taux constant.","Monétariste"],["Stimuler la demande sans arrêt ne crée que de l'inflation.","Monétariste"],["Cette récession est causée par une mauvaise politique monétaire.","Monétariste"],["Salaires rigides à court terme, mais l'État doit rester minimal.","Monétariste"]]}
+};
+
+/* Modèle DA-OA : [événement, DA (+1 droite / -1 gauche / 0), OA, explication] */
+const EV_B=[
+["La Banque du Canada baisse fortement les taux d'intérêt.",1,0,"Emprunter coûte moins cher → <b>C</b> et <b>I</b> augmentent → DA à droite."],
+["La Banque du Canada hausse les taux d'intérêt.",-1,0,"Emprunter coûte plus cher → <b>C</b> et <b>I</b> diminuent → DA à gauche."],
+["Le gouvernement lance un grand programme de construction de routes et d'écoles.",1,0,"Investissements publics → <b>G</b> augmente → DA à droite."],
+["Le gouvernement coupe dans les dépenses en santé et en éducation.",-1,0,"<b>G</b> diminue → DA à gauche."],
+["Baisse des impôts sur le revenu des particuliers.",1,0,"Revenu disponible ↑ → <b>C</b> augmente → DA à droite."],
+["Hausse de l'impôt sur les profits des entreprises.",-1,0,"Moins de profits après impôt → <b>I</b> diminue → DA à gauche."],
+["Les États-Unis, notre principal client, tombent en récession.",-1,0,"Revenu réel étranger ↓ → ils achètent moins → <b>XN</b> diminue → DA à gauche."],
+["Le dollar canadien se déprécie face au dollar américain.",1,0,"Nos produits deviennent moins chers à l'étranger → <b>XN</b> augmente → DA à droite."],
+["Le dollar canadien s'apprécie fortement.",-1,0,"Nos produits deviennent plus chers à l'étranger → <b>XN</b> diminue → DA à gauche."],
+["Forte croissance économique en Europe et en Asie.",1,0,"Revenu réel étranger ↑ → <b>XN</b> augmente → DA à droite."],
+["La Bourse grimpe : les ménages se sentent plus riches.",1,0,"Richesse ↑ → <b>C</b> augmente → DA à droite."],
+["Les ménages craignent de perdre leur emploi et s'attendent à une baisse de revenus.",-1,0,"Attentes pessimistes → <b>C</b> diminue → DA à gauche."],
+["Les entreprises sont très optimistes et prévoient de gros profits.",1,0,"Profits anticipés ↑ → <b>I</b> augmente → DA à droite."],
+["Les ménages sont lourdement endettés et coupent leurs dépenses.",-1,0,"Richesse (dettes) → <b>C</b> diminue → DA à gauche."],
+["Le prix du pétrole double.",0,-1,"Coût de l'énergie ↑ → coûts de production ↑ → OA à gauche."],
+["Le prix du pétrole chute.",0,1,"Coût de l'énergie ↓ → coûts de production ↓ → OA à droite."],
+["Une nouvelle technologie augmente beaucoup la productivité des usines.",0,1,"Productivité du capital ↑ → OA à droite."],
+["Les travailleurs reçoivent une meilleure formation et deviennent plus productifs.",0,1,"Productivité du travail ↑ → OA à droite."],
+["Les salaires augmentent fortement dans toutes les industries.",0,-1,"Salaires = coût de production ↑ → OA à gauche."],
+["Le gouvernement impose des tarifs sur les matériaux importés utilisés par les entreprises.",0,-1,"Réglementation : tarifs → coûts ↑ → OA à gauche."],
+["Le gouvernement accorde des subventions aux producteurs.",0,1,"Réglementation : subventions → coûts ↓ → OA à droite."],
+["Une sécheresse majeure détruit une grande partie des récoltes.",0,-1,"Conditions climatiques → production ↓ → OA à gauche."],
+["Une crise politique grave crée beaucoup d'instabilité.",0,-1,"Climat politique → OA à gauche."],
+["Le prix des matériaux de construction (bois, acier) explose.",0,-1,"Coût des matériaux ↑ → OA à gauche."],
+["Baisse des taux d'intérêt ET, en même temps, nouvelle technologie qui augmente la productivité.",1,1,"Taux ↓ → C et I ↑ → DA à droite. Technologie → OA à droite. PIB ↑ sûrement; les prix : <b>indéterminé</b> (DA les monte, OA les baisse)."],
+["Récession aux États-Unis ET hausse du prix du pétrole.",-1,-1,"XN ↓ → DA à gauche. Énergie ↑ → OA à gauche. PIB ↓ sûrement; les prix : <b>indéterminé</b>."],
+["Le gouvernement augmente ses dépenses ET les salaires montent partout.",1,-1,"G ↑ → DA à droite. Salaires ↑ → OA à gauche. Prix ↑ sûrement; PIB : <b>indéterminé</b>."],
+["Hausse des taux d'intérêt ET baisse du prix du pétrole.",-1,1,"Taux ↑ → DA à gauche. Énergie ↓ → OA à droite. Prix ↓ sûrement; PIB : <b>indéterminé</b>."]
+];
+
+const TRUC_B={
+cyc:"<b>Conjoncture</b> = portrait à un moment · <b>cycle</b> = variation dans le temps (périodique mais irrégulière). 2 phases (<b>expansion</b>, <b>récession</b>) + 2 points (<b>sommet</b>, <b>creux</b>). <b>Reprise</b> = du creux jusqu'au niveau de l'ancien sommet.",
+da:"DA = <b>Cp + Ip + Gp + XNp</b>. Prix bouge → <b>SUR</b> la courbe; autre facteur → <b>DE</b> la courbe. C : revenu, richesse, attentes, taux, impôts · I : taux, profits anticipés, impôt sur profits · G : B&S courants, investissements publics · XN : revenu étranger, taux de change.",
+oa:"OA monte (prix ↑ = profits ↑). Facteurs : <b>coûts</b> (salaires, matériaux, énergie) · <b>productivité</b> (travail, capital/techno) · <b>réglementation</b> (taxes/tarifs ←, subventions →) · <b>climat</b> et climat politique.",
+eq:"DA→ : PIB↑ prix↑ chômage↓ · OA→ : PIB↑ prix↓ chômage↓. <b>Suremploi</b> : PIB > potentiel, écart <b>inflationniste</b> · <b>Sous-emploi</b> : PIB < potentiel, écart <b>déflationniste</b>. PIB réel et chômage : relation <b>inverse</b>.",
+eco:"<b>Classique</b> (Smith, Ricardo, Mill) : autorégulation, salaires flexibles, laisser-faire. <b>Keynésienne</b> (Keynes) : salaires rigides, l'État agit sur la DA. <b>Monétariste</b> (Friedman) : monnaie à croissance constante, rigides à CT + État minimal."
+};
+
+const Q_B=[
+["cyc","Définis la conjoncture économique.",[["situation","portrait","etude"],["momentan","court terme","moment"]],"L'étude de la situation momentanée d'une économie et de son évolution à court terme (un portrait à un moment donné)"],
+["cyc","Définis les cycles économiques.",[["fluctuation","variation"],["irreguli","periodiq","temps"]],"Des fluctuations périodiques, mais irrégulières, de l'activité économique (du PIB réel) dans le temps"],
+["cyc","Quelle variable mesure l'activité économique dans un cycle?",[["pib reel","reel"]],"Le PIB réel"],
+["cyc","Nomme les 2 phases d'un cycle économique.",[["expansion"],["recession"]],"L'expansion et la récession"],
+["cyc","Nomme les 2 points de retournement d'un cycle.",[["sommet"],["creux"]],"Le sommet et le creux"],
+["cyc","Qu'est-ce que l'expansion?",[["pib","production","activit"],["augment","hausse","monte"]],"La phase durant laquelle le PIB et l'emploi augmentent"],
+["cyc","Qu'est-ce que la récession?",[["pib","production","activit"],["diminu","baisse"]],"La phase durant laquelle le PIB et l'emploi diminuent"],
+["cyc","Qu'est-ce que le sommet?",[["fin"],["expansion"],["recession"]],"Le point qui sépare la fin d'une expansion et le début d'une récession"],
+["cyc","Qu'est-ce que le creux?",[["fin"],["recession"],["expansion"]],"Le point qui sépare la fin d'une récession et le début d'une expansion"],
+["cyc","Qu'est-ce que la reprise?",[["creux"],["sommet"]],"La partie de l'expansion qui part du creux et dure jusqu'au retour au niveau du sommet précédent"],
+
+["da","Définis la demande agrégée.",{n:2,k:[["relation","somme"],["quantite demandee","depense"],["niveau des prix","chaque niveau","prix"]]},"La relation entre la quantité demandée de PIB réel et le niveau des prix, ceteris paribus (la somme des dépenses prévues à chaque niveau de prix)"],
+["da","Que veut dire « ceteris paribus »?",[["toute","autre"],["egal","constant","pareil","change pas"]],"Toutes choses étant égales par ailleurs (les autres facteurs ne changent pas)"],
+["da","Donne l'équation de la demande agrégée.",[["=c","cp","consomm"],["=i","ip","invest"],["=g","gp","public","gouvern"],["xn","export"]],"DA = Cp + Ip + Gp + XNp (dépenses planifiées)"],
+["da","Que veut dire le « p » dans DA = Cp + Ip + Gp + XNp?",[["planifi","prevu","intention"]],"Planifiées : la DA représente des dépenses prévues"],
+["da","Nomme les 4 types de dépenses.",[["consomm"],["invest"],["public","administration","gouvern"],["export"]],"Consommation (C), investissement privé brut (I), administrations publiques (G), exportations nettes (XN)"],
+["da","Qu'est-ce qui cause un déplacement SUR la courbe DA?",[["niveau des prix","prix"]],"Une variation du niveau des prix (qui change la quantité demandée de PIB réel)"],
+["da","Qu'est-ce qui cause un déplacement DE la courbe DA?",[["autre","facteur","depense","intention"]],"Un facteur autre que le niveau des prix qui fait varier les intentions de dépenses (C, I, G, XN)"],
+["da","Quelle est la pente de la courbe DA?",[["negativ","descend","decroiss","baisse"]],"Négative : elle descend"],
+["da","Nomme 4 facteurs qui font varier la consommation.",{n:4,k:[["revenu"],["richesse","epargne","dette"],["attente"],["interet"],["impot"]]},"Le revenu, la richesse (épargne, dettes), les attentes, les taux d'intérêt, les impôts"],
+["da","Nomme 3 facteurs qui font varier l'investissement des entreprises.",[["interet"],["profit"],["impot","subvention"]],"Les taux d'intérêt, les profits anticipés, l'impôt sur les profits des entreprises"],
+["da","Par quels 2 moyens le gouvernement influence-t-il l'économie?",[["depense"],["revenu","impot","taxe"]],"Par ses dépenses et/ou ses revenus"],
+["da","Nomme les 2 types de dépenses publiques (G).",[["bien","service","courant","sante","education"],["investiss","route","parc","ecole"]],"Les dépenses en B&S courants (santé, éducation, ministères) et les investissements publics (routes, parcs, écoles)"],
+["da","Nomme les 2 facteurs qui font varier les exportations nettes.",[["revenu","autres pays","etranger"],["change"]],"Le revenu intérieur réel des autres pays et le taux de change"],
+["da","Une hausse des taux d'intérêt déplace la DA de quel côté? Pourquoi?",[["gauche","diminu","baisse"],["consomm","invest","emprunt"]],"Vers la gauche : emprunter coûte plus cher, donc C et I diminuent"],
+["da","Une récession aux États-Unis déplace la DA de quel côté? Quel poste?",[["gauche","diminu","baisse"],["export","xn"]],"Vers la gauche, par une baisse des exportations nettes (XN)"],
+["da","Un gouvernement qui construit des routes fait varier quel poste de dépense?",[["=g","public","gouvern"]],"Les dépenses publiques (G), par les investissements publics"],
+
+["oa","Définis l'offre agrégée.",[["somme","quantite","bien","production"],["produire","entreprise","offre"]],"La somme des B&S que les entreprises ont l'intention de produire à chaque niveau de prix"],
+["oa","Pourquoi la courbe OA a-t-elle une pente positive?",[["profit"]],"Des prix plus élevés entraînent plus de profits, donc les entreprises veulent produire plus"],
+["oa","Nomme les 4 catégories de facteurs qui déplacent l'OA.",{n:4,k:[["cout"],["productiv"],["reglement","gouvern","taxe","subvention"],["climat","autre"]]},"Les coûts de production, la productivité, la réglementation gouvernementale, les autres facteurs (climat, climat politique)"],
+["oa","Nomme 3 coûts de production qui déplacent l'OA.",[["salaire"],["materi"],["energie","petrole"]],"Les salaires, le coût des matériaux, le coût de l'énergie"],
+["oa","Nomme les 2 types de productivité.",[["travail"],["capital","technolog"]],"La productivité du travail et la productivité du capital (technologie)"],
+["oa","Donne 2 exemples de réglementation gouvernementale qui déplacent l'OA.",{n:2,k:[["taxe","tarif"],["subvention"],["norme","reglement"]]},"Les taxes ou tarifs, les subventions, les autres réglementations"],
+["oa","Nomme les 2 « autres facteurs » qui déplacent l'OA.",[["climatiq","meteo"],["politiq"]],"Les conditions climatiques et le climat politique"],
+["oa","Une hausse du prix du pétrole déplace l'OA de quel côté?",[["gauche","diminu","baisse"]],"Vers la gauche (coûts de production ↑)"],
+["oa","Une amélioration technologique déplace l'OA de quel côté?",[["droite","augment","hausse"]],"Vers la droite (productivité ↑)"],
+
+["eq","Que permet de déterminer le modèle DA-OA?",[["equilibre"],["pib"],["prix"]],"Le point d'équilibre entre le PIB réel et le niveau des prix (IIP)"],
+["eq","Quelle relation existe entre le PIB réel et le taux de chômage?",[["invers"]],"Une relation inverse"],
+["eq","Nomme les 4 étapes pour analyser l'impact d'un événement avec le modèle DA-OA.",{n:3,k:[["initial","graphique"],["demande","=da"],["offre","=oa"],["final","conclu"]]},"1) Situation initiale (graphique) 2) l'événement affecte-t-il la DA? 3) affecte-t-il l'OA? 4) équilibre final et conclusions sur le PIB, le chômage et l'inflation"],
+["eq","À l'étape 2, qu'est-ce qu'il faut absolument mentionner?",[["poste","depense","=c","=i","=g","xn"]],"Le ou les postes de dépense en cause (C, I, G ou XN)"],
+["eq","De quoi dépend la capacité de production d'une économie?",{n:3,k:[["terre"],["travail"],["capital"],["technolog"]]},"Des 4 facteurs de production : terre, travail, capital, technologie (fixes à court terme)"],
+["eq","Définis le PIB potentiel.",[["plein-emploi","plein emploi"],["!inflation"]],"Le niveau de production que peut soutenir une économie au plein-emploi sans provoquer de poussée inflationniste"],
+["eq","Quel est l'autre nom du PIB potentiel?",[["long terme","oalt"]],"L'offre agrégée à long terme (OALT)"],
+["eq","Nomme les 3 types d'équilibre macroéconomique.",[["plein"],["suremploi","sur-emploi"],["sous-emploi","sous emploi"]],"Plein-emploi, suremploi, sous-emploi"],
+["eq","Décris l'équilibre de plein-emploi.",[["pib reel","egal","="],["potentiel","naturel"]],"PIB réel = PIB potentiel, chômage observé = chômage naturel, aucune pression sur les prix"],
+["eq","Décris l'équilibre de suremploi.",[["superieur","plus","plus grand",">"],["!inflation","hausse"]],"PIB réel > PIB potentiel, chômage observé < naturel, pression à la hausse sur les prix (écart inflationniste)"],
+["eq","Décris l'équilibre de sous-emploi.",[["inferieur","moins","plus petit","<"],["!deflation","baisse"]],"PIB réel < PIB potentiel, chômage observé > naturel, pression à la baisse sur les prix (écart déflationniste)"],
+["eq","Quel écart correspond au suremploi?",[["!inflation"]],"L'écart inflationniste"],
+["eq","Quel écart correspond au sous-emploi?",[["!deflation"]],"L'écart déflationniste"],
+["eq","Effets d'un déplacement de la DA vers la droite sur le PIB, les prix et le chômage?",[["pib"],["prix"],["chomage"]],"PIB ↑, prix ↑, chômage ↓"],
+["eq","Effets d'un déplacement de l'OA vers la gauche sur le PIB, les prix et le chômage?",[["pib"],["prix"],["chomage"]],"PIB ↓, prix ↑, chômage ↑ (stagflation)"],
+
+["eco","Nomme les 3 grands courants de pensée en macroéconomie.",[["classiq"],["keynes"],["monetar"]],"L'école classique, l'école keynésienne, l'école monétariste"],
+["eco","Quelle est la grande question qui divise les écoles de pensée?",[["etat","gouvern"],["role","interven","stabilis"]],"Quel rôle l'État doit-il jouer dans la stabilisation des cycles économiques?"],
+["eco","Nomme 2 économistes de l'école classique.",{n:2,k:[["smith"],["ricardo"],["mill"]]},"Adam Smith, David Ricardo, John Stuart Mill"],
+["eco","Selon les classiques, comment s'ajustent les salaires?",[["instantan","rapide","vite","flexib"]],"Instantanément (ils sont flexibles), donc l'OA se déplace rapidement"],
+["eco","Que prônent les classiques?",{n:1,k:[["laisser-faire","laisser faire"],["liberte"]]},"La liberté économique, la liberté des échanges et le laisser-faire"],
+["eco","Selon les classiques, comment l'économie revient-elle au plein-emploi?",[["salaire"],["cout","offre","=oa"]],"Le surplus ou la pénurie de main-d'œuvre fait ajuster les salaires, ce qui change les coûts de production et déplace l'OA"],
+["eco","Selon les keynésiens, comment sont les salaires?",[["rigide"]],"Rigides (à court terme)"],
+["eco","Selon les keynésiens, sur quelle courbe faut-il agir et comment?",[["demande","=da"],["budget","monetai","etat","gouvern","interven"]],"Sur la demande agrégée, avec la politique budgétaire et monétaire (intervention de l'État)"],
+["eco","Qui a dit « À long terme, nous sommes tous morts »?",[["keynes"]],"John M. Keynes"],
+["eco","Selon les monétaristes, à quelle condition l'économie s'autorégule-t-elle?",[["monnaie"],["constant"]],"Si le taux de croissance de la monnaie demeure constant"],
+["eco","Selon les monétaristes, qu'entraîne une stimulation persistante de la DA?",[["inflation"]],"Seulement de l'inflation"],
+["eco","Selon les monétaristes, d'où viennent les récessions et l'inflation?",[["politique monetaire","monetaire"]],"D'une politique monétaire inadéquate"],
+["eco","Sur quoi les monétaristes sont-ils d'accord avec les keynésiens? Et avec les classiques?",[["rigide","salaire"],["minimal","etat"]],"Avec les keynésiens : salaires rigides à court terme. Avec les classiques : rôle minimal de l'État"],
+["eco","Qui est associé à l'école monétariste?",[["friedman"]],"Milton Friedman"],
+["eco","Qui a dit « L'inflation est monétaire et n'est que monétaire »?",[["friedman"]],"Milton Friedman"]
+];
+
+
+const PG_N=[
+["Étudie les choix des individus et des entreprises (ex. étudier ou travailler?)","Microéconomie","Macroéconomie","Micro = choix individuels. Macro = effets agrégés (inflation, chômage, production globale).","int"],
+["Étudie l'inflation, le chômage et la production globale d'un pays","Macroéconomie","Microéconomie","Macro = les grands indicateurs, les totaux.","int"],
+["Bien qui sera transformé avant d'être vendu (ex. farine pour le pain)","Bien intermédiaire","Bien final","Intermédiaire = entre dans la fabrication d'un autre bien.","int"],
+["Les ciseaux du coiffeur, le taxi du chauffeur","Bien d'investissement","Bien de consommation","Sert à produire un autre bien ou service = investissement.","int"],
+["Beurre et margarine","Biens substituts","Biens complémentaires","L'un remplace l'autre = substituts.","int"],
+["Automobile et essence","Biens complémentaires","Biens substituts","L'un entraîne la consommation de l'autre = complémentaires.","int"],
+["La demande baisse quand le revenu augmente (ex. Kraft Dinner)","Bien inférieur","Bien normal","Bien inférieur : on en achète moins quand on devient plus riche.","int"],
+["La demande augmente plus que proportionnellement au revenu","Bien supérieur","Bien normal","Bien supérieur = luxe : la demande monte plus vite que le revenu.","int"],
+["Éclairage des rues, défense nationale","Bien public","Bien privé","Non-exclusion + non-rivalité = bien public.","int"],
+["« Plus la scolarité augmente, plus le revenu moyen augmente. »","Énoncé positif","Énoncé normatif","Positif = ce qui EST (vérifiable).","int"],
+["« Le gouvernement devrait baisser les impôts. »","Énoncé normatif","Énoncé positif","Normatif = ce qui DEVRAIT être (jugement de valeur).","int"],
+["Collectivisation, centralisation, planification","Économie planifiée","Économie de marché","Économie de marché = privatisation, décentralisation, lois du marché.","int"],
+["Environ 40 % de l'économie sous contrôle de l'État","Économie mixte","Économie planifiée","Le Canada et le Québec = économie mixte.","int"],
+["Faire payer au pollueur le coût de la pollution qu'il génère","Internalisation","Externalité","Internaliser = principe du pollueur-payeur (taxe, normes, bourse du carbone).","int"],
+["Une usine pollue la rivière d'un village sans le payer","Externalité négative","Internalisation","Effet négatif sur un autre agent sans transaction = externalité négative.","int"],
+["Point situé SUR la CPP","Plein-emploi","Sous-emploi","Sur la courbe = toutes les ressources sont utilisées.","int"],
+["Point situé À L'INTÉRIEUR de la CPP","Sous-emploi","Impossible","Intérieur = possible mais des ressources sont inutilisées.","int"],
+["Point situé À L'EXTÉRIEUR de la CPP","Impossible (inatteignable)","Sous-emploi","À l'extérieur = on n'a pas assez de ressources.","int"],
+["Une nouvelle technologie augmente la production des deux biens","Déplacement de la CPP","Déplacement sur la CPP","Plus de ressources ou de technologie = la courbe se déplace vers l'extérieur (croissance).","int"],
+["Passer d'un point A à un point B sur la même CPP","Déplacement sur la CPP","Déplacement de la CPP","Changer la combinaison produite = bouger le point, pas la courbe.","int"],
+["Les coûts de renonciation sont généralement…","Croissants (CPP courbée)","Constants (CPP droite)","Les ressources ne sont pas également productives : on utilise d'abord les meilleures.","int"],
+["La CPP représente la capacité maximale de production : le…","PIB potentiel","PIB nominal","CPP = PIB potentiel.","int"],
+["Karl Marx","Marxistes","Néolibéraux","Néolibéraux = Milton Friedman.","int"],
+
+["Le prix d'un bien augmente; les gens en achètent moins","Variation de la quantité demandée","Variation de la demande","Le prix du bien lui-même = mouvement le long de la courbe.","mar"],
+["Le revenu des consommateurs augmente","Variation de la demande","Variation de la quantité demandée","Facteur autre que le prix = déplacement de la courbe.","mar"],
+["Le prix du café augmente; la demande de thé…","Augmente","Diminue","Thé et café sont substituts : le café plus cher → on achète plus de thé.","mar"],
+["Le prix des imprimantes baisse; la demande d'encre…","Augmente","Diminue","Biens complémentaires : plus d'imprimantes → plus d'encre.","mar"],
+["La quantité offerte dépasse la quantité demandée","Surplus (offre excédentaire)","Pénurie (demande excédentaire)","Trop d'offre = surplus.","mar"],
+["La quantité demandée dépasse la quantité offerte","Pénurie (demande excédentaire)","Surplus (offre excédentaire)","Trop de demande = pénurie.","mar"],
+["Prix fixé AU-DESSUS du prix d'équilibre","Prix plancher","Prix plafond","Plancher = minimum (au-dessus) → surplus.","mar"],
+["Prix fixé AU-DESSOUS du prix d'équilibre","Prix plafond","Prix plancher","Plafond = maximum (au-dessous) → pénurie.","mar"],
+["Le salaire minimum est un exemple de…","Prix plancher","Prix plafond","Salaire minimum au-dessus de l'équilibre → surplus de travailleurs = chômage.","mar"],
+["Le contrôle des loyers est un exemple de…","Prix plafond","Prix plancher","Loyer maximum sous l'équilibre → pénurie de logements.","mar"],
+["Un prix plancher crée…","Un surplus","Une pénurie","Plancher → surplus. Plafond → pénurie.","mar"],
+["Une sécheresse détruit les récoltes de blé","L'offre diminue","La demande diminue","Désordres climatiques = facteur de l'OFFRE.","mar"],
+["Une nouvelle machine rend la production plus efficace","L'offre augmente","La quantité offerte augmente","Productivité = facteur de l'offre → déplacement de la courbe.","mar"],
+["Une seule entreprise, aucun substitut proche","Monopole","Oligopole","Monopole = 1 entreprise (ex. Hydro-Québec).","mar"],
+["Quelques grandes entreprises (télécoms, banques)","Oligopole","Concurrence monopolistique","Oligopole = peu d'entreprises, fortes barrières à l'entrée.","mar"],
+["Beaucoup d'entreprises, produits identiques (pommes McIntosh, maïs)","Concurrence parfaite","Concurrence monopolistique","Produit identique + beaucoup d'entreprises = concurrence parfaite.","mar"],
+["Beaucoup d'entreprises, produits différenciés (restaurants, salons de coiffure)","Concurrence monopolistique","Concurrence parfaite","Produits différenciés = concurrence monopolistique.","mar"],
+["Répartition du fardeau d'une taxe entre acheteurs et vendeurs","Incidence fiscale","Prix plancher","L'incidence dépend des élasticités de l'offre et de la demande.","mar"],
+["Une taxe imposée aux vendeurs ou aux acheteurs, l'effet est…","Équivalent","Complètement différent","Dans les deux cas, la taxe creuse l'écart entre le prix payé et le prix reçu.","mar"],
+
+["Soins de santé, éducation, justice, routes","Fonction d'allocation","Fonction de redistribution","Allocation = fournir des services publics.","bud"],
+["Impôts progressifs, aide sociale, salaire minimum","Fonction de redistribution","Fonction d'allocation","Redistribution = réduire les inégalités.","bud"],
+["Politique budgétaire et monétaire pour viser le plein-emploi","Fonction de stabilisation","Fonction d'allocation","Stabilisation = agir sur la conjoncture.","bud"],
+["Qui a défini les 3 fonctions économiques de l'État?","Richard Musgrave","John M. Keynes","Musgrave : allocation, redistribution, stabilisation.","bud"],
+["Les interventions de l'État pour stabiliser l'économie sont nuisibles","Classiques","Keynésiens","Classiques : priorité à l'équilibre budgétaire.","bud"],
+["Une économie en santé est plus importante qu'un budget équilibré","Keynésiens","Classiques","Keynésiens : le budget est un instrument au service de l'économie.","bud"],
+["Le gouvernement baisse les impôts sur le revenu","Politique budgétaire expansionniste","Politique budgétaire restrictive","Baisser les impôts = stimuler → DA augmente.","bud"],
+["Le gouvernement coupe dans ses dépenses","Politique budgétaire restrictive","Politique budgétaire expansionniste","Moins de dépenses = freiner → DA diminue.","bud"],
+["Diminuer les impôts (selon le prof)","Augmente la DA","Augmente l'OA","Impôts et dépenses → DA.","bud"],
+["Diminuer les taxes indirectes (TPS, TVQ) (selon le prof)","Augmente l'OA","Augmente la DA","Sur la diapo : baisser les taxes indirectes ou augmenter les subventions aux entreprises → OA.","bud"],
+["Augmenter les subventions aux entreprises","Augmente l'OA","Augmente la DA","Subventions = coûts de production plus bas → OA à droite.","bud"],
+["Écart déflationniste (sous-emploi)","Politique expansionniste","Politique restrictive","Sous le PIB potentiel → on stimule.","bud"],
+["Écart inflationniste (suremploi)","Politique restrictive","Politique expansionniste","Au-dessus du PIB potentiel → on freine.","bud"],
+["PmC = 0,75 : le multiplicateur vaut…","4","0,25","1 / (1 − 0,75) = 1 / 0,25 = 4.","bud"],
+["Si la PmC augmente, le multiplicateur…","Augmente","Diminue","Plus les gens dépensent, plus l'effet en chaîne est grand.","bud"],
+["Revenus − dépenses de portefeuilles − service de la dette","Solde budgétaire","Dette nette","Solde budgétaire négatif = déficit.","bud"],
+["Déficit qui découle d'un ralentissement économique","Déficit cyclique","Déficit structurel","Cyclique = lié au cycle (récession).","bud"],
+["Déficit présent même au plein-emploi","Déficit structurel","Déficit cyclique","Structurel = pas causé par l'activité économique.","bud"],
+["Dette brute − actifs financiers","Dette nette","Déficit cumulé","Déficit cumulé = dette brute − actifs financiers − actifs non financiers.","bud"],
+["Dette brute − actifs financiers − actifs non financiers","Déficit cumulé (« mauvaise dette »)","Dette nette","Le déficit cumulé = la « mauvaise dette ».","bud"],
+["Le plus gros revenu du gouvernement fédéral","Impôt sur le revenu des particuliers","Taxes sur les produits et services (TPS)","238 G$ sur 507 G$ en 2025-2026.","bud"],
+["En 2021, la dette fédérale était surtout détenue par…","Des Canadiens (76 %)","Des étrangers (76 %)","76 % par des Canadiens (Banque du Canada 33 %), 24 % par des étrangers.","bud"],
+["Une bonne cote de crédit entraîne…","Des taux d'intérêt plus bas","Des taux d'intérêt plus élevés","Moins de risque de non-remboursement = emprunts moins chers.","bud"],
+["Le taux augmente avec le revenu (impôt sur le revenu)","Taxe progressive","Taxe à taux unique","Progressive = plus tu gagnes, plus ton taux est élevé.","bud"],
+["Même taux pour tous (taxe à la consommation)","Taxe à taux unique","Taxe progressive","TPS/TVQ = taux unique.","bud"],
+["Le taux diminue par rapport au revenu quand le revenu augmente","Taxe régressive","Taxe progressive","Régressive = pèse plus lourd sur les petits revenus.","bud"],
+["Au-delà du sommet de la courbe de Laffer, hausser les impôts…","Diminue les recettes","Augmente les recettes","Moins d'incitation au travail et plus de marché noir.","bud"],
+["Les cotisations diminuent ton revenu imposable","REER","CELI","REER : déductible. CELI : pas déductible, mais retraits non imposés.","bud"],
+["Les retraits ne sont pas imposés et les cotisations ne sont pas déductibles","CELI","REER","CELI = compte d'épargne LIBRE d'impôt.","bud"],
+["Compte pour acheter une première propriété (8 000 $/an)","CELIAPP","CELI","CELIAPP : déductible ET retraits non imposés pour une 1re propriété.","bud"],
+["Le REER et le CELI sont des…","Véhicules de placement (comptes)","Produits financiers","On met des produits (CPG, FCP, FNB) dans les véhicules (REER, CELI).","bud"],
+["CPG, FCP, FNB","Produits financiers","Véhicules de placement","Ce sont les placements qu'on met dans un compte.","bud"],
+
+["La monnaie élimine le besoin de la double coïncidence du troc","Moyen d'échange","Réserve de valeur","Moyen d'échange et de paiement.","mon"],
+["La monnaie permet de comparer la valeur des biens (prix en $)","Unité de compte","Moyen d'échange","Unité de compte = dénominateur commun.","mon"],
+["On garde de l'argent pour l'utiliser plus tard","Réserve de valeur","Unité de compte","Réserve de valeur = conserve la valeur dans le temps.","mon"],
+["Billets de banque et pièces de monnaie","Monnaie fiduciaire","Monnaie scripturale","Fiduciaire = billets et pièces (basée sur la confiance).","mon"],
+["Dépôts bancaires utilisés par chèque, carte ou virement","Monnaie scripturale","Monnaie fiduciaire","Scripturale = écriture bancaire.","mon"],
+["L'or et le sel utilisés comme monnaie","Monnaie marchandise","Monnaie numérique","Marchandise = un bien qui sert de monnaie.","mon"],
+["Bitcoin, Ethereum","Monnaie numérique","Monnaie scripturale","Cryptomonnaies sur la blockchain, sans support physique.","mon"],
+["Banques à charte, caisses populaires, sociétés de fiducie","Institutions de dépôt","Banque centrale","Le 2e niveau du système monétaire canadien.","mon"],
+["Prêteur de dernier ressort des institutions de dépôt","Banque du Canada","Banques à charte","Une des 4 fonctions de la banque centrale.","mon"],
+["Objectif qui a préséance pour la Banque du Canada","Stabilité des prix (inflation stable)","Plein-emploi","La stabilité des prix passe avant tout.","mon"],
+["Principal instrument de la Banque du Canada","Taux cible du financement à un jour","Taux de change","Aussi appelé taux directeur.","mon"],
+["Autre nom du taux cible du financement à un jour","Taux directeur","Taux d'escompte","Le taux auquel les banques se prêtent entre elles pour une journée.","mon"],
+["Combien d'annonces du taux directeur par année?","8","12","8 dates fixes par année (ex. 2026 : 28 janvier… 9 décembre).","mon"],
+["Limite SUPÉRIEURE de la fourchette opérationnelle","Taux officiel d'escompte","Taux de rémunération des dépôts","Ex. : taux directeur 2,25 % → plafond 2,50 % (taux d'escompte).","mon"],
+["Limite INFÉRIEURE de la fourchette opérationnelle","Taux de rémunération des dépôts","Taux officiel d'escompte","Ex. : taux directeur 2,25 % → plancher 2,20 %.","mon"],
+["La Banque du Canada baisse le taux directeur","Politique monétaire expansionniste","Politique monétaire restrictive","Baisse = stimuler l'économie.","mon"],
+["La Banque du Canada hausse le taux directeur","Politique monétaire restrictive","Politique monétaire expansionniste","Hausse = freiner l'inflation.","mon"],
+["La Banque du Canada ACHÈTE des titres du gouvernement (rachat le lendemain)","Prise en pension","Cession en pension","Prise = achat → ↑ offre de monnaie → ↓ taux.","mon"],
+["La Banque du Canada VEND des titres du gouvernement (rachat le lendemain)","Cession en pension","Prise en pension","Cession = vente → ↓ offre de monnaie → ↑ taux.","mon"],
+["Prise en pension : effet sur le taux à un jour","Il baisse","Il monte","Plus de fonds disponibles → taux plus bas.","mon"],
+["Baisse du taux directeur : le dollar canadien…","Se déprécie","S'apprécie","Taux plus bas → dollar moins attrayant → il se déprécie → XN ↑.","mon"],
+["Hausse du taux directeur : les exportations nettes…","Diminuent","Augmentent","Le dollar s'apprécie → nos produits plus chers à l'étranger.","mon"],
+["Politique monétaire restrictive : effet sur la DA","Diminue","Augmente","Emprunts ↓, C et I ↓, XN ↓ → DA à gauche.","mon"],
+["Qui mène la politique monétaire au Canada?","Banque du Canada","Ministre des Finances","Politique monétaire = banque centrale. Politique budgétaire = gouvernement.","mon"],
+["Qui mène la politique budgétaire?","Le gouvernement","La Banque du Canada","Budgétaire = impôts, taxes, dépenses publiques.","mon"]
+];
+
+const AS_N={
+"Les bases de l'économie":{c:"int",p:[["Problème économique","Rareté : besoins illimités, ressources limitées"],["Rareté","Oblige à faire des choix"],["Coût de renonciation","Valeur de ce à quoi on renonce"],["Microéconomie","Choix des individus et des entreprises"],["Macroéconomie","Effets agrégés : inflation, chômage, production"],["3 questions","Quoi, comment, pour qui produire?"],["Énoncé positif","Ce qui est"],["Énoncé normatif","Ce qui devrait être"]]},
+"Ressources, agents, modèles":{c:"int",p:[["Terre","Ressources naturelles"],["Travail","Ressources humaines"],["Capital","Équipement et infrastructures"],["Entrepreneuriat","Savoir-faire, technologie"],["Ménages","Agent consommateur"],["Économie de marché","Privatisation, décentralisation"],["Économie planifiée","Collectivisation, centralisation"],["Économie mixte","Environ 40 % sous contrôle de l'État"]]},
+"Types de biens":{c:"int",p:[["Bien intermédiaire","Sera transformé avant d'être vendu"],["Bien final","Destiné à la consommation"],["Bien d'investissement","Sert à produire un autre bien"],["Biens substituts","Beurre et margarine"],["Biens complémentaires","Auto et essence"],["Bien inférieur","Demande ↓ quand le revenu ↑"],["Bien supérieur","Demande ↑ plus vite que le revenu"],["Bien public","Non-exclusion et non-rivalité"]]},
+"La CPP":{c:"int",p:[["Point sur la CPP","Plein-emploi"],["Point à l'intérieur","Sous-emploi"],["Point à l'extérieur","Impossible"],["Déplacement de la CPP","Croissance économique"],["CPP courbée","Coûts de renonciation croissants"],["CPP droite","Coûts de renonciation constants"],["Postulat 1","Toutes les ressources pour 2 biens"],["Postulat 2","Quantité de ressources fixe (court terme)"]]},
+"Offre et demande":{c:"mar",p:[["Marché","Réunit acheteurs et producteurs"],["Loi de la demande","Prix ↑ → quantité demandée ↓"],["Loi de l'offre","Prix ↑ → quantité offerte ↑"],["Équilibre","Quantité demandée = quantité offerte"],["Surplus","Offre excédentaire"],["Pénurie","Demande excédentaire"],["Prix plancher","Au-dessus de l'équilibre → surplus"],["Prix plafond","Au-dessous de l'équilibre → pénurie"]]},
+"Facteurs du marché":{c:"mar",p:[["Revenu des consommateurs","Déplace la courbe de demande"],["Coûts de production","Déplace la courbe d'offre"],["Prix du bien lui-même","Mouvement le long de la courbe"],["Biens substituts","Prix de l'un ↑ → demande de l'autre ↑"],["Biens complémentaires","Prix de l'un ↑ → demande de l'autre ↓"],["Bien normal","Revenu ↑ → demande ↑"],["Incidence fiscale","Partage du fardeau d'une taxe"],["Élasticités","Déterminent l'incidence fiscale"]]},
+"Structures de marché":{c:"mar",p:[["Concurrence parfaite","Beaucoup d'entreprises, produit identique"],["Concurrence monopolistique","Beaucoup d'entreprises, produits différenciés"],["Oligopole","Quelques grandes entreprises"],["Monopole","Une seule entreprise"]]},
+"Rôle de l'État":{c:"bud",p:[["Allocation","Services publics : santé, éducation, routes"],["Redistribution","Réduire les inégalités"],["Stabilisation","Politique budgétaire et monétaire"],["Externalités","Défaillance : à internaliser"],["Biens publics","Non rivaux et non exclusifs"],["Monopoles","Défaillance : règlementer la concurrence"],["Classiques","Interventions nuisibles, budget équilibré"],["Keynésiens","Le budget au service de l'économie"]]},
+"Politique budgétaire":{c:"bud",p:[["Politique budgétaire","Impôts, taxes et dépenses publiques"],["Expansionniste","Stimuler l'économie"],["Restrictive","Freiner la croissance et l'inflation"],["Multiplicateur","1 / (1 − PmC)"],["PmC","Part de chaque dollar supplémentaire dépensée"],["PmÉ","1 − PmC"],["Budget","Prévision des revenus et des dépenses"],["Courbe de Laffer","Taux d'imposition et recettes"]]},
+"Finances publiques":{c:"bud",p:[["Solde budgétaire","Revenus − dépenses − service de la dette"],["Déficit cyclique","Causé par un ralentissement"],["Déficit structurel","Présent même au plein-emploi"],["Dette brute","Total dû par l'État"],["Dette nette","Dette brute − actifs financiers"],["Déficit cumulé","Brute − actifs financiers et non financiers"],["Ratio dette/PIB","(Dette / PIB) × 100"],["Agences de notation","Évaluent le risque de non-remboursement"]]},
+"Épargne et impôts":{c:"bud",p:[["REER","Cotisations déductibles, retraits imposables"],["CELI","Revenus et retraits non imposés"],["CELIAPP","Première propriété, 8 000 $/an"],["CPG","Produit financier garanti"],["FNB","Fonds négocié en bourse"],["Taxe progressive","Impôt sur le revenu"],["Taxe à taux unique","Taxe à la consommation"],["Intérêt composé","Cn = C₀ × (1 + t/f)^(f×d)"]]},
+"La monnaie":{c:"mon",p:[["Moyen d'échange","Élimine la double coïncidence du troc"],["Unité de compte","Mesure et compare la valeur"],["Réserve de valeur","Conserve la valeur dans le temps"],["Monnaie marchandise","Or, sel"],["Monnaie fiduciaire","Billets et pièces"],["Monnaie scripturale","Dépôts bancaires"],["Monnaie numérique","Cryptomonnaies"]]},
+"Banque du Canada":{c:"mon",p:[["Gestionnaire","Des billets de banque"],["Prêteur de dernier ressort","Des institutions de dépôt"],["Agent financier","De l'État fédéral"],["Maître d'œuvre","De la politique monétaire"],["Taux directeur","Taux cible du financement à un jour"],["Taux d'escompte","Limite supérieure de la fourchette"],["Taux de rémunération des dépôts","Limite inférieure de la fourchette"],["Fonction principale","Stabilité des prix"]]},
+"Politique monétaire":{c:"mon",p:[["Expansionniste","Baisse du taux directeur"],["Restrictive","Hausse du taux directeur"],["Prise en pension","La Banque achète des titres"],["Cession en pension","La Banque vend des titres"],["Taux ↓","Dollar se déprécie, XN ↑"],["Taux ↑","Dollar s'apprécie, XN ↓"],["Institutions de dépôt","Banques, caisses, fiducies"],["5 fonctions des banques","Dépôts, prêts, coûts, risque, paiement"]]}
+};
+
+const CAS_N={
+"Micro ou macro?":{c:"int",o:["Microéconomie","Macroéconomie"],q:[["Une étudiante hésite entre travailler et étudier.","Microéconomie"],["Une entreprise décide du prix de son nouveau produit.","Microéconomie"],["Un ménage choisit entre l'auto et le transport en commun.","Microéconomie"],["Le taux de chômage du Canada augmente.","Macroéconomie"],["L'inflation atteint 3 % au Québec.","Macroéconomie"],["La production globale du pays recule.","Macroéconomie"]]},
+"Quel type de bien?":{c:"int",o:["Bien intermédiaire","Bien de consommation","Bien d'investissement","Bien public"],q:[["La farine achetée par une boulangerie.","Bien intermédiaire"],["L'acier acheté par un fabricant d'autos.","Bien intermédiaire"],["Une télévision achetée par une famille.","Bien de consommation"],["Un ordinateur personnel pour jouer.","Bien de consommation"],["Un tracteur acheté par un agriculteur.","Bien d'investissement"],["Le taxi d'un chauffeur.","Bien d'investissement"],["Les ciseaux du coiffeur.","Bien d'investissement"],["La défense nationale.","Bien public"],["L'éclairage des rues.","Bien public"]]},
+"Quel facteur de production?":{c:"int",o:["Terre (ressources naturelles)","Travail (ressources humaines)","Capital (équipement)","Entrepreneuriat (savoir-faire)"],q:[["Le bois d'une forêt.","Terre (ressources naturelles)"],["L'eau d'une rivière utilisée par un barrage.","Terre (ressources naturelles)"],["Les heures de travail des employés.","Travail (ressources humaines)"],["Une infirmière qui soigne des patients.","Travail (ressources humaines)"],["Les machines d'une usine.","Capital (équipement)"],["Un camion de livraison.","Capital (équipement)"],["L'idée et l'organisation d'une nouvelle entreprise.","Entrepreneuriat (savoir-faire)"],["Une nouvelle technologie de production.","Entrepreneuriat (savoir-faire)"]]},
+"Positif ou normatif?":{c:"int",o:["Énoncé positif","Énoncé normatif"],q:[["Le taux de chômage au Québec est de 5,5 %.","Énoncé positif"],["Quand le prix augmente, la quantité demandée diminue.","Énoncé positif"],["Une hausse du salaire minimum réduit l'embauche des jeunes.","Énoncé positif"],["Le gouvernement devrait hausser le salaire minimum.","Énoncé normatif"],["Il faut taxer davantage les riches.","Énoncé normatif"],["Les études universitaires devraient être gratuites.","Énoncé normatif"]]},
+"Point sur la CPP":{c:"int",o:["Plein-emploi (sur la courbe)","Sous-emploi (à l'intérieur)","Impossible (à l'extérieur)","Déplacement de la courbe"],q:[["Une récession laisse des usines fermées et des travailleurs au chômage.","Sous-emploi (à l'intérieur)"],["Toutes les ressources sont utilisées efficacement.","Plein-emploi (sur la courbe)"],["Le pays veut produire plus de deux biens à la fois sans plus de ressources.","Impossible (à l'extérieur)"],["L'arrivée de nombreux immigrants augmente la main-d'œuvre.","Déplacement de la courbe"],["Une percée technologique augmente la productivité.","Déplacement de la courbe"],["Une grève paralyse une partie des usines.","Sous-emploi (à l'intérieur)"]]},
+"Demande ou quantité demandée?":{c:"mar",o:["Demande ↑ (courbe à droite)","Demande ↓ (courbe à gauche)","Quantité demandée ↑","Quantité demandée ↓"],q:[["Le prix des bouteilles d'eau baisse.","Quantité demandée ↑"],["Le prix des billets de cinéma augmente.","Quantité demandée ↓"],["Une étude montre que le café est bon pour la santé.","Demande ↑ (courbe à droite)"],["Le revenu des ménages augmente (bien normal : restaurant).","Demande ↑ (courbe à droite)"],["Le revenu des ménages augmente (bien inférieur : Kraft Dinner).","Demande ↓ (courbe à gauche)"],["Le prix du thé (substitut du café) baisse : marché du café.","Demande ↓ (courbe à gauche)"],["Le prix des consoles baisse : marché des jeux vidéo.","Demande ↑ (courbe à droite)"],["On annonce que le prix des maisons va monter l'an prochain.","Demande ↑ (courbe à droite)"],["La population de la ville augmente beaucoup.","Demande ↑ (courbe à droite)"]]},
+"Offre ou quantité offerte?":{c:"mar",o:["Offre ↑ (courbe à droite)","Offre ↓ (courbe à gauche)","Quantité offerte ↑","Quantité offerte ↓"],q:[["Le prix du blé augmente; les agriculteurs en produisent plus.","Quantité offerte ↑"],["Le prix des tomates baisse; les producteurs en offrent moins.","Quantité offerte ↓"],["Le coût des engrais augmente.","Offre ↓ (courbe à gauche)"],["Une nouvelle technologie réduit les coûts de production.","Offre ↑ (courbe à droite)"],["Plusieurs nouveaux producteurs entrent sur le marché.","Offre ↑ (courbe à droite)"],["Un ouragan détruit les plantations d'oranges.","Offre ↓ (courbe à gauche)"],["Les salaires des employés augmentent.","Offre ↓ (courbe à gauche)"]]},
+"Plancher ou plafond?":{c:"mar",o:["Prix plancher","Prix plafond"],q:[["Salaire minimum de 21 $ alors que l'équilibre est à 15 $.","Prix plancher"],["Prix minimum du lait pour protéger les producteurs.","Prix plancher"],["Prix minimum de la bière pour limiter la consommation.","Prix plancher"],["Loyer maximum de 400 $ alors que l'équilibre est à 550 $.","Prix plafond"],["Prix maximum des cours de conduite pour les rendre accessibles.","Prix plafond"]]},
+"Quelle structure de marché?":{c:"mar",o:["Concurrence parfaite","Concurrence monopolistique","Oligopole","Monopole"],q:[["Producteurs de maïs ou de pommes McIntosh.","Concurrence parfaite"],["Titres boursiers.","Concurrence parfaite"],["Restaurants d'une grande ville.","Concurrence monopolistique"],["Salons de coiffure.","Concurrence monopolistique"],["Vêtements et chaussures de marque.","Concurrence monopolistique"],["Compagnies de téléphonie cellulaire.","Oligopole"],["Grandes banques canadiennes.","Oligopole"],["Compagnies aériennes.","Oligopole"],["Distribution de l'électricité au Québec.","Monopole"],["Un médicament breveté.","Monopole"]]},
+"Quelle fonction de l'État (Musgrave)?":{c:"bud",o:["Allocation","Redistribution","Stabilisation"],q:[["Construire un hôpital.","Allocation"],["Financer les écoles publiques.","Allocation"],["Entretenir les routes et le transport en commun.","Allocation"],["Financer la police et les tribunaux.","Allocation"],["Impôt progressif sur le revenu.","Redistribution"],["Prestations d'aide sociale.","Redistribution"],["Prêts et bourses aux étudiants.","Redistribution"],["Hausse du salaire minimum.","Redistribution"],["Baisser les impôts pendant une récession pour relancer l'économie.","Stabilisation"],["La Banque du Canada baisse son taux directeur.","Stabilisation"],["Couper les dépenses pour freiner une surchauffe.","Stabilisation"]]},
+"Expansionniste ou restrictive?":{c:"bud",o:["Budgétaire expansionniste","Budgétaire restrictive","Monétaire expansionniste","Monétaire restrictive"],q:[["Le gouvernement baisse l'impôt sur le revenu.","Budgétaire expansionniste"],["Le gouvernement lance un grand programme d'infrastructures.","Budgétaire expansionniste"],["Le gouvernement baisse la TPS.","Budgétaire expansionniste"],["Le gouvernement augmente les subventions aux entreprises.","Budgétaire expansionniste"],["Le gouvernement augmente les impôts.","Budgétaire restrictive"],["Le gouvernement coupe dans les dépenses publiques.","Budgétaire restrictive"],["La Banque du Canada baisse le taux directeur.","Monétaire expansionniste"],["La Banque du Canada fait des prises en pension.","Monétaire expansionniste"],["La Banque du Canada hausse le taux directeur.","Monétaire restrictive"],["La Banque du Canada fait des cessions en pension.","Monétaire restrictive"]]},
+"Quelle politique pour retrouver le plein-emploi?":{c:"bud",o:["Politique expansionniste","Politique restrictive"],q:[["PIB réel = 950 G$, PIB potentiel = 1 000 G$.","Politique expansionniste"],["Le chômage observé dépasse le taux naturel.","Politique expansionniste"],["Écart déflationniste.","Politique expansionniste"],["L'économie est en récession.","Politique expansionniste"],["PIB réel = 1 050 G$, PIB potentiel = 1 000 G$.","Politique restrictive"],["L'inflation dépasse largement la cible.","Politique restrictive"],["Écart inflationniste.","Politique restrictive"],["L'économie est en surchauffe.","Politique restrictive"]]},
+"Déficit cyclique ou structurel?":{c:"bud",o:["Déficit cyclique","Déficit structurel"],q:[["Une récession fait baisser les recettes fiscales et monter l'assurance-emploi.","Déficit cyclique"],["Le déficit apparaît pendant une crise économique.","Déficit cyclique"],["Le gouvernement est en déficit même si l'économie est au plein-emploi.","Déficit structurel"],["Les dépenses de programmes dépassent les revenus en permanence.","Déficit structurel"]]},
+"Quel compte ou produit?":{c:"bud",o:["REER","CELI","CELIAPP","Produit financier"],q:[["Les cotisations réduisent mon impôt, mais les retraits seront imposés.","REER"],["J'épargne pour ma retraite et je veux une déduction d'impôt.","REER"],["Mes gains ne sont pas imposés et je peux retirer quand je veux sans impôt.","CELI"],["Plafond de 7 000 $ par année depuis 2024.","CELI"],["Épargne pour acheter ma première maison, 8 000 $/an.","CELIAPP"],["Un certificat de placement garanti (CPG).","Produit financier"],["Un fonds négocié en bourse (FNB).","Produit financier"],["Des actions d'une entreprise.","Produit financier"]]},
+"Quel type de taxe?":{c:"bud",o:["Taxe progressive","Taxe à taux unique","Taxe régressive"],q:[["Impôt sur le revenu des particuliers.","Taxe progressive"],["Plus ton revenu augmente, plus ton taux d'imposition monte.","Taxe progressive"],["TPS et TVQ.","Taxe à taux unique"],["Même taux pour tout le monde peu importe le revenu.","Taxe à taux unique"],["Une taxe fixe de 500 $ par personne : elle pèse plus lourd pour les petits revenus.","Taxe régressive"]]},
+"Quelle fonction de la monnaie?":{c:"mon",o:["Moyen d'échange","Unité de compte","Réserve de valeur"],q:[["Je paie mon épicerie avec ma carte.","Moyen d'échange"],["Plus besoin de trouver quelqu'un qui veut troquer mes patates contre ses souliers.","Moyen d'échange"],["Le menu affiche tous les prix en dollars.","Unité de compte"],["Je compare le prix de deux téléphones.","Unité de compte"],["Je mets 50 $ de côté pour l'été prochain.","Réserve de valeur"],["J'épargne dans un compte pour plus tard.","Réserve de valeur"]]},
+"Quel type de monnaie?":{c:"mon",o:["Monnaie marchandise","Monnaie fiduciaire","Monnaie scripturale","Monnaie numérique"],q:[["Des pièces d'or au Moyen Âge.","Monnaie marchandise"],["Le sel utilisé comme paiement dans l'Antiquité.","Monnaie marchandise"],["Un billet de 20 $.","Monnaie fiduciaire"],["Une pièce de 2 $.","Monnaie fiduciaire"],["Un virement Interac.","Monnaie scripturale"],["Un paiement par carte de débit.","Monnaie scripturale"],["Un chèque.","Monnaie scripturale"],["Du Bitcoin.","Monnaie numérique"]]},
+"Quelle fonction de la Banque du Canada?":{c:"mon",o:["Gestionnaire des billets","Prêteur de dernier ressort","Agent financier de l'État","Politique monétaire"],q:[["Elle émet les nouveaux billets de 20 $.","Gestionnaire des billets"],["Elle retire les billets usés de la circulation.","Gestionnaire des billets"],["Elle prête à une banque en difficulté qui ne trouve plus de fonds.","Prêteur de dernier ressort"],["Elle gère les comptes et la dette du gouvernement fédéral.","Agent financier de l'État"],["Elle change le taux directeur.","Politique monétaire"],["Elle fait des opérations d'open market.","Politique monétaire"]]},
+"Effet d'une hausse du taux directeur":{c:"mon",o:["Augmente","Diminue"],q:[["Les taux d'intérêt des prêts.","Augmente"],["La valeur du dollar canadien.","Augmente"],["Les emprunts des ménages et des entreprises.","Diminue"],["La consommation et l'investissement.","Diminue"],["Les exportations nettes.","Diminue"],["La demande agrégée.","Diminue"],["L'inflation.","Diminue"],["La masse monétaire.","Diminue"]]}
+};
+
+const Q_N=[
+["int","Quel est le problème économique fondamental?",[["rarete"]],"La rareté : des ressources limitées pour des besoins illimités"],
+["int","Qu'étudient les économistes?",[["ressource"],["limit"],["besoin"]],"La façon dont les individus utilisent les ressources limitées pour satisfaire leurs besoins illimités"],
+["int","Qu'est-ce que la microéconomie?",[["choix","decision"],["individu","entreprise","menage"]],"L'étude des choix des individus et des entreprises (et de leur réponse aux incitatifs)"],
+["int","Qu'est-ce que la macroéconomie?",[["agreg","total","national","ensemble"],["inflation","chomage","production"]],"L'étude des effets agrégés des choix des agents sur l'économie nationale (inflation, chômage, production globale)"],
+["int","Nomme les 3 questions fondamentales de l'économie.",[["quoi"],["comment"],["pour qui","qui"]],"Quoi produire? Comment produire? Pour qui produire?"],
+["int","Quelle est la différence entre un bien intermédiaire et un bien final?",[["transform","fabrication"],["consomm","final"]],"Le bien intermédiaire sera transformé (entre dans la fabrication d'un autre bien); le bien final est destiné à la consommation"],
+["int","Qu'est-ce qu'un bien d'investissement? Donne un exemple.",[["produ"],["taxi","tracteur","ciseau","machine","outil","camion","equipement"]],"Un bien qui sert à produire un autre bien ou service (ex. taxi, tracteur, ciseaux du coiffeur)"],
+["int","Qu'est-ce que des biens complémentaires? Donne un exemple.",[["ensemble","entrain","consommation","autre"],["essence","auto","imprimante","encre","console"]],"Des biens dont la consommation entraîne celle de l'autre (ex. automobile et essence)"],
+["int","Qu'est-ce qu'un bien inférieur?",[["demande"],["diminu","baisse"],["revenu"]],"Un bien dont la demande diminue quand le revenu augmente"],
+["int","Qu'est-ce qu'un bien supérieur?",[["demande"],["plus","proportion"],["revenu"]],"Un bien dont la demande augmente plus que proportionnellement au revenu"],
+["int","Nomme les 2 caractéristiques d'un bien public.",[["exclu","exclusion"],["rival"]],"La non-exclusion et la non-rivalité"],
+["int","Nomme les 4 facteurs de production.",[["naturel","terre"],["humain","travail"],["capital","equipement"],["entrepren","savoir","technolog"]],"Ressources naturelles (terre), ressources humaines (travail), capital (équipement et infrastructures), entrepreneuriat (savoir-faire, technologie)"],
+["int","Nomme les 4 agents économiques.",[["menage","consommat"],["entreprise"],["gouvern","etat"],["etranger","reste du monde"]],"Ménages, entreprises, gouvernements, étranger"],
+["int","Nomme les 3 modèles d'organisation économique.",[["marche"],["planifi"],["mixte"]],"L'économie de marché, l'économie planifiée, l'économie mixte"],
+["int","Quelle part de l'économie est sous contrôle de l'État dans une économie mixte?",[["40"]],"Environ 40 %"],
+["int","Nomme les 4 grands courants de pensée économique et leur auteur.",{n:3,k:[["classiq","smith"],["marx"],["keynes"],["neolib","friedman"]]},"Classiques (Adam Smith), marxistes (Karl Marx), keynésiens (John M. Keynes), néolibéraux (Milton Friedman)"],
+["int","Quelle est la différence entre un énoncé positif et un énoncé normatif?",[["est","fait","vrai","verifi"],["devrait","jugement","valeur"]],"Positif = ce qui est (vérifiable); normatif = ce qui devrait être (jugement de valeur)"],
+["int","Nomme les 3 étapes de l'analyse positive.",[["observ","mesure"],["construction","modele"],["verifi"]],"L'observation et la mesure, la construction de modèles, la vérification des modèles"],
+["int","Qu'est-ce qu'une externalité négative?",[["negati","nuit","influence"],["autre","agent","sans","transaction"]],"Quand l'activité d'un agent nuit au bien-être d'un autre agent sans que ce soit l'objet d'une transaction (ex. pollution)"],
+["int","Qu'est-ce qu'internaliser une externalité? Quel principe?",[["payer","cout"],["pollueur"]],"Faire payer au pollueur les coûts des dommages qu'il cause : le principe du pollueur-payeur (taxe, normes, bourse du carbone)"],
+["int","Qu'est-ce que le coût de renonciation?",[["renonc","sacrifi","abandon","perd"]],"La valeur de ce à quoi on renonce en prenant une décision (le meilleur choix sacrifié)"],
+["int","Donne 2 autres noms du coût de renonciation.",{n:2,k:[["option"],["opportunit"],["sacrifice"]]},"Coût d'option, coût d'opportunité"],
+["int","Nomme les 2 postulats de la CPP.",[["toutes","ressources","deux biens","2 biens"],["fixe","varie pas","court terme","constante"]],"Toutes les ressources servent à produire deux biens; la quantité de ressources ne varie pas (court terme, pas de progrès technologique)"],
+["int","Que représente un point sur la CPP? À l'intérieur? À l'extérieur?",[["plein"],["sous-emploi","sous emploi","inutilis"],["impossible","inatteignable"]],"Sur la courbe : plein-emploi; à l'intérieur : sous-emploi; à l'extérieur : impossible (inatteignable)"],
+["int","Donne la formule du coût de renonciation unitaire.",[["renonce","perdu","sacrifi"],["augment","gagn","supplement","autre bien"]],"Quantité renoncée d'un bien ÷ augmentation de la production de l'autre bien"],
+["int","Pourquoi les coûts de renonciation sont-ils généralement croissants?",[["productiv","pas egal","meme"]],"Parce que les ressources ne sont pas également productives dans toutes les productions (on utilise d'abord les plus productives)"],
+["int","Qu'est-ce qui provoque un déplacement de la CPP?",[["ressource","facteur","capital","travail","technolog","terre"]],"Une modification des ressources (capital, travail, terre, technologie) : c'est la croissance économique"],
+["int","Nomme les 5 concepts que la CPP permet d'expliquer.",{n:4,k:[["rarete"],["choix"],["option","renonciation"],["sous-emploi","sous emploi"],["croissance"]]},"La rareté, le choix, le coût d'option, le sous-emploi des ressources, la croissance économique"],
+["int","Quelle est la différence entre l'économie linéaire et l'économie circulaire?",[["dechet","jeter","lineaire","extraction"],["recycl","reutilis","circulaire","nouvelle vie","duree"]],"Linéaire : extraire, transformer, utiliser, jeter (gaspillage); circulaire : repenser, optimiser et redonner une nouvelle vie aux ressources (réparation, réemploi, recyclage)"],
+
+["mar","Définis le marché.",[["acheteur","demandeur"],["producteur","vendeur","offreur"]],"Ensemble qui réunit des acheteurs (demandeurs) et des producteurs (offreurs) pour leur permettre d'échanger"],
+["mar","Énonce la loi de la demande.",[["prix"],["quantite demandee","demande"],["invers","diminu","baisse"]],"Ceteris paribus, si le prix augmente, la quantité demandée diminue (et inversement)"],
+["mar","Énonce la loi de l'offre.",[["prix"],["quantite offerte","offre"],["augment","hausse","meme sens"]],"Ceteris paribus, si le prix augmente, la quantité offerte augmente (et inversement)"],
+["mar","Quelle est la différence entre la demande et la quantité demandée?",[["relation","plusieurs","courbe"],["specifique","un prix","precis","point"]],"La demande = la relation entre plusieurs prix et quantités (la courbe); la quantité demandée = une quantité associée à un prix précis"],
+["mar","Qu'est-ce qui cause une variation de la quantité demandée?",[["prix"]],"Une variation du prix du bien lui-même (mouvement le long de la courbe)"],
+["mar","Nomme 4 facteurs qui font varier la demande.",{n:4,k:[["revenu"],["apparent","substitu","complement"],["anticip"],["nombre"],["gout","preference"]]},"Revenu, prix des biens apparentés (substituts, complémentaires), anticipations, nombre de consommateurs, goûts et préférences"],
+["mar","Nomme 4 facteurs qui font varier l'offre.",{n:4,k:[["cout"],["nombre"],["productiv","technolog"],["anticip"],["climat"],["apparent"]]},"Coûts de production, nombre de producteurs, productivité (technologie), anticipations, désordres climatiques, prix des biens apparentés"],
+["mar","Quand y a-t-il équilibre du marché?",[["quantite demandee","demande"],["quantite offerte","offre"],["egal","="]],"Quand la quantité demandée est égale à la quantité offerte"],
+["mar","Qu'est-ce qu'un surplus?",[["offre","offerte"],["excede","plus","excedentaire","superieur"]],"Une offre excédentaire : la quantité offerte dépasse la quantité demandée"],
+["mar","Qu'est-ce qu'une pénurie?",[["demande"],["excede","plus","excedentaire","superieur"]],"Une demande excédentaire : la quantité demandée dépasse la quantité offerte"],
+["mar","Qu'est-ce qu'un prix plancher et que crée-t-il?",[["dessus","minimum"],["surplus"]],"Un prix minimum fixé au-dessus du prix d'équilibre; il crée un surplus"],
+["mar","Qu'est-ce qu'un prix plafond et que crée-t-il?",[["dessous","maximum"],["penurie"]],"Un prix maximum fixé au-dessous du prix d'équilibre; il crée une pénurie"],
+["mar","Nomme 3 solutions du gouvernement au surplus créé par un prix plancher.",{n:2,k:[["achet"],["publicit"],["export"]]},"Acheter les surplus, faire de la publicité pour augmenter la demande, exporter les surplus"],
+["mar","Pourquoi fixer un prix plancher? Donne 2 raisons.",[["proteg","industrie","lait"],["limit","diminu","biere","consommation"]],"Protéger une industrie (ex. le lait) et limiter la consommation (ex. la bière)"],
+["mar","Pourquoi fixer un prix plafond et comment régler la pénurie?",[["accessib"],["subvention"]],"Pour assurer l'accessibilité (ex. cours de conduite); le gouvernement peut subventionner l'industrie"],
+["mar","Le salaire minimum est fixé au-dessus du salaire d'équilibre. Quelle conséquence?",[["chomage","surplus"]],"Un surplus de travailleurs, donc du chômage"],
+["mar","Qu'est-ce que l'incidence fiscale?",[["repartition","partage"],["taxe","fardeau"]],"La répartition du fardeau d'une taxe entre les acheteurs et les vendeurs"],
+["mar","Qu'est-ce qui détermine l'incidence fiscale?",[["elastic"]],"Les élasticités de l'offre et de la demande"],
+["mar","Quels sont les effets d'une taxe sur le marché?",{n:2,k:[["prix pay","acheteur","plus cher"],["recu","vendeur"],["quantite","echange"]]},"Le prix payé par l'acheteur monte, le prix reçu par le vendeur baisse, et la quantité échangée diminue"],
+["mar","Nomme les 4 structures de marché.",[["parfaite"],["monopolist"],["oligopol"],["=monopole"]],"Concurrence parfaite, concurrence monopolistique, oligopole, monopole"],
+["mar","Qu'est-ce qui distingue la concurrence monopolistique de la concurrence parfaite?",[["differen"]],"En concurrence monopolistique, les produits sont différenciés; en concurrence parfaite, ils sont identiques"],
+["mar","Un revenu qui augmente fait quoi à la demande d'un bien normal? D'un bien inférieur?",[["augment","hausse"],["diminu","baisse"]],"Bien normal : la demande augmente; bien inférieur : la demande diminue"],
+
+["bud","Nomme les 3 fonctions économiques de l'État selon Musgrave.",[["allocation"],["redistribution"],["stabilisation"]],"Allocation des ressources, redistribution, stabilisation"],
+["bud","Donne 2 exemples de la fonction d'allocation.",{n:2,k:[["sante"],["education","ecole"],["justice","securite","police"],["route","transport"]]},"Soins de santé, éducation, justice et sécurité, réseaux routiers et transports"],
+["bud","Donne 2 exemples de la fonction de redistribution.",{n:2,k:[["impot","taxe"],["salaire minimum","prix"],["chomage","invalidite","assurance"],["subvention","aide sociale","etudiant"]]},"Taxes et impôts, salaire minimum, assurance chômage, subventions et aide sociale"],
+["bud","Par quels moyens l'État assure-t-il la fonction de stabilisation?",[["budget"],["monetai"]],"Par la politique budgétaire et la politique monétaire (expansionnistes ou restrictives)"],
+["bud","Nomme les 4 défaillances du marché que l'État cherche à limiter.",{n:3,k:[["externalit"],["bien public","biens publics"],["inegalit"],["monopole","concurrence"]]},"Les externalités, les biens publics, les inégalités, les monopoles (manque de concurrence)"],
+["bud","Selon les classiques, que doit faire l'État avec son budget?",[["equilibr"]],"Viser l'équilibre budgétaire : les interventions pour stabiliser l'économie sont nuisibles"],
+["bud","Selon les classiques, pourquoi les interventions mènent-elles à des déficits chroniques?",[["emprunt","facilite"],["dependan"]],"La facilité d'emprunt pousse les gouvernements à trop intervenir et les citoyens deviennent dépendants des interventions"],
+["bud","Selon les keynésiens, quel rôle doit jouer le budget?",[["instrument","service","stabilis"]],"Le budget doit être un instrument au service de l'économie (stabiliser le PIB, l'emploi et l'inflation)"],
+["bud","Selon les keynésiens, pourquoi ne pas chercher l'équilibre budgétaire à tout prix?",[["aggrave","empire","pire"],["recession","surchauffe"]],"Parce que ça aggrave la récession ou la surchauffe"],
+["bud","Définis la politique budgétaire.",[["impot","taxe"],["depense"],["stimul","frein"]],"Politique selon laquelle le gouvernement utilise l'impôt sur le revenu, les taxes et les dépenses publiques pour stimuler ou freiner la croissance"],
+["bud","Nomme 4 mesures d'une politique budgétaire expansionniste.",{n:3,k:[["impot"],["depense"],["subvention"],["tps","tvq","indirecte","taxe"]]},"Diminuer les impôts, augmenter les dépenses publiques, augmenter les subventions aux entreprises, diminuer les taxes indirectes (TPS, TVQ)"],
+["bud","Nomme 2 mesures d'une politique budgétaire restrictive.",[["impot","taxe"],["depense"]],"Augmenter les impôts et diminuer les dépenses du gouvernement"],
+["bud","Selon le prof, baisser les impôts déplace quelle courbe? Et baisser la TPS?",[["=da","demande"],["=oa","offre"]],"Baisser les impôts → DA vers la droite; baisser les taxes indirectes (TPS, TVQ) → OA vers la droite"],
+["bud","En situation d'écart déflationniste, quelle politique budgétaire faut-il?",[["expansion"]],"Une politique expansionniste (baisse d'impôts, hausse des dépenses) pour déplacer la DA vers la droite"],
+["bud","En situation d'écart inflationniste, quelle politique budgétaire faut-il?",[["restrict"]],"Une politique restrictive (hausse d'impôts, baisse des dépenses) pour déplacer la DA vers la gauche"],
+["bud","Explique l'effet multiplicateur des dépenses.",[["depens","dollar"],["autre","encore","nouveau","chaine","revenu"]],"Chaque dollar dépensé par l'État devient le revenu d'un autre agent, qui en dépense une partie à son tour, et ainsi de suite"],
+["bud","De quoi dépend l'effet multiplicateur?",[["propension","pmc","consommer"],["financ"]],"De la propension marginale à consommer (PmC) et de la façon dont les dépenses sont financées"],
+["bud","Donne la formule du multiplicateur.",[["1"],["pmc","propension"]],"Multiplicateur = 1 / (1 − PmC)"],
+["bud","Qu'est-ce que la propension marginale à consommer (PmC)?",[["part","pourcent","proportion","%"],["depens","consomm"]],"La part de chaque dollar supplémentaire de revenu qui est dépensée (ex. 0,75 = 75 %)"],
+["bud","Quel lien y a-t-il entre la PmC et la PmÉ?",[["1"]],"PmC + PmÉ = 1, donc PmÉ = 1 − PmC"],
+["bud","Qu'est-ce qu'un budget?",[["prevision"],["depense","revenu"]],"Une prévision des dépenses et des revenus au cours d'une période donnée"],
+["bud","Quelles prévisions le ministre des Finances doit-il faire avant le budget?",{n:2,k:[["croissance","pib"],["inflation"],["interet"]]},"La croissance du PIB réel, l'inflation et les taux d'intérêt"],
+["bud","Donne la formule du solde budgétaire.",[["revenu"],["depense"],["service de la dette","dette"]],"Solde budgétaire = revenus − dépenses de portefeuilles − service de la dette"],
+["bud","Comment le gouvernement finance-t-il un déficit?",[["emprunt"]],"Par un emprunt"],
+["bud","Quelle est la différence entre un déficit cyclique et un déficit structurel?",[["ralentiss","recession","cycle"],["plein"]],"Cyclique : causé par un ralentissement économique; structurel : présent même au plein-emploi"],
+["bud","Donne les chiffres du budget fédéral 2026-2027 (revenus, dépenses, déficit).",{n:2,k:[["540"],["602"],["62"]]},"Revenus 540,3 G$, dépenses 602,6 G$, déficit 62,3 G$ (1,8 % du PIB)"],
+["bud","Quelle est la plus grande source de revenus du gouvernement fédéral?",[["impot"],["particulier","revenu des"]],"L'impôt sur le revenu des particuliers (238 G$ sur 507 G$ en 2025-2026)"],
+["bud","Comment calcule-t-on la dette en % du PIB?",[["dette"],["pib"],["100"]],"(Dette ÷ PIB) × 100"],
+["bud","Qui détenait la dette fédérale en 2021?",[["76","canadien"],["24","etranger"]],"76 % par des Canadiens (Banque du Canada 33 %, assurances et caisses de retraite 18 %, autres 17 %) et 24 % par des étrangers"],
+["bud","Définis la dette brute.",[["total","montant"],["du","passif","doit"]],"Le montant total dû par l'État (son passif) : dette non échue et comptes de pensions"],
+["bud","Définis la dette nette.",[["brute"],["actifs financiers","financier"]],"La dette brute moins les actifs financiers"],
+["bud","Définis le déficit cumulé.",[["brute"],["financier"],["non financier","non-financier"]],"La dette brute moins les actifs financiers et non financiers (la « mauvaise dette »)"],
+["bud","Que font les agences de notation et quel est l'effet d'une bonne cote?",[["risque","rembourse"],["interet","taux"]],"Elles évaluent le risque de non-remboursement de la dette; une bonne cote entraîne des taux d'intérêt plus bas"],
+["bud","Nomme 2 aspects positifs de l'endettement public.",{n:2,k:[["niveau de vie"],["invest","projet","croissance"],["stabilis"]]},"Améliorer le niveau de vie, investir dans des projets qui stimulent la croissance, stabiliser l'activité économique"],
+["bud","Nomme 2 aspects négatifs de l'endettement public.",{n:2,k:[["fardeau","fiscal","impot"],["generation","futur"],["cote"]]},"Alourdir le fardeau fiscal, nuire aux générations futures, nuire à la cote de crédit"],
+["bud","Que peut faire le gouvernement avec un surplus budgétaire?",{n:2,k:[["depense","programme"],["impot","taxe"],["rembours","dette"]]},"Augmenter les dépenses de programmes, diminuer les impôts et les taxes, rembourser une partie de la dette"],
+["bud","Nomme les 3 types de taxation.",[["progressi"],["unique"],["regressi"]],"Progressive, à taux unique, régressive"],
+["bud","Que démontre la courbe de Laffer?",[["taux","impo"],["recette","revenu"]],"La relation entre les taux d'imposition et les recettes : au-delà du point optimal, hausser les impôts diminue les recettes"],
+["bud","Pourquoi des impôts trop élevés réduisent-ils les recettes (Laffer)?",[["travail","incitat"],["marche noir","noir"]],"Ils réduisent l'incitation au travail et développent le marché noir"],
+["bud","Quelles sont les caractéristiques fiscales d'un REER?",[["deduc","diminu","revenu imposable"],["retrait"],["impos"]],"Les cotisations sont déductibles (diminuent le revenu imposable); les revenus sont à l'abri de l'impôt, mais les retraits sont imposables (sauf RAP)"],
+["bud","Quelles sont les caractéristiques fiscales d'un CELI?",[["pas","non","aucun"],["impos"]],"Les revenus de placement et les retraits ne sont pas imposés, mais les cotisations ne sont pas déductibles"],
+["bud","Quel est le plafond annuel du CELI depuis 2024?",[["7000","7 000"]],"7 000 $ par année"],
+["bud","À quoi sert le CELIAPP et quels sont ses plafonds?",[["propriete","maison"],["8000","8 000","40"]],"À acheter une première propriété : 8 000 $ par année et 40 000 $ à vie"],
+["bud","Quelle est la différence entre un véhicule de placement et un produit financier?",[["compte","reer","celi"],["cpg","fnb","fcp","action","obligation","dedans","place"]],"Le véhicule est un compte (REER, CELI); le produit financier est ce qu'on met dedans (CPG, FCP, FNB, actions)"],
+["bud","Donne la formule de l'intérêt composé.",[["c0","capital initial","cn"],["1"],["f","frequence","d","annee"]],"Cn = C₀ × (1 + t/f)^(f × d)"],
+
+["mon","Qu'est-ce que la monnaie?",[["moyen","instrument"],["echange"]],"Un instrument économique utilisé comme moyen d'échange dans les transactions de biens et services"],
+["mon","Nomme les 3 fonctions de la monnaie.",[["echange","paiement"],["unite de compte","compte"],["reserve"]],"Moyen d'échange et de paiement, unité de compte, réserve de valeur"],
+["mon","Qu'est-ce que la monnaie élimine comme besoin du troc?",[["double"],["coincidence"]],"La double coïncidence des besoins"],
+["mon","Nomme les 4 types de monnaie.",{n:3,k:[["marchandise"],["fiduciaire"],["scriptural"],["numerique","crypto"]]},"Monnaie marchandise, fiduciaire, scripturale, numérique"],
+["mon","Qu'est-ce que la monnaie scripturale?",[["depot","bancaire","ecriture"]],"Les dépôts bancaires (écriture bancaire), utilisés par chèques, cartes ou virements"],
+["mon","Nomme les 3 niveaux du système monétaire canadien.",[["banque du canada","centrale"],["institution","depot"],["entreprise","individu","menage"]],"La Banque du Canada, les institutions de dépôt, les entreprises et les individus"],
+["mon","Nomme 3 types d'institutions de dépôt.",[["charte","banque"],["caisse"],["fiducie","pret hypothecaire"]],"Les banques à charte, les caisses populaires, les sociétés de fiducie et de prêt hypothécaire"],
+["mon","Nomme 4 des 5 fonctions des institutions de dépôt.",{n:4,k:[["recevoir","depot"],["pret","accorder"],["cout","emprunt"],["risque"],["paiement"]]},"Recevoir les dépôts, accorder des prêts, réduire les coûts d'emprunt, diluer le risque, offrir un système de paiement"],
+["mon","Définis la politique monétaire.",[["banque centrale","banque du canada"],["credit","monnaie"]],"L'ensemble des actions d'une banque centrale pour influencer les conditions de crédit et la quantité de monnaie en circulation"],
+["mon","Nomme les 3 buts de la politique monétaire.",[["inflation"],["croissance"],["stabilit","financier"]],"Le contrôle de l'inflation, le soutien à la croissance économique, la stabilité du système financier"],
+["mon","Nomme les 4 fonctions de la Banque du Canada.",{n:3,k:[["billet"],["dernier ressort","preteur"],["agent","financier"],["politique monetaire","maitre"]]},"Gestionnaire des billets, prêteur de dernier ressort, agent financier de l'État fédéral, maître d'œuvre de la politique monétaire"],
+["mon","Quelle est la fonction principale de la Banque du Canada?",[["stabilit","stable"],["prix","inflation"]],"Veiller à la stabilité des prix (un taux d'inflation stable), objectif qui a préséance sur tout le reste"],
+["mon","Quel est le principal instrument de la Banque du Canada?",[["taux"],["un jour","directeur"]],"Le taux cible du financement à un jour (taux directeur)"],
+["mon","Définis le taux cible du financement à un jour.",[["institution","banque"],["prete","emprunt"],["journee","jour"]],"Le taux auquel la Banque du Canada souhaite voir les institutions de dépôt se prêter et s'emprunter des fonds pour une journée"],
+["mon","Combien de fois par année la Banque du Canada annonce-t-elle son taux directeur?",[["8","huit"]],"8 fois par année (dates fixes)"],
+["mon","Si le taux directeur est de 2,25 %, quelles sont les limites de la fourchette opérationnelle?",[["2,2","2.2"],["2,5","2.5"]],"Plancher 2,20 % (taux de rémunération des dépôts) et plafond 2,50 % (taux officiel d'escompte)"],
+["mon","Comment s'appelle la limite supérieure de la fourchette opérationnelle?",[["escompte"]],"Le taux officiel d'escompte"],
+["mon","Comment s'appelle la limite inférieure de la fourchette opérationnelle?",[["remuneration"],["depot"]],"Le taux de rémunération des dépôts"],
+["mon","Décris une politique monétaire expansionniste et ses effets.",[["baisse","diminu"],["taux"],["emprunt","depense","demande","monnaie"]],"La Banque du Canada baisse le taux directeur : les coûts d'emprunt baissent, on emprunte plus, la monnaie en circulation et les dépenses augmentent, la DA augmente"],
+["mon","Décris une politique monétaire restrictive et ses effets.",[["hausse","augment"],["taux"],["inflation","demande","depense","emprunt"]],"La Banque du Canada hausse le taux directeur : les coûts d'emprunt montent, les banques prêtent moins, la masse monétaire et la DA diminuent, l'inflation est freinée"],
+["mon","Qu'est-ce qu'une prise en pension?",[["achet"],["titre"]],"La Banque du Canada achète des titres du gouvernement (rachat le lendemain à un prix fixé) : l'offre de monnaie augmente et le taux à un jour baisse"],
+["mon","Qu'est-ce qu'une cession en pension?",[["vend"],["titre"]],"La Banque du Canada vend des titres du gouvernement (rachat le lendemain à un prix fixé) : l'offre de monnaie diminue et le taux à un jour monte"],
+["mon","Quelle opération d'open market la Banque utilise-t-elle pour BAISSER le taux à un jour?",[["prise"]],"Les prises en pension"],
+["mon","Quelle opération d'open market la Banque utilise-t-elle pour HAUSSER le taux à un jour?",[["cession"]],"Les cessions en pension"],
+["mon","Quel est l'effet d'une baisse du taux directeur sur le dollar canadien et les exportations nettes?",[["deprecie","baisse"],["export","xn"]],"Le dollar se déprécie, donc les exportations nettes augmentent"],
+["mon","Décris la chaîne d'effets d'une baisse du taux directeur jusqu'au PIB.",{n:3,k:[["taux"],["dollar","deprecie"],["consommation","investissement","depense"],["export"],["demande agregee","=da"],["pib"]]},"Taux ↓ → dollar se déprécie et C et I ↑ → XN ↑ → DA ↑ → PIB réel et niveau des prix ↑"],
+["mon","Quel est l'effet d'une hausse du taux directeur sur le PIB réel et les prix?",[["pib"],["prix"],["diminu","baisse"]],"La DA diminue, donc le PIB réel et le niveau des prix diminuent"],
+["mon","Quelle est la différence entre la politique monétaire et la politique budgétaire?",[["banque"],["gouvern"]],"La politique monétaire est menée par la Banque du Canada (taux, monnaie); la politique budgétaire par le gouvernement (impôts, taxes, dépenses)"]
+];
+
+const EV_N=[
+["Le gouvernement baisse l'impôt sur le revenu des particuliers.",1,0,"Revenu disponible ↑ → <b>C</b> ↑ → DA à droite (politique budgétaire expansionniste)."],
+["Le gouvernement augmente fortement les impôts.",-1,0,"Revenu disponible ↓ → <b>C</b> ↓ → DA à gauche (politique budgétaire restrictive)."],
+["Le gouvernement baisse la TPS et la TVQ (taxes indirectes).",0,1,"Selon la diapo du prof : baisser les taxes indirectes → <b>OA</b> à droite."],
+["La Banque du Canada fait des prises en pension.",1,0,"Elle achète des titres → offre de monnaie ↑ → taux ↓ → C, I et XN ↑ → DA à droite."],
+["La Banque du Canada fait des cessions en pension.",-1,0,"Elle vend des titres → offre de monnaie ↓ → taux ↑ → C, I et XN ↓ → DA à gauche."],
+["Le gouvernement coupe dans ses dépenses d'infrastructures.",-1,0,"<b>G</b> ↓ → DA à gauche (politique budgétaire restrictive)."]
+];
+const TRUC_N={
+int:"<b>Rareté → choix → coût de renonciation</b>. Micro = individus; macro = agrégats. 3 questions : quoi, comment, pour qui. 4 facteurs : terre, travail, capital, entrepreneuriat. CPP : sur = plein-emploi, dedans = sous-emploi, dehors = impossible; la courbe bouge seulement si les ressources changent.",
+mar:"Prix du bien → <b>quantité</b> (le long de la courbe). Autre facteur → <b>demande/offre</b> (la courbe bouge). Plancher (au-dessus) → <b>surplus</b>; plafond (au-dessous) → <b>pénurie</b>. Taxe : acheteur paie plus, vendeur reçoit moins, quantité ↓.",
+vie:"<b>IPC</b> = panier du ménage → inflation · <b>IIP</b> = toute la production → dégonfle le PIB. Causes : <b>D-C-I-M</b>. Taux d'inflation = (IPC nouveau − ancien) ÷ ancien × 100. Salaire réel = nominal ÷ IPC × 100.",
+pib:"<b>PIB = C + I + G + (X − M)</b>. Réel = nominal ÷ IIP × 100. Croissance = variation % du PIB <b>réel</b>. IDH = santé, éducation, revenu.",
+cho:"Taux de chômage = chômeurs ÷ population <b>active</b> × 100. Activité et emploi ÷ <b>15 ans et +</b>. 4 types : frictionnel, structurel, saisonnier, cyclique. Plein-emploi = <b>pas de chômage cyclique</b>. Découragés = inactifs.",
+dao:"Prix → <b>sur</b> la courbe; autre facteur → <b>de</b> la courbe. DA→ : PIB↑ prix↑ chômage↓ · OA→ : PIB↑ prix↓ chômage↓. Suremploi = écart <b>inflationniste</b>; sous-emploi = écart <b>déflationniste</b>. Classique = laisser-faire · Keynes = agir sur la DA · Friedman = monnaie.",
+bud:"Musgrave : <b>allocation, redistribution, stabilisation</b>. Expansionniste : impôts ↓, dépenses ↑ (DA), subventions ↑ et TPS ↓ (OA). Multiplicateur = <b>1 ÷ (1 − PmC)</b>. Solde = revenus − dépenses − service de la dette. Dette nette = brute − actifs financiers.",
+mon:"3 fonctions : <b>échange, unité de compte, réserve de valeur</b>. Banque du Canada : <b>stabilité des prix</b> d'abord. Taux directeur ↓ = expansionniste (prises en pension, dollar ↓, XN ↑, DA ↑); taux ↑ = restrictive (cessions en pension). Fourchette : dépôts (bas) · escompte (haut)."
+};
+const CX_N=[
+["CPP (bouteilles d'eau / téléphones) : de B (1 M bouteilles, 14 M téléphones) à C (2 M, 12 M). Coût de renonciation d'un million de bouteilles de plus (en millions de téléphones)?",2,"M tél.","On renonce à 14 − 12 = 2 M téléphones pour 2 − 1 = 1 M bouteilles\nCoût unitaire = 2 ÷ 1 = 2 M téléphones par million de bouteilles","int"],
+["CPP (pizzas / robots) : de C (2 M pizzas, 7 k robots) à D (3 M pizzas, 4 k robots). Coût de renonciation d'un million de pizzas (en milliers de robots)?",3,"k robots","Robots perdus = 7 − 4 = 3 k; pizzas gagnées = 3 − 2 = 1 M\nCoût = 3 ÷ 1 = 3 k robots par million de pizzas (coûts croissants : 1, 2, 3, 4)","int"],
+["Salaire minimum : équilibre à 15 $/h (5 000 livreurs). Salaire minimum à 21 $ : quantité demandée 3 000, quantité offerte 7 000. Combien de personnes sans emploi (surplus)?",4000,"personnes","Surplus = quantité offerte − quantité demandée = 7 000 − 3 000 = 4 000 chômeurs","mar"],
+["Loyer : équilibre à 550 $ (4 000 logements). Plafond à 400 $ : quantité offerte 3 000, quantité demandée 6 000. Pénurie?",3000,"logements","Pénurie = quantité demandée − quantité offerte = 6 000 − 3 000 = 3 000 logements","mar"],
+["Taxe de 0,50 $ par cornet : le prix payé par l'acheteur passe de 3,00 $ à 3,30 $. Quelle part de la taxe paie l'acheteur (en $)?",0.30,"$","3,30 − 3,00 = 0,30 $ payés par l'acheteur\nLe vendeur reçoit 3,30 − 0,50 = 2,80 $ → il absorbe 0,20 $","mar"],
+["PmC = 0,75. Multiplicateur?",4,"","1 ÷ (1 − 0,75) = 1 ÷ 0,25 = 4","bud"],
+["PmC = 0,75 et le gouvernement dépense 100 $ de plus. Hausse totale des revenus dans l'économie?",400,"$","Multiplicateur = 4 → 4 × 100 = 400 $","bud"],
+["Budget fédéral 2026-2027 : revenus 540,3 G$, dépenses 602,6 G$. Solde budgétaire?",-62.3,"G$","540,3 − 602,6 = −62,3 G$ → déficit","bud"],
+["Québec (31 mars 2026) : dette brute 265 547 M$, actifs financiers 19 640 M$. Dette nette (en M$)?",245907,"M$","265 547 − 19 640 = 245 907 M$","bud"],
+["Québec : dette nette 245 907 M$, actifs non financiers 118 509 M$. Déficit cumulé (en M$)?",127398,"M$","245 907 − 118 509 = 127 398 M$ (la « mauvaise dette »)","bud"]
+];
+
+const Q_X=[
+["dep","Qu'est-ce que les frais de la dette (service de la dette)?",[["interet"],["dette"]],"Les intérêts que le gouvernement paie chaque année sur sa dette"],
+["dep","Combien le fédéral a-t-il payé en frais de la dette en 2025-2026?",[["55"]],"Environ 55 G$ (sur 586 G$ de dépenses)"],
+["dep","Quel est le total des revenus et des dépenses du fédéral en 2025-2026?",[["507"],["586"]],"Revenus 507 G$ et dépenses 586 G$"],
+["dep","Nomme 3 sources de revenus du gouvernement fédéral.",{n:3,k:[["particulier","revenu des"],["societe"],["tps","produits et services","taxe"],["assurance-emploi","cotisation"],["douane"],["non-resident"]]},"Impôt sur le revenu des particuliers (238 G$), impôt des sociétés (97 G$), TPS (54 G$), cotisations d'assurance-emploi (32 G$), non-résidents (14 G$), droits de douane (10 G$)"],
+["dep","Nomme 3 grandes dépenses du gouvernement fédéral.",{n:3,k:[["aine","personnes agees"],["dette"],["sante"],["assurance-emploi","emploi"],["enfant"],["perequation"],["programmes sociaux"]]},"Prestations aux aînés (83 G$), frais de la dette (55 G$), transfert en santé (55 G$), assurance-emploi (31 G$), allocation pour enfants (30 G$), péréquation (26 G$)"],
+["dep","Quelle est la plus grande source de revenus du Québec?",[["impot"],["particulier","revenu des"]],"L'impôt des particuliers (46,9 G$, 30 % des revenus)"],
+["dep","Quelle est la 2e source de revenus du Québec?",[["transfert"],["federa"]],"Les transferts fédéraux (30,6 G$, 20 %)"],
+["dep","Quel est le plus gros poste de dépenses du Québec?",[["sante"]],"Santé et Services sociaux (65,5 G$, 40 % du budget)"],
+["dep","Quelle part du budget du Québec va au service de la dette?",[["6"]],"Environ 6 % (9,67 G$)"],
+["dep","Quel était le ratio de la dette nette du Québec au PIB au 31 mars 2024?",[["39"]],"39,0 % du PIB"],
+["dep","Qu'est-ce qu'un déficit budgétaire?",[["depense"],["revenu"],["plus","depass","superieur","negati"]],"Quand les dépenses (y compris le service de la dette) dépassent les revenus : le solde budgétaire est négatif"],
+["dep","Quel est le lien entre les déficits et la dette?",[["accumul","s'ajoute","augment","emprunt"]],"Chaque déficit est financé par un emprunt, qui s'ajoute à la dette : la dette est l'accumulation des déficits"],
+["dep","Par quoi commence la réduction de la dette?",[["elimin","fin"],["deficit"]],"Par l'élimination des déficits budgétaires"],
+["dep","Pourquoi certaines dépenses du gouvernement sont-elles inversement liées à l'activité économique?",[["recession","ralenti","chomage","assurance"]],"En récession, les dépenses comme l'assurance-emploi et l'aide sociale augmentent, alors que les revenus fiscaux baissent"],
+["fis","Qu'est-ce que le taux marginal d'imposition?",[["dernier","prochain","supplementaire","tranche"]],"Le taux qui s'applique au dernier dollar gagné (la tranche la plus haute atteinte)"],
+["fis","Qu'est-ce que le taux moyen d'imposition?",[["impot"],["revenu"],["divis","total","÷","/"]],"L'impôt total à payer ÷ le revenu imposable"],
+["fis","Pourquoi le taux moyen est-il toujours plus bas que le taux marginal (impôt progressif)?",[["tranche","premier","partie"]],"Parce que chaque taux s'applique seulement à la tranche de revenu correspondante : les premiers dollars sont imposés à 0 % ou à des taux plus bas"],
+["fis","Au Québec en 2026, jusqu'à quel revenu le taux provincial est-il de 0 %?",[["18 952","18952"]],"18 952 $"],
+["fis","Quel est le taux provincial le plus élevé au Québec en 2026, et à partir de quel revenu?",[["25,75","25.75"],["132"]],"25,75 % sur la portion du revenu qui dépasse 132 245 $"],
+["fis","Quels sont les taux provinciaux québécois de 2026?",{n:4,k:[["=0"],["=14"],["=19"],["=24"],["25,75","25.75"]]},"0 % (jusqu'à 18 952 $) · 14 % (jusqu'à 54 345 $) · 19 % (jusqu'à 108 680 $) · 24 % (jusqu'à 132 245 $) · 25,75 % (au-delà)"],
+["fis","L'impôt sur le revenu au Québec est-il progressif, à taux unique ou régressif?",[["progressi"]],"Progressif : le taux augmente avec le revenu"],
+["fis","Une taxe à la consommation (TPS/TVQ) est quel type de taxe? Pourquoi peut-elle peser plus lourd sur les pauvres?",[["unique"],["revenu","pauvre","depens","proportion"]],"À taux unique; comme les ménages pauvres dépensent une plus grande part de leur revenu, elle représente une plus grande part de leur revenu"],
+["fis","Qu'est-ce que le point optimal de la courbe de Laffer?",[["sommet","maximum","maximal"],["recette","revenu"]],"Le sommet de la courbe : le taux d'imposition qui donne les recettes fiscales maximales"],
+["fis","Si le taux d'imposition est de 0 % ou de 100 %, combien l'État récolte-t-il selon Laffer?",[["0","rien","aucun"]],"Rien dans les deux cas : à 100 %, personne n'a intérêt à travailler (ou on travaille au noir)"],
+["fp","Quelle est la différence entre un REER et un CELI?",[["deduc","imposable"],["retrait","libre","non impos"]],"REER : cotisations déductibles, retraits imposables. CELI : cotisations non déductibles, revenus et retraits non imposés"],
+["fp","Qu'est-ce que le RAP?",[["acces","propriete"]],"Le Régime d'accès à la propriété : retirer de son REER sans impôt pour acheter une propriété, à rembourser (dans les 17 ans selon la diapo)"],
+["fp","Depuis quand et à partir de quel âge peut-on cotiser à un CELI?",[["2009"],["18"]],"Depuis 2009, à partir de 18 ans"],
+["fp","Que veut dire CELIAPP?",[["compte"],["libre d'impot","epargne"],["propriete"]],"Compte d'épargne libre d'impôt pour l'achat d'une première propriété"],
+["fp","Nomme 4 produits financiers.",{n:4,k:[["bon","tresor"],["cpg","certificat"],["obligation"],["action"],["fcp","fonds commun"],["fnb","negocie"]]},"Bons du Trésor et obligations d'épargne, CPG, obligations, actions, fonds communs de placement (FCP), fonds négociés en bourse (FNB)"],
+["fp","Dans la formule de l'intérêt composé, que représentent t, f et d?",[["taux"],["frequence","capitalis","par an"],["duree","annee"]],"t = taux d'intérêt annuel (en décimal), f = fréquence de capitalisation par année, d = durée en années"],
+["eta","Donne un exemple d'externalité négative et d'externalité positive.",[["pollution","bruit","ges"],["vaccin","education"]],"Négative : la pollution; positive : la vaccination"],
+["eta","Comment l'État limite-t-il les inégalités?",{n:2,k:[["service","universel"],["transfert"],["progressi","impot"]]},"Par des services sociaux universels, des programmes de transferts et des impôts progressifs"],
+["eta","Quelle est la différence entre une intervention sur la structure et une intervention sur la conjoncture?",[["defaillance","structure"],["plein-emploi","plein emploi","conjoncture","stabilis"]],"Structure : limiter les défaillances du marché; conjoncture : stabiliser l'économie pour assurer l'équilibre de plein-emploi"]
+];
+const PG_X=[
+["Intérêts payés chaque année sur la dette","Frais de la dette (service de la dette)","Dette brute","Les frais de la dette = une dépense annuelle. La dette = le stock accumulé.","dep"],
+["Le plus gros poste de dépenses du Québec","Santé et Services sociaux","Éducation","65,5 G$, environ 40 % du budget.","dep"],
+["La 2e source de revenus du Québec","Transferts fédéraux","Impôt des sociétés","30,6 G$ (20 %), après l'impôt des particuliers (46,9 G$).","dep"],
+["Montant accumulé de tous les emprunts passés","Dette","Déficit","Le déficit = une année. La dette = l'accumulation.","dep"],
+["Manque à gagner d'UNE année (dépenses > revenus)","Déficit","Dette","Déficit = flux annuel; dette = stock.","dep"],
+["Taux qui s'applique à ton dernier dollar gagné","Taux marginal","Taux moyen","Taux moyen = impôt total ÷ revenu.","fis"],
+["Impôt total ÷ revenu imposable","Taux moyen","Taux marginal","Le taux moyen est toujours sous le taux marginal dans un système progressif.","fis"],
+["Une personne gagne 15 000 $ au Québec : impôt provincial?","0 $","2 100 $","Les premiers 18 952 $ sont imposés à 0 %.","fis"],
+["Sommet de la courbe de Laffer","Point optimal de taxation","Taux d'imposition de 100 %","Au sommet, les recettes sont maximales.","fis"],
+["Retrait d'un REER pour acheter une première maison","RAP (Régime d'accès à la propriété)","CELIAPP","Le RAP passe par le REER; le CELIAPP est un compte à part.","fp"],
+["Plafond annuel du CELI en 2026","7 000 $","8 000 $","8 000 $ = CELIAPP.","fp"]
+];
+const CAS_X={
+"Revenu ou dépense du gouvernement?":{c:"dep",o:["Revenu","Dépense"],q:[["Impôt sur le revenu des particuliers.","Revenu"],["TPS.","Revenu"],["Cotisations d'assurance-emploi.","Revenu"],["Droits de douane.","Revenu"],["Transferts fédéraux (pour le Québec).","Revenu"],["Prestations aux aînés.","Dépense"],["Frais de la dette.","Dépense"],["Péréquation (pour le fédéral).","Dépense"],["Santé et Services sociaux (Québec).","Dépense"],["Allocation canadienne pour enfants.","Dépense"]]}
+};
+const CX_X=[
+["Revenu imposable de 60 000 $ au Québec (2026). Impôt provincial à payer?",6029.47,"$","Tranche 18 952 à 54 345 $ : 35 393 × 14 % = 4 955,02 $\nTranche 54 345 à 60 000 $ : 5 655 × 19 % = 1 074,45 $\nTotal = 6 029,47 $ · taux moyen = 10,05 % · taux marginal = 19 %","fis"],
+["Revenu imposable de 120 000 $ au Québec (2026). Impôt provincial à payer?",17995.47,"$","35 393 × 14 % = 4 955,02\n54 335 × 19 % = 10 323,65\n(120 000 − 108 680) = 11 320 × 24 % = 2 716,80\nTotal = 17 995,47 $","fis"]
+];
+
+
+const COL={dao:"#4f7a2a",eta:"#b23a24",bud:"#c2571a",dep:"#2b4c7e",fis:"#a86d12",fp:"#1f6f78",mon:"#4e6a78"};
+const COLN={dao:"DA-OA, équilibres, écarts",eta:"Fonctions de l'État, défaillances",bud:"Politique budgétaire",dep:"Budget, dette, déficit",fis:"Taxation, impôt, Laffer",fp:"Finances personnelles",mon:"Monnaie, politique monétaire"};
+const STAR=new Set(Object.keys(COL));
+const RX={fp:/REER|CELI|CELIAPP|placement|\bCPG\b|\bFNB\b|\bFCP\b|produits? financiers?|véhicules? de placement|intérêt composé|\bRAP\b/i,
+ eta:/Musgrave|allocation|redistribution|stabilisation|défaillance|externalit|biens? publics?|monopole|classiques?\b|keynésien|inégalit/i,
+ fis:/Laffer|taxe progressive|taux unique|régressive|taxation|types? de taxe|imposition|taux marginal|taux moyen|tranche/i,
+ dep:/plus gros revenu|source de revenus|revenus du gouvernement|budget fédéral|solde budgétaire|déficit|dette|cote de crédit|agences de notation|surplus budgétaire|prévision|\bbudget\b|ministre des Finances|emprunt/i};
+const tagBud=txt=>{for(const k of ["fp","eta","fis","dep"])if(RX[k].test(txt))return k;return "bud";};
+const MT={cyc:"dao",da:"dao",oa:"dao",eq:"dao",eco:"dao"};
+const keep=k=>["bud","mon","cyc","da","oa","eq","eco"].includes(k);
+const tagPG=p=>p[4]==="bud"?tagBud(p.slice(0,3).join(" ")):(MT[p[4]]||p[4]);
+const PG=[...PG_B,...PG_N.filter(p=>keep(p[4])),...PG_X].map(p=>[p[0],p[1],p[2],p[3],p[4]==="dep"||p[4]==="fis"||p[4]==="fp"||p[4]==="eta"?p[4]:tagPG(p)]);
+const CASMAP={"Quelle fonction de l'État (Musgrave)?":"eta","Expansionniste ou restrictive?":"bud","Quelle politique pour retrouver le plein-emploi?":"bud","Déficit cyclique ou structurel?":"dep","Quel compte ou produit?":"fp","Quel type de taxe?":"fis"};
+const ASMAP={"Rôle de l'État":"eta","Politique budgétaire":"bud","Finances publiques":"dep","Épargne et impôts":"fp"};
+const reObj=(o,map)=>Object.fromEntries(Object.entries(o).filter(([n,d])=>keep(d.c)||["dep","fis","fp","eta"].includes(d.c)).map(([n,d])=>[n,{...d,c:map[n]||MT[d.c]||d.c}]));
+const AS={...reObj(AS_B,{}),...reObj(AS_N,ASMAP)};
+const CAS={...reObj(CAS_B,{}),...reObj(CAS_N,CASMAP),...CAS_X};
+const Q=[...Q_B,...Q_N.filter(q=>keep(q[0])),...Q_X].map(q=>[q[0]==="bud"?tagBud(q[1]+" "+q[3]):(MT[q[0]]||q[0]),q[1],q[2],q[3]]);
+const CX=[...CX_N.filter(x=>x[4]==="bud").map(x=>[x[0],x[1],x[2],x[3],/Multiplicateur|multiplicateur|PmC/.test(x[0])?"bud":"dep"]),...CX_X];
+const EV=[...EV_B,...EV_N];
+const TRUC={dao:TRUC_N.dao,eta:"Musgrave : <b>allocation</b> (services publics), <b>redistribution</b> (inégalités), <b>stabilisation</b> (politiques budgétaire et monétaire). 4 défaillances : <b>externalités, biens publics, inégalités, monopoles</b>. Classiques = équilibre budgétaire; keynésiens = budget au service de l'économie.",
+bud:"Expansionniste : ↓ impôts, ↑ dépenses → <b>DA ↑</b>; ↑ subventions, ↓ TPS/TVQ → <b>OA ↑</b>. Restrictive : ↑ impôts, ↓ dépenses → DA ↓. Multiplicateur = <b>1 ÷ (1 − PmC)</b>. Écart déflationniste → expansionniste; inflationniste → restrictive.",
+dep:"Solde = revenus − dépenses de portefeuilles − <b>service de la dette</b>. Déficit = une année; dette = accumulation. Dette nette = brute − actifs financiers; déficit cumulé = nette − actifs non financiers. Fédéral 2026-27 : 540,3 − 602,6 = −62,3 G$.",
+fis:"Progressive (impôt sur le revenu) · taux unique (TPS/TVQ) · régressive. Impôt = chaque tranche × son taux. Taux <b>marginal</b> = dernier dollar; taux <b>moyen</b> = impôt ÷ revenu. Laffer : au-delà du sommet, ↑ taux → ↓ recettes.",
+fp:"<b>REER</b> : déductible, retrait imposable (sauf RAP). <b>CELI</b> : pas déductible, rien d'imposé, 7 000 $/an. <b>CELIAPP</b> : déductible ET retrait non imposé (1re maison), 8 000 $/an. Véhicule = compte; produit = CPG, FCP, FNB. Cn = C₀(1 + t/f)^(f×d).",
+mon:TRUC_N.mon};
+
+</script>
+<script>
+
+
+const $=i=>document.getElementById(i);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const esc=s=>String(s).replace(/'/g,"\\'");
+const ca=k=>`style="--a:${COL[k]}"`;
+const TABS=[["plan","Méthode"],["fiche","Fiche"],["piege","Pièges"],["assoc","Associer"],["cas","Cas pratiques"],["calc","Calculs"],["daoa","Modèle DA-OA"],["exam","Examen blanc"],["quiz","Quiz écrit"]];
+function show(t){TABS.forEach(([k])=>{$("v-"+k).hidden=k!==t;});[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo(0,0);}
+$("nav").innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" onclick="show('${k}')">${l}</button>`).join("");
+const legend=`<div class="leg">${Object.keys(COL).map(k=>`<span style="background:${COL[k]}">${COLN[k]}</span>`).join("")}</div>`;
+
+/* 01 MÉTHODE */
+const PROF=[["Les fonctions économiques de l'État","eta"],["Les défaillances du marché","eta"],["Les types d'équilibre et d'écart (sous-emploi, suremploi)","dao"],["La politique budgétaire","bud"],["La politique monétaire","mon"],["Le budget du gouvernement (dépenses et revenus)","dep"],["La courbe de Laffer","fis"],["Les fonctions et les types de monnaie","mon"],["Les finances personnelles : REER, CELI, CELIAPP","fp"],["Les types de taxation","fis"],["L'impôt sur le revenu","fis"],["L'offre et la demande globales (DA-OA)","dao"],["La dette, les frais de la dette, le solde budgétaire, le déficit","dep"]];
+$("v-plan").innerHTML=`<div class="card">
+<h2>Ce que le prof a annoncé</h2>
+<p>L'examen <b>n'est pas récapitulatif</b> : seulement les cours 11, 12 et 13 (politique monétaire). Voici sa liste, avec le bloc de couleur où tout se trouve sur cette page :</p>
+<table>${PROF.map(([t,k],i)=>`<tr><td style="width:auto;color:${COL[k]}">${i+1}. ${t}</td><td style="text-align:right"><button class="s" style="margin:0;padding:4px 10px;font-size:12px" onclick="show('fiche');setTimeout(()=>{const e=document.querySelector('[data-k=${k}]');if(e)e.scrollIntoView();},80)">Voir la fiche</button></td></tr>`).join("")}</table>
+<div class="warn">Le prof demande aussi de <b>refaire les exercices sur Léa : cours 11-1, 11-2, 12-1, 12-2 et 13</b>. Je n'y ai pas accès, donc fais-les en plus de cette page : ce sont probablement les modèles de questions de l'examen.</div>
+${legend}
+<h3>Le plan qui marche (environ 2 h 30)</h3>
+<ol>
+<li><b>Fiche (35 min)</b> : lis tout, puis cache la colonne de droite et récite. Les formules par cœur : multiplicateur, solde budgétaire, dette nette, impôt par tranches, intérêt composé.</li>
+<li><b>Modèle DA-OA (20 min)</b> : « Quel est l'impact de… sur l'économie? », avec les politiques budgétaire et monétaire.</li>
+<li><b>Calculs (30 min)</b> : multiplicateur et écart à combler, solde budgétaire, dette, impôt du Québec et du fédéral, taux moyen et marginal, intérêt composé, REER.</li>
+<li><b>Pièges et cas pratiques (30 min)</b> : expansionniste ou restrictive? Prise ou cession en pension? Déficit ou dette? Taux marginal ou moyen?</li>
+<li><b>Examen blanc (30 min)</b> puis refais seulement tes erreurs.</li>
+</ol>
+<h3>Budgétaire vs monétaire : le piège #1</h3>
+<table><tr><th></th><th>Politique budgétaire</th><th>Politique monétaire</th></tr>
+<tr><td>Qui?</td><td>le <b>gouvernement</b></td><td>la <b>Banque du Canada</b></td></tr>
+<tr><td>Outils</td><td>impôts, taxes, dépenses publiques, subventions</td><td>taux directeur, opérations d'open market (prises et cessions en pension)</td></tr>
+<tr><td>Expansionniste</td><td>↓ impôts, ↑ dépenses (DA ↑) · ↑ subventions, ↓ TPS/TVQ (OA ↑)</td><td>↓ taux directeur, prises en pension → DA ↑</td></tr>
+<tr><td>Restrictive</td><td>↑ impôts, ↓ dépenses → DA ↓</td><td>↑ taux directeur, cessions en pension → DA ↓</td></tr>
+<tr><td>Quand?</td><td colspan="2">écart <b>déflationniste</b> (sous-emploi) → expansionniste · écart <b>inflationniste</b> (suremploi) → restrictive</td></tr></table>
+<button class="p" onclick="show('fiche')">Commencer par la fiche →</button> <button class="s" onclick="show('exam')">Faire un examen blanc</button></div>`;
+
+/* 02 FICHE */
+const T=(rows)=>`<table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>`;
+const FM=x=>`<div class="form">${x}</div>`;
+const F_B=[
+["cyc","Fluctuations et cycles économiques",T([
+["Conjoncture économique","Étude de la situation <b>momentanée</b> d'une économie et de son évolution à <b>court terme</b>. = un <b>portrait à un moment donné</b>."],
+["Cycles économiques","Fluctuations <b>périodiques, mais irrégulières</b> de l'activité économique (donc du <b>PIB réel</b>) dans le temps. = une <b>variation dans le temps</b>."]])+
+`<h3>Un cycle complet = 2 phases + 2 points de retournement</h3>${T([
+["Expansion (phase)","le PIB et l'emploi <b>augmentent</b>"],
+["Reprise","partie de l'expansion qui part du <b>creux</b> et dure jusqu'à ce que l'activité revienne au niveau du <b>sommet précédent</b>"],
+["Sommet (point)","sépare la <b>fin d'une expansion</b> et le <b>début d'une récession</b>"],
+["Récession (phase)","le PIB et l'emploi <b>diminuent</b>"],
+["Creux (point)","sépare la <b>fin d'une récession</b> et le <b>début d'une expansion</b>"]])}
+<div class="flow"><span>Creux</span><i>→</i><span>Reprise</span><i>→</i><span>Expansion</span><i>→</i><span>Sommet</span><i>→</i><span>Récession</span><i>→</i><span>Creux</span></div>`],
+
+["da","La demande agrégée (DA)",T([
+["Demande agrégée","Relation entre la <b>quantité demandée de PIB réel</b> et le <b>niveau des prix</b>, ceteris paribus. En d'autres mots : la <b>somme des dépenses</b> que les agents ont l'<b>intention</b> de faire à chaque niveau de prix."],
+["Graphique","axe vertical = <b>niveau des prix (NP)</b> (IIP) · axe horizontal = <b>PIB réel</b> · la courbe DA <b>descend</b> (pente négative)"],
+["Les 4 dépenses","Consommation (C) · Investissement privé brut (I) · Administrations publiques (G) · Exportations nettes (XN)"]])+
+FM("DA = Cp + Ip + Gp + XNp   (p = planifiées)")+
+`<h3>Sur la courbe vs de la courbe</h3>${T([
+["Déplacement SUR la courbe","une variation du <b>niveau des prix</b> → variation de la <b>quantité demandée</b> de PIB réel. Prix ↑ → quantité demandée ↓."],
+["Déplacement DE la courbe","un facteur <b>autre que le niveau des prix</b> fait varier les <b>intentions de dépenses</b> (C, I, G, XN). Dépenses ↑ → DA à <b>droite</b>; dépenses ↓ → DA à <b>gauche</b>. (tableau 6.1, p. 140)"]])}
+<h3>Les facteurs qui déplacent la DA</h3>${T([
+["Consommation (C)","<b>revenu</b> · <b>richesse</b> (épargne / dettes) · <b>attentes</b> sur les prix et les revenus · <b>taux d'intérêt</b> · <b>impôts</b>"],
+["Investissement (I)","<b>taux d'intérêt</b> · <b>profits anticipés</b> · <b>impôt</b> sur les profits des entreprises (et subventions)"],
+["Dépenses publiques (G)","le gouvernement agit par ses dépenses et/ou ses revenus. Changement <b>discrétionnaire</b> : B&S courants (santé, éducation, fonctionnement des ministères) · <b>investissements publics</b> (routes, parcs, écoles)"],
+["Exportations nettes (XN)","<b>revenu intérieur réel des autres pays</b> · <b>taux de change</b>"]])}
+<p class="mut">Réflexes : taux d'intérêt ↑ → on emprunte moins → C et I ↓ → DA à gauche. Récession chez nos partenaires (ex. É.-U.) → ils achètent moins → XN ↓ → DA à gauche. Dollar canadien qui baisse → nos produits moins chers à l'étranger → XN ↑ → DA à droite.</p>`],
+
+["oa","L'offre agrégée (OA)",T([
+["Offre agrégée","La <b>somme des B&S</b> que les entreprises ont l'<b>intention de produire</b> à chaque niveau de prix."],
+["Pourquoi elle monte","prix plus élevés → plus de <b>profits</b> → les entreprises veulent produire plus. La courbe OA <b>monte</b> (pente positive)."],
+["Déplacement SUR la courbe","variation du <b>niveau des prix</b> → variation de la <b>quantité offerte</b>"],
+["Déplacement DE la courbe","un autre facteur change → toute la courbe OA bouge (à droite = plus de production, à gauche = moins)"]])+
+`<h3>Les facteurs qui déplacent l'OA</h3>${T([
+["Coûts de production","<b>salaires</b> · coûts des <b>matériaux</b> · coût de l'<b>énergie</b>. Coûts ↑ → OA à <b>gauche</b>."],
+["Productivité","du <b>travail</b> · du <b>capital</b> (technologie). Productivité ↑ → OA à <b>droite</b>."],
+["Réglementation gouvernementale","<b>taxes ou tarifs</b> (→ gauche) · <b>subventions</b> (→ droite) · autres réglementations"],
+["Autres facteurs","<b>conditions climatiques</b> · <b>climat politique</b>"]])}`],
+
+["eq","Équilibre DA-OA et PIB potentiel",T([
+["Modèle DA-OA","détermine le point d'<b>équilibre</b> entre le <b>PIB réel</b> et le <b>niveau des prix</b> (IIP) : là où DA croise OA. Ex. du livre : PIB 1 000 G$, NP 110."],
+["PIB réel ↔ chômage","<b>relation inverse</b> : PIB réel ↑ → chômage ↓"],
+["Capacité de production","dépend des <b>4 facteurs de production</b> (terre, travail, capital, technologie), <b>fixes à court terme</b>"],
+["PIB potentiel (OALT)","niveau de production que peut soutenir une économie en situation de <b>plein-emploi</b> sans provoquer de <b>poussée inflationniste</b>. Ligne <b>verticale</b> sur le graphique."]])+
+`<h3>Les 4 étapes pour analyser un événement</h3><ol><li>Illustrer la <b>situation initiale</b> avec un graphique.</li><li>L'événement affecte-t-il la <b>DA</b>? Si oui, pourquoi (nommer le <b>poste de dépense</b> : C, I, G ou XN) et déplacer la courbe.</li><li>L'événement affecte-t-il l'<b>OA</b>? Si oui, pourquoi, et déplacer la courbe.</li><li>Identifier l'<b>équilibre final</b> et conclure sur le <b>PIB</b>, le <b>chômage</b> et l'<b>inflation</b>.</li></ol>
+${T([["DA → droite","PIB ↑ · prix ↑ · chômage ↓"],["DA → gauche","PIB ↓ · prix ↓ · chômage ↑"],["OA → droite","PIB ↑ · prix ↓ · chômage ↓"],["OA → gauche","PIB ↓ · prix ↑ · chômage ↑ (le pire : stagflation)"]])}
+<p class="mut">Si la DA et l'OA bougent en même temps, une des variables devient <b>indéterminée</b> (ça dépend de quelle courbe bouge le plus).</p>
+<h3>Les 3 types d'équilibre</h3>${T([
+["Plein-emploi","PIB réel <b>=</b> PIB potentiel · chômage observé <b>=</b> chômage naturel · <b>aucune pression</b> sur les prix"],
+["Suremploi","PIB réel <b>&gt;</b> PIB potentiel · chômage observé <b>&lt;</b> naturel · pression à la <b>hausse</b> sur les prix → <b>écart inflationniste</b>"],
+["Sous-emploi","PIB réel <b>&lt;</b> PIB potentiel · chômage observé <b>&gt;</b> naturel · pression à la <b>baisse</b> sur les prix → <b>écart déflationniste</b>"]])}`],
+
+["eco","Les 3 grands courants de pensée",`<p>Question centrale : <b>quel rôle l'État doit-il jouer</b> pour stabiliser les cycles économiques?</p>`+T([
+["École classique","Adam <b>Smith</b>, David Ricardo, John Stuart Mill. L'économie <b>s'autorégule</b> et reste au plein-emploi. Les salaires s'ajustent <b>instantanément</b> (OA se déplace rapidement) → PIB réel toujours = PIB potentiel. Prônent la <b>liberté économique</b>, la liberté des échanges, le <b>laisser-faire</b>. Mécanisme : surplus ou pénurie de main-d'œuvre → ajustement des <b>salaires</b> → variation des <b>coûts de production</b> → OA bouge."],
+["École keynésienne","John M. <b>Keynes</b>. Le plein-emploi n'est atteint et maintenu que si l'économie est <b>soutenue activement</b> par la politique <b>budgétaire et monétaire</b>. <b>Fin du laisser-faire</b>, <b>intervention de l'État</b>. Salaires <b>rigides</b> à court terme (OA fixe) → il faut agir sur la <b>demande agrégée</b>."],
+["École monétariste","Milton <b>Friedman</b>. L'économie s'autorégule pourvu que le <b>taux de croissance de la monnaie reste constant</b>. Stimuler la DA sans arrêt → seulement de l'<b>inflation</b>. Toute récession ou inflation vient d'une <b>politique monétaire inadéquate</b>. Comme les keynésiens : salaires <b>rigides</b> à court terme. Comme les classiques : <b>rôle minimal</b> de l'État."]])+
+`<h3>Les citations</h3>${T([["Smith (classique)","« Ce n'est pas de la bienveillance du boucher, du brasseur ou du boulanger que nous attendons notre dîner, mais du soin qu'ils apportent à leurs intérêts. »"],["Keynes","« À long terme, nous sommes tous morts. »"],["Friedman (monétariste)","« L'inflation est monétaire et n'est que monétaire. »"]])}
+<p class="mut">Truc : <b>Classique = Laisse faire · Keynes = Interviens sur la DA · Monétariste = Contrôle la Monnaie</b>.</p>`]
+];
+const F_ETA=["eta","Cours 12 — Les fonctions économiques de l'État et les défaillances du marché",T([
+["3 fonctions (Richard Musgrave)","<b>1. Allocation des ressources</b> (services publics) : soins de santé et éducation · justice et sécurité publique · réseaux routiers et transports<br><b>2. Redistribution</b> (réduire les inégalités) : taxes et impôts · salaire minimum et fixation des prix · assurance chômage et invalidité · subventions, aide sociale, aide aux étudiants<br><b>3. Stabilisation</b> : politique budgétaire et politique monétaire (expansionnistes ou restrictives)"],
+["Structure vs conjoncture","interventions sur la <b>structure</b> = limiter les défaillances du marché · interventions sur la <b>conjoncture</b> = assurer l'équilibre de plein-emploi"]])+
+`<h3>Les 4 défaillances du marché (économie mixte)</h3>${T([["1. Externalités","à <b>internaliser</b>. Négatives : conséquences négatives (pollution). Positives : conséquences positives (vaccination)."],["2. Biens publics","assurer leur production : biens <b>non rivaux</b> et <b>non exclusifs</b> (éclairage des rues)"],["3. Inégalités","services sociaux universels · programmes de transferts · impôts progressifs"],["4. Monopoles","règlementer les monopoles et la concurrence"]])}
+<h3>Classiques vs keynésiens sur le rôle de l'État</h3>${T([["Classiques","interventions pour stabiliser = <b>nuisibles</b>, empirent la situation · l'<b>équilibre budgétaire</b> doit être la priorité · la facilité d'emprunt pousse à intervenir de façon excessive · les citoyens deviennent dépendants → déficits chroniques"],["Keynésiens","rôle de <b>premier plan</b> pour stabiliser le PIB, l'emploi et l'inflation · le budget est un <b>instrument au service de l'économie</b> · une économie en santé avant un budget équilibré · chercher l'équilibre à tout prix <b>aggrave</b> la récession ou la surchauffe"]])}`];
+const F_BUD=["bud","Cours 12 — La politique budgétaire",T([
+["Définition","politique selon laquelle le <b>gouvernement</b> se sert de l'<b>impôt sur le revenu</b>, des <b>taxes</b> et des <b>dépenses publiques</b> pour stimuler ou freiner la croissance de l'économie"],
+["Expansionniste (stimuler)","↓ impôts → <b>DA ↑</b> · ↑ dépenses du gouvernement → <b>DA ↑</b> · ↑ subventions aux entreprises → <b>OA ↑</b> · ↓ taxes indirectes (TPS, TVQ) → <b>OA ↑</b>"],
+["Restrictive (freiner la croissance et l'inflation)","↑ impôts → <b>DA ↓</b> · ↓ dépenses du gouvernement → <b>DA ↓</b>"],
+["Pour retrouver le plein-emploi (fig. 6.9)","écart <b>déflationniste</b> (PIB réel &lt; potentiel) → expansionniste : DA vers la droite · écart <b>inflationniste</b> (PIB réel &gt; potentiel) → restrictive : DA vers la gauche"]])+
+`<h3>L'effet multiplicateur des dépenses</h3><p>Chaque dollar dépensé par l'État est un dollar gagné par un autre agent, qui le redépense en partie, et ainsi de suite. Il dépend de la <b>propension marginale à consommer (PmC)</b> et de la façon dont les dépenses sont financées.</p>
+${FM("Multiplicateur = 1 ÷ (1 − PmC) = 1 ÷ PmÉ        PmÉ = 1 − PmC")}${FM("PmC = 0,75 → PmÉ = 0,25 → multiplicateur = 4 → 100 $ dépensés = 400 $ de revenus")}${FM("Dépense nécessaire pour combler un écart = écart ÷ multiplicateur")}`];
+const F_DEP=["dep","Cours 12 — Le budget, le solde budgétaire, la dette",T([
+["Budget","<b>prévision</b> des dépenses et des revenus pour une période. Le ministre des Finances prévoit d'abord la croissance du PIB réel, l'inflation et les taux d'intérêt. Certaines dépenses sont <b>inversement liées</b> à l'activité économique (en récession : assurance-emploi ↑, revenus fiscaux ↓)."],
+["Solde budgétaire","revenus − dépenses de portefeuilles (fonctionnement, services à la population, investissement) − <b>service de la dette</b>. Positif = surplus, négatif = <b>déficit</b>, nul = équilibre."],
+["Déficit","se finance par un <b>emprunt</b> → s'ajoute à la dette"],
+["Déficit cyclique","découle d'un <b>ralentissement</b> économique"],
+["Déficit structurel","présent même en période de <b>plein-emploi</b> (autres causes que l'activité économique)"],
+["Frais de la dette","= service de la dette : les <b>intérêts</b> payés chaque année sur la dette (fédéral 2025-2026 : 55 G$; Québec : 9,67 G$, ≈ 6 % du budget)"]])+
+`${FM("Solde budgétaire = revenus − dépenses de portefeuilles − service de la dette")}
+<h3>Le budget fédéral</h3>${T([["2026-2027","revenus <b>540,3 G$</b>, dépenses <b>602,6 G$</b> → déficit <b>62,3 G$</b> (1,8 % du PIB, ≈ 10,3 % des dépenses)"],["Revenus 2025-2026 (507 G$)","impôt sur le revenu des <b>particuliers 238 G$</b> (le plus gros) · impôt des sociétés 97 G$ · TPS 54 G$ · autres 51 G$ · cotisations d'assurance-emploi 32 G$ · non-résidents 14 G$ · sociétés d'État 11 G$ · droits de douane 10 G$"],["Dépenses 2025-2026 (586 G$)","autres 289 G$ · prestations aux <b>aînés 83 G$</b> · <b>frais de la dette 55 G$</b> · transfert en santé 55 G$ · assurance-emploi 31 G$ · allocation pour enfants 30 G$ · péréquation 26 G$ · transfert programmes sociaux 17 G$"],["Solde projeté","déficits d'environ 53 à 66 G$ par année jusqu'en 2030-2031"]])}
+<h3>Le budget du Québec (2025-2026)</h3>${T([["Revenus","impôt des <b>particuliers 46,9 G$ (30 %)</b> · <b>transferts fédéraux 30,6 G$ (20 %)</b> · taxes à la consommation 28,9 G$ (18 %) · revenus divers 15,3 G$ · impôt des sociétés 12,5 G$ (8 %) · cotisations au Fonds des services de santé 9,2 G$ · droits et permis 6,2 G$ · entreprises du gouvernement 5,3 G$ · impôt foncier scolaire 1,3 G$"],["Dépenses","<b>Santé et Services sociaux 65,5 G$ (40 %)</b> · Éducation 23,5 G$ (14 %) · Enseignement supérieur 11,3 G$ (7 %) · <b>service de la dette 9,7 G$ (6 %)</b> · Famille 9,3 G$ · Transports 7,3 G$ · Emploi et Solidarité 5,8 G$ · Affaires municipales 5,6 G$ · Économie 4,5 G$ · Environnement 2,4 G$ · autres 20,8 G$"]])}
+<h3>La dette</h3>${T([["Dette brute","montant total dû par l'État (son <b>passif</b>) : dette non échue + comptes de pensions (Québec 31 mars 2026 : 265,5 G$)"],["Dette nette","dette brute − <b>actifs financiers</b>"],["Déficit cumulé","dette brute − actifs financiers − <b>actifs non financiers</b> (« mauvaise dette »)"],["Ratio dette/PIB","(dette ÷ PIB) × 100. Dette nette au 31 mars 2024 : fédéral 46,4 %, Québec 39,0 %, moyenne des provinces 29,9 %. Le Québec vise à le réduire (cibles en 2032-2033 et 2037-2038, loi sur le Fonds des générations)."],["Détenteurs (2021)","76 % des Canadiens (Banque du Canada 33 %, assurances et caisses de retraite 18 %, autres 17 %), 24 % des étrangers"],["Agences de notation","évaluent le <b>risque de non-remboursement</b>; bonne cote → <b>taux d'intérêt plus bas</b> (Québec : AA−, Aa2…, perspective stable)"],["Endettement : pour","améliorer le niveau de vie · investir dans des projets qui stimulent la croissance · stabiliser l'activité"],["Endettement : contre","alourdir le fardeau fiscal · impact sur les générations futures · impact sur la cote de crédit"],["Réduire la dette","d'abord éliminer les déficits. Avec un surplus : ↑ dépenses de programmes, ↓ impôts et taxes, rembourser une partie de la dette (pas mutuellement exclusifs)"]])}
+${FM("Dette nette = dette brute − actifs financiers")}${FM("Déficit cumulé = dette brute − actifs financiers − actifs non financiers")}${FM("Ratio dette/PIB = (dette ÷ PIB) × 100")}`];
+const F_FIS=["fis","Cours 12 — Les types de taxation, l'impôt sur le revenu, la courbe de Laffer",T([
+["Taxe progressive","le <b>pourcentage</b> de taxation <b>augmente</b> avec le revenu (impôt sur le revenu des particuliers)"],
+["Taxe à taux unique","le même taux pour tous, peu importe le revenu (taxes à la consommation : TPS, TVQ)"],
+["Taxe régressive","le taux par rapport au revenu <b>diminue</b> quand le revenu augmente"],
+["Taux marginal","le taux de la <b>tranche</b> où tombe ton dernier dollar"],
+["Taux moyen","impôt total ÷ revenu imposable (toujours sous le taux marginal dans un système progressif)"]])+
+`<h3>Taux d'imposition 2026</h3>${T([["Québec","<b>0 %</b> jusqu'à 18 952 $ · <b>14 %</b> de 18 952 à 54 345 $ · <b>19 %</b> de 54 345 à 108 680 $ · <b>24 %</b> de 108 680 à 132 245 $ · <b>25,75 %</b> au-delà de 132 245 $"],["Fédéral (après abattement du Québec)","0 % jusqu'à 16 452 $ · 11,69 % jusqu'à 58 523 $ · 17,12 % jusqu'à 117 045 $ · 21,71 % jusqu'à 181 440 $ · 24,22 % jusqu'à 258 482 $ · 27,55 % au-delà"]])}
+${FM("Impôt = somme de (partie du revenu dans chaque tranche × taux de la tranche)")}
+<p class="mut">Ex. 60 000 $ au Québec : (54 345 − 18 952) × 14 % = 4 955,02 $ + (60 000 − 54 345) × 19 % = 1 074,45 $ → <b>6 029,47 $</b>. Taux moyen 10,05 %, taux marginal 19 %. Les contribuables de 100 000 $ et plus (8,9 % des contribuables) paient 46,9 % de l'impôt.</p>
+<h3>La courbe de Laffer</h3><p>Relation entre les <b>taux d'imposition</b> et les <b>recettes</b> du gouvernement. Après un certain point (le <b>point optimal</b>, au <b>sommet</b> de la courbe), hausser le taux diminue l'incitation au travail et développe le <b>marché noir</b> : les recettes <b>baissent</b>. À 0 % et à 100 %, les recettes sont nulles.</p>`];
+const F_FP=["fp","Cours 12 — Les finances personnelles",T([
+["REER","Régime enregistré d'épargne-retraite : cotisations <b>déductibles</b> (diminuent le revenu imposable, au fédéral et au provincial) · revenus de placement <b>exempts</b> jusqu'au retrait · retraits <b>imposables</b>, sauf pour le <b>RAP</b> (Régime d'accès à la propriété), à rembourser dans les 17 ans"],
+["CELI","Compte d'épargne libre d'impôt : revenus de placement <b>non imposés</b> · cotisations <b>non déductibles</b> · 18 ans et plus, depuis 2009 · droits qui s'<b>accumulent</b> chaque année : 5 000 $ (2009-2012), 5 500 $ (2013-2014), 10 000 $ (2015), 5 500 $ (2016-2018), 6 000 $ (2019-2023), <b>7 000 $ depuis 2024</b>"],
+["CELIAPP","Compte d'épargne libre d'impôt pour l'achat d'une première propriété : cotisations <b>déductibles</b> · revenus non imposés · retraits <b>non imposables</b> pour une première propriété · <b>8 000 $/an</b>, 40 000 $ à vie · combinable avec le RAP"],
+["Produits financiers","bons du Trésor et obligations d'épargne · certificats de placement garanti (<b>CPG</b>) · obligations · actions · fonds communs de placement (<b>FCP</b>) · fonds négociés en bourse (<b>FNB</b>)"],
+["Véhicule vs produit","le REER et le CELI sont des <b>véhicules</b> de placement (des comptes); les CPG, FCP et FNB sont des <b>produits</b> financiers qu'on place dans ces comptes"]])+
+`${FM("Intérêt composé : Cn = C₀ × (1 + t/f)^(f × d)")}<p class="mut">Cn = capital final · C₀ = capital initial · t = taux annuel en décimal · f = capitalisations par an (12 = mensuel) · d = durée en années.</p>`];
+const F_MON=["mon","Cours 13 — La monnaie et la politique monétaire",T([
+["Monnaie","instrument économique utilisé comme <b>moyen d'échange</b> dans les transactions"],
+["3 fonctions","<b>moyen d'échange et de paiement</b> (élimine la double coïncidence du troc) · <b>unité de compte</b> (mesurer et comparer les valeurs) · <b>réserve de valeur</b> (conserver la valeur dans le temps)"],
+["4 types","<b>marchandise</b> (or, sel) · <b>fiduciaire</b> (billets, pièces) · <b>scripturale</b> (dépôts bancaires : chèques, cartes, virements) · <b>numérique</b> (cryptomonnaies)"],
+["Système monétaire canadien","3 niveaux : 1) Banque du Canada · 2) institutions de dépôt (banques à charte, caisses populaires, sociétés de fiducie et de prêt hypothécaire) · 3) entreprises et individus"],
+["5 fonctions des institutions de dépôt","recevoir les dépôts · accorder des prêts · réduire les coûts d'emprunt · diluer le risque · offrir un système de paiement"],
+["Politique monétaire","actions de la banque centrale pour influencer les <b>conditions de crédit</b> et la <b>quantité de monnaie</b>. Buts : contrôle de l'inflation, soutien à la croissance, stabilité du système financier."],
+["4 fonctions de la Banque du Canada","gestionnaire des <b>billets</b> · <b>prêteur de dernier ressort</b> · <b>agent financier</b> de l'État fédéral · maître d'œuvre de la <b>politique monétaire</b>"],
+["Fonction principale","la <b>stabilité des prix</b> (inflation stable) a préséance sur tout le reste"],
+["Instrument principal","le <b>taux cible du financement à un jour</b> = <b>taux directeur</b> : le taux auquel la Banque souhaite que les institutions se prêtent entre elles pour une journée"],
+["Fourchette opérationnelle","ex. taux directeur 2,25 % → plancher <b>2,20 %</b> (taux de rémunération des dépôts) · plafond <b>2,50 %</b> (taux officiel d'escompte)"],
+["Annonces","<b>8 par année</b> (2026 : 28 janv., 18 mars, 29 avril, 10 juin, 15 juillet, 2 sept., 28 oct., 9 déc.)"]])+
+`<h3>Expansionniste vs restrictive</h3>${T([["Expansionniste","Banque <b>baisse</b> le taux directeur → emprunter coûte moins cher → plus de prêts → plus de monnaie → C et I ↑ → <b>DA ↑</b> (stimule l'activité… et l'inflation)"],["Restrictive","Banque <b>hausse</b> le taux directeur → emprunter coûte plus cher → moins de prêts → masse monétaire ↓ → <b>DA ↓</b> → freine l'inflation"],["Prise en pension","la Banque <b>achète</b> des titres du gouvernement (rachat le lendemain à prix fixé) → offre de monnaie ↑ → <b>taux à un jour ↓</b>"],["Cession en pension","la Banque <b>vend</b> des titres du gouvernement → offre de monnaie ↓ → <b>taux à un jour ↑</b>"]])}
+<h3>La chaîne d'effets (fig. 8.5)</h3>
+<div class="flow"><span>Taux directeur ↓</span><i>→</i><span>Fonds disponibles ↑, taux d'intérêt ↓</span><i>→</i><span>Dollar se déprécie</span><i>→</i><span>C et I ↑ · XN ↑</span><i>→</i><span>DA ↑</span><i>→</i><span>PIB réel ↑ et prix ↑</span></div>
+<p class="mut">L'inverse pour une hausse : dollar s'apprécie, C, I et XN ↓, DA ↓, PIB réel et prix ↓. Marché monétaire (fig. 8.2) : taux de 3,75 % → 3,50 % avec des prises en pension (fonds 100 → 102 G$); → 4,00 % avec des cessions en pension (100 → 98 G$).</p>
+<div class="warn"><b>Monétaire</b> = Banque du Canada (taux, monnaie). <b>Budgétaire</b> = gouvernement (impôts, taxes, dépenses). Les deux servent la fonction de <b>stabilisation</b>.</div>`];;
+const MTF={cyc:"dao",da:"dao",oa:"dao",eq:"dao",eco:"dao"};
+const FICHE=[...F_B.map(x=>[MTF[x[0]],"Cours 11 — "+x[1],x[2]]),F_ETA,F_BUD,F_DEP,F_FIS,F_FP,F_MON];
+$("v-fiche").innerHTML=`<div class="card"><h2>Fiche — cours 11, 12 et 13</h2>${legend}<p class="mut">Saute à une section :</p><div class="chips">${FICHE.map((f,i)=>`<button class="chip" ${ca(f[0])} onclick="document.getElementById('fc${i}').scrollIntoView({behavior:'smooth'})">${f[1].split(" — ").pop()}</button>`).join("")}</div><button class="p noprint" onclick="window.print()">Télécharger la fiche en PDF</button></div>`+FICHE.map(([k,t,h],i)=>`<div class="card" id="fc${i}" data-k="${k}" ${ca(k)}><h2 style="color:${COL[k]}">${t}</h2>${h}</div>`).join("");
+/* ③ PIÈGES */
+let pgF=new Set(Object.keys(COL)),pgO,pgI,pgS,pgStreak,pgBest=0,pgW,pgDone;
+function pgHome(){$("v-piege").innerHTML=`<div class="card"><h2>Pièges : choisis le bon jumeau</h2>
+<p>Deux concepts qu'on confond facilement. Tu lis la situation et tu choisis le bon. Pas de chrono : vise la <b>série la plus longue sans erreur</b>.</p>
+<div class="chips">${Object.keys(COL).map(k=>`<button class="chip ${pgF.has(k)?"on":""}" ${ca(k)} onclick="pgTog('${k}')">${COLN[k]} (${PG.filter(p=>p[4]===k).length})</button>`).join("")}</div>
+<button class="p" onclick="pgStart()">Commencer (${PG.filter(p=>pgF.has(p[4])).length} pièges)</button></div>`;}
+window.pgTog=k=>{pgF.has(k)?pgF.delete(k):pgF.add(k);pgHome();};
+window.pgStart=(list)=>{pgO=shuf(list||PG.filter(p=>pgF.has(p[4])));if(!pgO.length)return;pgI=0;pgS=0;pgStreak=0;pgW=[];pgRender();};
+function pgRender(){const v=$("v-piege");if(pgI>=pgO.length){v.innerHTML=`<div class="card"><h2>Score : ${pgS}/${pgO.length}</h2><p>Meilleure série : <b>${pgBest}</b></p>${pgW.length?`<h3>Tes pièges à revoir</h3><ul class="err">${pgW.map(p=>`<li ${ca(p[4])}><span class="tag">${COLN[p[4]]}</span> ${p[0]} → <b>${p[1]}</b> (pas ${p[2]})</li>`).join("")}</ul><button class="p" onclick="pgStart(pgW.slice())">Refaire mes erreurs (${pgW.length})</button>`:"<p>Aucune erreur.</p>"}<button class="s" onclick="pgHome()">Menu</button></div>`;return;}
+ const p=pgO[pgI];pgDone=false;const opts=shuf([p[1],p[2]]);
+ v.innerHTML=`<div class="card" ${ca(p[4])}><div class="stat"><span>Piège <b>${pgI+1}/${pgO.length}</b></span><span>Score <b>${pgS}</b></span><span>Série <b>${pgStreak}</b></span><span>Record <b>${pgBest}</b></span></div><div class="bar"><div style="width:${pgI/pgO.length*100}%"></div></div>
+ <span class="tag">${COLN[p[4]]}</span><div class="big">${p[0]}</div>
+ <div class="duel">${opts.map(o=>`<button onclick="pgPick(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="pgf"></div></div>`;}
+window.pgPick=(btn,o)=>{if(pgDone)return;pgDone=true;const p=pgO[pgI],ok=o===p[1];
+ [...btn.parentNode.children].forEach(b=>{if(b.textContent===p[1])b.classList.add("good");else if(b===btn)b.classList.add("bad");});
+ if(ok){pgS++;pgStreak++;pgBest=Math.max(pgBest,pgStreak);}else{pgStreak=0;pgW.push(p);}
+ $("pgf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Oui!":"Piège!"} <b>${p[1]}</b>, pas ${p[2]}.<div class="tip">${p[3]}</div></div><button class="p" id="pgn" onclick="pgI++;pgRender()">Suivant →</button>`;$("pgn").focus();};
+pgHome();
+
+/* ④ ASSOCIER */
+let asN,asSel,asErr,asLeft;
+function asHome(){$("v-assoc").innerHTML=`<div class="card"><h2>Associer</h2><p>Clique un élément à gauche, puis sa définition à droite.</p>${Object.entries(AS).map(([n,d])=>`<button class="chip" ${ca(d.c)} style="--a:${COL[d.c]};margin:4px" onclick="asStart('${esc(n)}')">${n}</button>`).join("")}</div><div id="asb"></div>`;}
+window.asStart=n=>{asN=n;asSel=null;asErr=0;const d=AS[n];asLeft=d.p.length;
+ $("asb").innerHTML=`<div class="card" ${ca(d.c)}><h2 style="color:${COL[d.c]}">${n}</h2><div class="stat"><span>Restant <b id="asr">${asLeft}</b></span><span>Erreurs <b id="ase">0</b></span></div>
+ <div class="cols"><div>${shuf(d.p.map((x,i)=>[x[0],i])).map(([t,i])=>`<div class="tile" data-i="${i}" data-s="L" onclick="asClick(this)">${t}</div>`).join("")}</div>
+ <div>${shuf(d.p.map((x,i)=>[x[1],i])).map(([t,i])=>`<div class="tile" data-i="${i}" data-s="R" onclick="asClick(this)">${t}</div>`).join("")}</div></div><div id="asf"></div></div>`;$("asb").scrollIntoView({behavior:"smooth"});};
+window.asClick=el=>{if(el.classList.contains("done"))return;
+ if(!asSel||asSel.dataset.s===el.dataset.s){if(asSel)asSel.classList.remove("sel");asSel=el;el.classList.add("sel");return;}
+ if(asSel.dataset.i===el.dataset.i){[asSel,el].forEach(t=>{t.classList.remove("sel");t.classList.add("done");});asSel=null;asLeft--;$("asr").textContent=asLeft;
+  if(!asLeft)$("asf").innerHTML=`<div class="fb ok">${asErr===0?"Parfait, zéro erreur!":"Terminé avec "+asErr+" erreur(s). Refais-le pour viser 0."}</div><button class="p" onclick="asStart('${esc(asN)}')">Refaire</button>`;}
+ else{asErr++;$("ase").textContent=asErr;const a=asSel;[a,el].forEach(t=>t.classList.add("bad"));setTimeout(()=>{[a,el].forEach(t=>t.classList.remove("bad","sel"));},450);asSel=null;}};
+asHome();
+
+/* ⑤ CAS PRATIQUES */
+let csN,csO,csI,csS,csW,csDone;
+function csHome(){$("v-cas").innerHTML=`<div class="card"><h2>Cas pratiques</h2><p>Une situation concrète, tu choisis la bonne catégorie. C'est le format des questions d'application.</p>${Object.entries(CAS).map(([n,d])=>`<button class="chip" style="--a:${COL[d.c]};margin:4px" onclick="csStart('${esc(n)}')">${n} (${d.q.length})</button>`).join("")}<br><button class="p" style="margin-top:12px" onclick="csStart('Tout mélangé')">Tout mélangé (${Object.values(CAS).reduce((s,d)=>s+d.q.length,0)})</button></div><div id="csb"></div>`;}
+window.csStart=(n,list)=>{csN=n;const all=list||(n==="Tout mélangé"?Object.entries(CAS).flatMap(([k,d])=>d.q.map(q=>[q[0],q[1],k])):CAS[n].q.map(q=>[q[0],q[1],n]));csO=shuf(all);csI=0;csS=0;csW=[];csRender();$("csb").scrollIntoView({behavior:"smooth"});};
+function csRender(){const b=$("csb");if(csI>=csO.length){b.innerHTML=`<div class="card"><h2>Score : ${csS}/${csO.length}</h2>${csW.length?`<h3>À revoir</h3><ul class="err">${csW.map(q=>`<li>${q[0]} → <b>${q[1]}</b></li>`).join("")}</ul><button class="p" onclick="csStart(csN,csW.slice())">Refaire mes erreurs (${csW.length})</button>`:"<p>Parfait!</p>"}<button class="s" onclick="csStart(csN)">Recommencer</button></div>`;return;}
+ const q=csO[csI],d=CAS[q[2]];csDone=false;
+ b.innerHTML=`<div class="card" ${ca(d.c)}><div class="stat"><span>Cas <b>${csI+1}/${csO.length}</b></span><span>Score <b>${csS}</b></span></div><div class="bar"><div style="width:${csI/csO.length*100}%"></div></div>
+ <span class="tag">${q[2]}</span><div class="big">${q[0]}</div><div class="opts">${d.o.map(o=>`<button onclick="csPick(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="csf"></div></div>`;}
+window.csPick=(btn,o)=>{if(csDone)return;csDone=true;const q=csO[csI],ok=o===q[1];
+ [...btn.parentNode.children].forEach(x=>{if(x.textContent===q[1])x.classList.add("good");else if(x===btn)x.classList.add("bad");});
+ if(ok)csS++;else csW.push(q);
+ $("csf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse!":"C'était : <b>"+q[1]+"</b>"}</div><button class="p" id="csn" onclick="csI++;csRender()">Suivant →</button>`;$("csn").focus();};
+csHome();
+
+/* ⑥ CALCULS */
+const rnd=(a,b,s=1)=>Math.round((a+Math.random()*(b-a))/s)*s;
+const fr=(n,d=2)=>Number(n).toLocaleString("fr-CA",{minimumFractionDigits:0,maximumFractionDigits:d});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const QCB=[[18952,0],[54345,.14],[108680,.19],[132245,.24],[Infinity,.2575]];
+const FDB=[[16452,0],[58523,.1169],[117045,.1712],[181440,.2171],[258482,.2422],[Infinity,.2755]];
+function impB(R,B){let t=0,prev=0;const st=[];for(const [lim,r] of B){if(R<=prev)break;const part=Math.min(R,lim)-prev;if(r>0&&part>0){t+=part*r;st.push(`${fr(Math.round(prev))} à ${lim===Infinity?"…":fr(Math.min(R,lim))} $ : ${fr(part)} × ${fr(r*100,2)} % = ${fr(part*r)} $`);}prev=lim;}return{t,st,marg:B.find(([l])=>R<=l)[1]};}
+const GEN={
+bud:[
+()=>{const c=rnd(0.5,0.9,0.05),m=1/(1-c);return{q:`PmC = ${fr(c)}. Multiplicateur?`,ans:m,u:"",st:`PmÉ = 1 − ${fr(c)} = ${fr(1-c)}\nMultiplicateur = 1 ÷ (1 − ${fr(c)}) = 1 ÷ ${fr(1-c)} = ${fr(m)}`};},
+()=>{const c=pick([0.5,0.6,0.75,0.8,0.9]),g=rnd(5,80),m=1/(1-c);return{q:`PmC = ${fr(c)}. Le gouvernement augmente ses dépenses de ${g} G$. Hausse totale du revenu (PIB)?`,ans:m*g,u:"G$",st:`Multiplicateur = 1 ÷ (1 − ${fr(c)}) = ${fr(m)}\nHausse = ${fr(m)} × ${g} = ${fr(m*g)} G$`};},
+()=>{const m=rnd(2,10,0.5),dy=rnd(20,200,10);return{q:`Le multiplicateur est ${fr(m)}. De combien faut-il augmenter les dépenses publiques pour faire monter le PIB de ${dy} G$?`,ans:dy/m,u:"G$",st:`Dépense nécessaire = ${dy} ÷ ${fr(m)} = ${fr(dy/m)} G$`};},
+()=>{const m=rnd(2,8),c=1-1/m;return{q:`Le multiplicateur vaut ${m}. Quelle est la PmC?`,ans:c,u:"",tol:0.006,st:`m = 1 ÷ (1 − PmC) → 1 − PmC = 1 ÷ ${m} = ${fr(1/m,3)}\nPmC = 1 − ${fr(1/m,3)} = ${fr(c,3)}`};},
+()=>{const pe=rnd(0.1,0.5,0.05),c=1-pe,m=1/pe;return{q:`La propension marginale à épargner (PmÉ) est ${fr(pe)}. Multiplicateur?`,ans:m,u:"",st:`PmC = 1 − ${fr(pe)} = ${fr(c)}\nMultiplicateur = 1 ÷ (1 − PmC) = 1 ÷ PmÉ = 1 ÷ ${fr(pe)} = ${fr(m)}`};},
+()=>{const pot=rnd(900,1200,10),gap=rnd(10,60,5)*pick([1,-1]),c=pick([0.5,0.75,0.8]),m=1/(1-c),dg=-gap/m;return{q:`PIB réel = ${pot+gap} G$, PIB potentiel = ${pot} G$, PmC = ${fr(c)}. De combien faut-il changer les dépenses publiques pour revenir au plein-emploi? (− pour une baisse)`,ans:dg,u:"G$",st:`Écart = ${pot+gap} − ${pot} = ${gap} G$ → ${gap<0?"écart déflationniste (sous-emploi) → politique EXPANSIONNISTE":"écart inflationniste (suremploi) → politique RESTRICTIVE"}\nMultiplicateur = ${fr(m)}\nΔG = ${-gap} ÷ ${fr(m)} = ${fr(dg)} G$`};}
+],
+dep:[
+()=>{const R=rnd(400,600,0.1),D=rnd(380,600,0.1),S=rnd(20,60,0.1),v=R-D-S;return{q:`Revenus ${fr(R)} G$, dépenses de portefeuilles ${fr(D)} G$, service de la dette ${fr(S)} G$. Solde budgétaire?`,ans:v,u:"G$",st:`Solde = ${fr(R)} − ${fr(D)} − ${fr(S)} = ${fr(v)} G$ → ${v<0?"DÉFICIT (financé par emprunt)":"SURPLUS"}`};},
+()=>{const d=rnd(800,1400,5),p=rnd(2500,3200,5),v=d/p*100;return{q:`Dette ${fr(d)} G$, PIB ${fr(p)} G$. Ratio dette/PIB?`,ans:v,u:"%",st:`(${fr(d)} ÷ ${fr(p)}) × 100 = ${fr(v)} %`};},
+()=>{const r=rnd(30,60,0.1),p=rnd(2500,3200,10),d=r*p/100;return{q:`Le ratio dette/PIB est de ${fr(r)} % et le PIB vaut ${fr(p)} G$. Montant de la dette?`,ans:d,u:"G$",st:`Dette = ${fr(r)} % × ${fr(p)} = ${fr(r/100,4)} × ${fr(p)} = ${fr(d)} G$`};},
+()=>{const b=rnd(150000,300000,500),af=rnd(10000,40000,500),anf=rnd(60000,130000,500),k=pick([0,1]);return k?{q:`Dette brute ${fr(b)} M$, actifs financiers ${fr(af)} M$. Dette nette?`,ans:b-af,u:"M$",st:`Dette nette = ${fr(b)} − ${fr(af)} = ${fr(b-af)} M$`}:{q:`Dette brute ${fr(b)} M$, actifs financiers ${fr(af)} M$, actifs non financiers ${fr(anf)} M$. Déficit cumulé?`,ans:b-af-anf,u:"M$",st:`Déficit cumulé = ${fr(b)} − ${fr(af)} − ${fr(anf)} = ${fr(b-af-anf)} M$`};},
+()=>{const d=rnd(30,80,0.1),dep=rnd(450,650,0.1),v=d/dep*100;return{q:`Déficit de ${fr(d)} G$ pour des dépenses totales de ${fr(dep)} G$. Le déficit représente quel % des dépenses?`,ans:v,u:"%",st:`${fr(d)} ÷ ${fr(dep)} × 100 = ${fr(v)} %  (ex. budget 2026-2027 : 62,3 ÷ 602,6 = 10,3 %)`};},
+()=>{const f=rnd(20,70),t=rnd(400,650),v=f/t*100;return{q:`Frais de la dette ${f} G$ sur des dépenses totales de ${t} G$. Part des dépenses consacrée aux frais de la dette?`,ans:v,u:"%",st:`${f} ÷ ${t} × 100 = ${fr(v)} %  (fédéral 2025-2026 : 55 ÷ 586 = 9,4 %)`};}
+],
+fis:[
+()=>{const R=rnd(20000,160000,500),r=impB(R,QCB);return{q:`Revenu imposable de ${fr(R)} $. Impôt du QUÉBEC à payer (taux 2026 : 0 % jusqu'à 18 952 $, 14 % jusqu'à 54 345 $, 19 % jusqu'à 108 680 $, 24 % jusqu'à 132 245 $, 25,75 % au-delà)?`,ans:r.t,u:"$",st:r.st.join("\n")+`\nTotal = ${fr(r.t)} $ · taux moyen = ${fr(r.t/R*100)} % · taux marginal = ${fr(r.marg*100)} %`};},
+()=>{const R=rnd(20000,200000,500),r=impB(R,FDB);return{q:`Revenu imposable de ${fr(R)} $. Impôt FÉDÉRAL à payer (après abattement du Québec, 2026 : 0 % jusqu'à 16 452 $, 11,69 % jusqu'à 58 523 $, 17,12 % jusqu'à 117 045 $, 21,71 % jusqu'à 181 440 $, 24,22 % jusqu'à 258 482 $, 27,55 % au-delà)?`,ans:r.t,u:"$",st:r.st.join("\n")+`\nTotal = ${fr(r.t)} $ · taux marginal fédéral = ${fr(r.marg*100,2)} %`};},
+()=>{const R=rnd(25000,150000,500),r=impB(R,QCB);return{q:`Revenu imposable de ${fr(R)} $ au Québec. TAUX MOYEN d'imposition provincial?`,ans:r.t/R*100,u:"%",st:r.st.join("\n")+`\nImpôt = ${fr(r.t)} $\nTaux moyen = ${fr(r.t)} ÷ ${fr(R)} × 100 = ${fr(r.t/R*100)} %  (taux marginal : ${fr(r.marg*100)} %)`};},
+()=>{const R=rnd(20000,150000,500),r=impB(R,QCB);return{q:`Revenu imposable de ${fr(R)} $ au Québec. TAUX MARGINAL provincial?`,ans:r.marg*100,u:"%",st:`${fr(R)} $ tombe dans la tranche imposée à ${fr(r.marg*100)} % → c'est le taux sur le dernier dollar gagné.`};}
+],
+fp:[
+()=>{const c0=rnd(500,10000,100),t=rnd(2,8,0.5),f=pick([1,4,12]),d=rnd(2,15),v=c0*Math.pow(1+t/100/f,f*d);return{q:`Tu places ${fr(c0)} $ à ${fr(t)} % par année, capitalisé ${f===1?"annuellement (f = 1)":f===4?"trimestriellement (f = 4)":"mensuellement (f = 12)"}, pendant ${d} ans. Capital final?`,ans:v,u:"$",st:`Cn = C₀ × (1 + t/f)^(f×d) = ${fr(c0)} × (1 + ${fr(t/100,4)}/${f})^(${f}×${d})\n= ${fr(c0)} × ${fr(Math.pow(1+t/100/f,f*d),5)} = ${fr(v)} $`};},
+()=>{const c0=rnd(1000,5000,500),t=rnd(3,7),d=rnd(5,20),v=c0*Math.pow(1+t/100,d)-c0;return{q:`Tu places ${fr(c0)} $ dans un CELI à ${t} % par année (capitalisé annuellement) pendant ${d} ans. Combien d'intérêts gagnés, libres d'impôt?`,ans:v,u:"$",st:`Cn = ${fr(c0)} × (1,${String(t).padStart(2,"0")})^${d} = ${fr(v+c0)} $\nIntérêts = ${fr(v+c0)} − ${fr(c0)} = ${fr(v)} $ (pas imposés dans un CELI)`};},
+()=>{const c=rnd(1000,8000,500),m=pick([0.2569,0.3312,0.3712,0.4571]),v=c*m;return{q:`Tu cotises ${fr(c)} $ à ton REER. Ton taux marginal combiné est de ${fr(m*100,2)} %. Économie d'impôt cette année?`,ans:v,u:"$",st:`La cotisation REER est déductible : elle réduit ton revenu imposable de ${fr(c)} $\nÉconomie = ${fr(c)} × ${fr(m*100,2)} % = ${fr(v)} $ (l'impôt sera payé plus tard, au retrait)`};}
+]};
+
+let caF=new Set(Object.keys(GEN)),caCur,caS=0,caN=0,caMode="gen",caX=0,caDone;
+function caHome(){$("v-calc").innerHTML=`<div class="card"><h2>Calculs</h2><p>Arrondis à 2 décimales (virgule ou point, comme tu veux). Après chaque réponse, tu vois la solution étape par étape.</p>
+<button class="p" onclick="caCours()">Exercices du cours (${CX.length})</button>
+<h3>Ou génère des exercices au hasard</h3><div class="chips">${Object.keys(GEN).map(k=>`<button class="chip ${caF.has(k)?"on":""}" ${ca(k)} onclick="caTog('${k}')">${COLN[k]}</button>`).join("")}</div>
+<button class="p" onclick="caGo()">Générer des exercices</button></div><div id="cab"></div>`;}
+window.caTog=k=>{caF.has(k)?caF.delete(k):caF.add(k);caHome();};
+window.caCours=()=>{caMode="cours";caX=0;caS=0;caN=0;caNext();};
+window.caGo=()=>{if(!caF.size)return;caMode="gen";caS=0;caN=0;caNext();};
+function caNext(){if(caMode==="cours"){if(caX>=CX.length){$("cab").innerHTML=`<div class="card"><h2>Exercices du cours : ${caS}/${CX.length}</h2><button class="p" onclick="caCours()">Recommencer</button> <button class="s" onclick="caGo()">Passer aux exercices au hasard</button></div>`;return;}
+  const x=CX[caX];caCur={q:x[0],ans:x[1],u:x[2],st:x[3],c:x[4],tol:x[5]};caX++;}
+ else{const k=pick([...caF]);caCur=pick(GEN[k])();caCur.c=k;}
+ caDone=false;const c=caCur;
+ $("cab").innerHTML=`<div class="card" ${ca(c.c)}><div class="stat"><span>${caMode==="cours"?"Exercice du cours <b>"+caX+"/"+CX.length+"</b>":"Exercice au hasard"}</span><span>Score <b>${caS}/${caN}</b></span></div>
+ <span class="tag">${COLN[c.c]}</span><div class="big">${c.q}</div><input id="cai" inputmode="decimal" autocomplete="off" placeholder="Ta réponse${c.u?" (en "+c.u+")":""}…"><div id="caf"></div><div id="cabt"><button class="p" onclick="caSub()">Valider</button><button class="s" onclick="caSub(true)">Montre-moi</button></div></div>`;
+ const i=$("cai");i.focus();i.onkeydown=e=>{if(e.key==="Enter"){caDone?caNext():caSub();}};$("cab").scrollIntoView({behavior:"smooth",block:"nearest"});}
+window.caNext=caNext;
+window.caSub=skip=>{if(caDone)return;const raw=$("cai").value.replace(/\s/g,"").replace(/[%$]|G\$/gi,"").replace(",",".");const v=parseFloat(raw);if(!skip&&isNaN(v))return;caDone=true;caN++;
+ const c=caCur,tol=c.tol!==undefined?c.tol:Math.max(0.06,Math.abs(c.ans)*0.003);const ok=!skip&&Math.abs(v-c.ans)<=tol;if(ok)caS++;
+ $("caf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Exact!":skip?"Voici la solution :":"Pas tout à fait."} <b>Réponse : ${fr(c.ans,c.tol&&c.tol<0.01?3:2)}${c.u?" "+c.u:""}</b><div class="steps">${c.st}</div></div>`;
+ $("cabt").innerHTML=`<button class="p" onclick="caNext()">Suivant →</button>`;$("cai").focus();};
+caHome();
+
+/* 06 MODÈLE DA-OA */
+const effet=(s,t)=>{const y=s+t,p=s-t;const f=v=>v>0?"↑":v<0?"↓":(s!==0&&t!==0?"?":"=");return{PIB:f(y),NP:f(p),CHO:y>0?"↓":y<0?"↑":(s!==0&&t!==0?"?":"=")};};
+const OPT={DA:[["1","Droite"],["-1","Gauche"],["0","Aucun"]],OA:[["1","Droite"],["-1","Gauche"],["0","Aucun"]],PIB:[["↑","↑"],["↓","↓"],["=","="],["?","Indéterminé"]],NP:[["↑","↑"],["↓","↓"],["=","="],["?","Indéterminé"]],CHO:[["↑","↑"],["↓","↓"],["=","="],["?","Indéterminé"]]};
+const LAB={DA:"Courbe DA",OA:"Courbe OA",PIB:"PIB réel",NP:"Niveau des prix",CHO:"Chômage"};
+const GC={da:"#3d74b8",oa:"#5d9a33",eq:"#d08a1c",pot:"#c23a22"};
+function svgDAOA(s,t){const X=y=>40+y*30,Y=p=>270-p*25,k=1.3;
+ const da=(sh,cls)=>`<line x1="${X(1)}" y1="${Y(9+1.6*sh-0.8)}" x2="${X(10)}" y2="${Y(9+1.6*sh-8)}" stroke="${GC.da}" stroke-width="2.5" ${cls}/>`;
+ const oa=(sh,cls)=>`<line x1="${X(0.5)}" y1="${Y(1-1.6*sh+0.4)}" x2="${X(10)}" y2="${Y(1-1.6*sh+8)}" stroke="${GC.oa}" stroke-width="2.5" ${cls}/>`;
+ const y0=5,p0=5,y1=5+k*(s+t),p1=5+0.8*k*(s-t),moved=!!(s||t);
+ const dash='stroke-dasharray="5 4" opacity=".5"';
+ const cl=v=>Math.max(14,Math.min(262,v));
+ const guide=(y,p,col,lp,ly)=>`<line x1="40" y1="${Y(p)}" x2="${X(y)}" y2="${Y(p)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="${X(y)}" y1="${Y(p)}" x2="${X(y)}" y2="270" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 3"/><text x="36" y="${Y(p)+4}" text-anchor="end" style="fill:${col};font-size:11px">${lp}</text><text x="${X(y)}" y="283" text-anchor="middle" style="fill:${col};font-size:11px">${ly}</text>`;
+ return `<svg class="sim" viewBox="0 0 360 300"><defs><clipPath id="pl"><rect x="40" y="20" width="310" height="250"/></clipPath></defs>
+ <line x1="${X(5)}" y1="30" x2="${X(5)}" y2="270" stroke="${GC.pot}" stroke-width="2" stroke-dasharray="6 4"/><text x="${X(5)+5}" y="40" style="fill:${GC.pot}">PIB potentiel</text>
+ <g clip-path="url(#pl)">${moved?da(0,dash)+oa(0,dash):""}${da(s*k,"")}${oa(t*k,"")}</g>
+ ${moved?guide(y0,p0,"#8f8a80","P₀","Y₀"):""}${guide(y1,p1,GC.eq,moved?"P₁":"P*",moved?"Y₁":"Y*")}
+ <line x1="40" y1="20" x2="40" y2="270" stroke="currentColor"/><line x1="40" y1="270" x2="350" y2="270" stroke="currentColor"/>
+ <text x="44" y="16">Niveau des prix</text><text x="292" y="297">PIB réel</text>
+ <text x="${X(8.6)}" y="${cl(Y(9+1.6*s*k-0.8*8.6)+16)}" style="fill:${GC.da};font-weight:600">DA${s?"₁":""}</text><text x="${X(8.6)}" y="${cl(Y(1-1.6*t*k+0.8*8.6)-8)}" style="fill:${GC.oa};font-weight:600">OA${t?"₁":""}</text>
+ ${moved?`<circle cx="${X(y0)}" cy="${Y(p0)}" r="5" fill="var(--paper)" stroke="#8f8a80" stroke-width="2"/>`:""}
+ <circle cx="${X(y1)}" cy="${Y(p1)}" r="5.5" fill="${GC.eq}"/>
+ </svg>`;}
+
+let evO,evI,evS,evN,evPick,evDone,evW;
+function daHome(){$("v-daoa").innerHTML=`<div class="card"><h2>Modèle DA-OA</h2><p>La question classique : <b>« Quel est l'impact de l'événement… sur l'économie? »</b> Pour chaque événement, choisis le déplacement de la DA et de l'OA, puis l'effet sur le PIB réel, le niveau des prix et le chômage. Le graphique et l'explication s'affichent après.</p>
+<p class="mut">On part toujours du plein-emploi. « Indéterminé » = quand les deux courbes bougent et qu'on ne peut pas savoir sans connaître la taille des déplacements.</p>
+<button class="p" onclick="evStart()">Commencer (${EV.length} événements)</button></div>${svgDemo()}<div id="dab"></div>`;}
+function svgDemo(){return `<div class="card" ${ca("eq")}><h3 style="margin-top:0">Les 4 déplacements à connaître</h3><div class="cols">${[[1,0,"DA → droite"],[-1,0,"DA → gauche"],[0,1,"OA → droite"],[0,-1,"OA → gauche"]].map(([s,t,l])=>{const e=effet(s,t);return `<div><b>${l}</b>${svgDAOA(s,t)}<div class="mut">PIB ${e.PIB} · prix ${e.NP} · chômage ${e.CHO}</div></div>`}).join("")}</div></div>`;}
+window.evStart=(list)=>{evO=shuf(list||EV);evI=0;evS=0;evN=0;evW=[];evRender();};
+function evRender(){const b=$("dab");if(evI>=evO.length){b.innerHTML=`<div class="card"><h2>Score : ${evS}/${evN} réponses</h2>${evW.length?`<button class="p" onclick="evStart(evW.slice())">Refaire mes erreurs (${evW.length})</button>`:"<p>Aucune erreur.</p>"}<button class="s" onclick="evStart()">Recommencer</button></div>`;b.scrollIntoView({behavior:"smooth"});return;}
+ const e=evO[evI];evPick={};evDone=false;
+ b.innerHTML=`<div class="card" ${ca("eq")}><div class="stat"><span>Événement <b>${evI+1}/${evO.length}</b></span><span>Score <b>${evS}/${evN}</b></span></div><div class="bar"><div style="width:${evI/evO.length*100}%"></div></div>
+ <div class="big">${e[0]}</div>${Object.keys(OPT).map(k=>`<div class="pickrow"><b>${LAB[k]}</b><div class="seg" data-k="${k}">${OPT[k].map(([v,l])=>`<button data-v="${v}" onclick="evSel('${k}','${v}',this)">${l}</button>`).join("")}</div></div>`).join("")}
+ <div id="evf"></div><div id="evb"><button class="p" onclick="evSub()">Valider</button><button class="s" onclick="evSub(true)">Montre-moi</button></div></div>`;b.scrollIntoView({behavior:"smooth",block:"nearest"});}
+window.evSel=(k,v,btn)=>{if(evDone)return;evPick[k]=v;[...btn.parentNode.children].forEach(x=>x.classList.toggle("on",x===btn));};
+window.evSub=skip=>{if(evDone)return;if(!skip&&Object.keys(OPT).some(k=>evPick[k]===undefined)){$("evf").innerHTML=`<p class="mut">Choisis une réponse pour les 5 lignes.</p>`;return;}
+ evDone=true;const e=evO[evI],ef=effet(e[1],e[2]),good={DA:String(e[1]),OA:String(e[2]),PIB:ef.PIB,NP:ef.NP,CHO:ef.CHO};let n=0,miss=false;
+ Object.keys(OPT).forEach(k=>{const seg=document.querySelector(`.seg[data-k="${k}"]`);[...seg.children].forEach(x=>{if(x.dataset.v===good[k])x.classList.add("good");else if(x.dataset.v===evPick[k])x.classList.add("bad");x.classList.remove("on");});if(!skip&&evPick[k]===good[k])n++;else miss=true;});
+ evS+=n;evN+=5;if(miss)evW.push(e);
+ const sens=v=>v>0?"à droite":v<0?"à gauche":"ne bouge pas";
+ $("evf").innerHTML=`<div class="fb ${!miss?"ok":"no"}">${skip?"Voici la réponse.":!miss?"Parfait, 5/5.":"Tu as "+n+"/5."}<br><b>DA ${sens(e[1])} · OA ${sens(e[2])}</b> → PIB ${ef.PIB} · prix ${ef.NP} · chômage ${ef.CHO}<div class="tip">${e[3]}</div>${svgDAOA(e[1],e[2])}<div class="mut">Pointillés = situation initiale (plein-emploi) · point plein = nouvel équilibre${e[1]+e[2]>0?" · au-delà du PIB potentiel → <b>suremploi</b> (écart inflationniste)":e[1]+e[2]<0?" · sous le PIB potentiel → <b>sous-emploi</b> (écart déflationniste)":""}</div></div>`;
+ $("evb").innerHTML=`<button class="p" onclick="evI++;evRender()">Suivant →</button>`;};
+daHome();
+
+/* ⑦ QUIZ ÉCRIT */
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j;}return m[a.length][b.length];}
+const words=a=>a.split(/[^a-z0-9-]+/).filter(Boolean);
+function has(a,kk){if(a.includes(kk))return true;if(kk.includes(" ")||kk.length<5)return false;const tol=kk.length>=8?2:1;
+ return words(a).some(w=>{for(let L=kk.length-1;L<=kk.length+1;L++){if(w.length>=L-1&&lev(w.slice(0,L),kk)<=tol)return true;}return false;});}
+function match(a,k){const kk=norm(k);
+ if(kk==="#incond")return a.includes("inconditionn")||a.includes("inconditon");
+ if(kk==="#cond")return /conditionn|conditon/.test(a.replace(/inconditi?on+\w*/g,""));
+ if(kk[0]==="="){const t=kk.slice(1);return words(a).concat(words(a.replace(/-/g," "))).some(w=>w===t||(t.length>=6&&lev(w,t)<=1));}
+ if(kk[0]==="!"){const t=kk.slice(1);return words(a).concat(words(a.replace(/-/g," "))).some(w=>w.startsWith(t));}
+ if(/^\d+$/.test(kk))return new RegExp("(^|\\D)"+kk+"(\\D|$)").test(a);
+ return has(a,kk);}
+function check(q,a){a=norm(a);const r=q[2];if(!Array.isArray(r))return r.k.filter(g=>g.some(k=>match(a,k))).length>=r.n;return r.every(g=>g.some(k=>match(a,k)));}
+let qzF=new Set(Object.keys(COL)),qzO,qzI,qzS,qzW,qzDone,qzRound=1;
+function qzHome(){$("v-quiz").innerHTML=`<div class="card"><h2>Quiz écrit</h2><p>Tu écris la réponse. Accents, majuscules et petites fautes sont acceptés. Après chaque question : la réponse + un truc de la couleur du thème.</p>
+<div class="chips">${Object.keys(COL).map(k=>`<button class="chip ${qzF.has(k)?"on":""}" ${ca(k)} onclick="qzTog('${k}')">${COLN[k]} (${Q.filter(q=>q[0]===k).length})</button>`).join("")}</div>
+<button class="p" onclick="qzGo()">Commencer (${Q.filter(q=>qzF.has(q[0])).length} questions)</button></div>`;}
+window.qzTog=k=>{qzF.has(k)?qzF.delete(k):qzF.add(k);qzHome();};
+window.qzGo=()=>{const l=Q.filter(q=>qzF.has(q[0]));if(!l.length)return;qzRound=1;qzStart(l);};
+function qzStart(l){qzO=shuf(l);qzI=0;qzS=0;qzW=[];qzRender();}
+function qzRender(){const v=$("v-quiz");if(qzI>=qzO.length)return qzEnd();const q=qzO[qzI];qzDone=false;
+ v.innerHTML=`<div class="card" ${ca(q[0])}><div class="stat"><span>Question <b>${qzI+1}/${qzO.length}</b> ${qzRound>1?"(reprise des erreurs)":""}</span><span>Score <b>${qzS}</b></span></div><div class="bar"><div style="width:${qzI/qzO.length*100}%"></div></div>
+ <span class="tag">${COLN[q[0]]}</span><div class="big">${q[1]}</div><input id="qa" autocomplete="off" placeholder="Écris ta réponse…"><div class="mut" style="margin-top:5px">Entrée = valider</div>
+ <div id="qf"></div><div id="qb"><button class="p" onclick="qzSub()">Valider</button><button class="s" onclick="qzSub(true)">Je sais pas</button></div></div>`;
+ const i=$("qa");i.focus();i.onkeydown=e=>{if(e.key==="Enter"){qzDone?qzNext():qzSub();}};}
+window.qzSub=skip=>{if(qzDone)return;const q=qzO[qzI],a=$("qa").value;if(!skip&&!a.trim())return;qzDone=true;
+ const ok=!skip&&check(q,a);if(ok)qzS++;else qzW.push(q);
+ $("qf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse!":"Pas tout à fait."}<br><b>Réponse :</b> ${q[3]}<div class="tip">${TRUC[q[0]]}</div></div>`;
+ $("qb").innerHTML=`<button class="p" onclick="qzNext()">Suivante →</button>${ok||skip?"":`<button class="s" onclick="qzOver()">J'avais raison</button>`}`;$("qa").focus();};
+window.qzOver=()=>{qzS++;qzW.pop();qzNext();};
+window.qzNext=()=>{qzI++;qzRender();};
+function qzEnd(){const pct=Math.round(qzS/qzO.length*100);
+ $("v-quiz").innerHTML=`<div class="card"><h2>Terminé! ${qzS}/${qzO.length} (${pct} %)</h2><p>${pct>=90?"T'es prêt.":pct>=70?"Pas pire! Revois tes erreurs.":"Relis la fiche des couleurs où tu as le plus d'erreurs, puis refais-les."}</p>
+ ${qzW.length?`<h3>À revoir</h3><ul class="err">${qzW.map(q=>`<li ${ca(q[0])}><span class="tag">${COLN[q[0]]}</span> <b>${q[1]}</b><br>→ ${q[3]}</li>`).join("")}</ul><button class="p" onclick="qzRound++;qzStart(qzW.slice())">Refaire seulement mes erreurs (${qzW.length})</button>`:""}
+ <button class="s" onclick="qzHome()">Menu du quiz</button></div>`;}
+qzHome();
+/* EXAMEN BLANC */
+let exN=40,exMode="a",exO,exI,exS,exW,exDone,exRes;
+function exHome(){$("v-exam").innerHTML=`<div class="card"><h2>Examen blanc</h2><p>Un mélange comme le vrai examen : questions à écrire, pièges et cas pratiques, de toute la matière. Seulement la matière annoncée par le prof (cours 11, 12 et 13), environ la moitié à écrire et la moitié à choix.</p>
+<label class="lab" style="display:block;font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:12px 0 6px">Longueur</label><div class="chips">${[20,40,60,100].map(n=>`<button class="chip ${exN===n?"on":""}" onclick="exN=${n};exHome()">${n} questions</button>`).join("")}</div>
+<button class="p" style="margin-top:14px" onclick="exStart()">Commencer l'examen blanc</button></div>`;}
+function exPool(f){const P=[];Q.filter(q=>f(q[0])).forEach(q=>P.push({t:"q",th:q[0],q}));PG.filter(p=>f(p[4])).forEach(p=>P.push({t:"pg",th:p[4],p}));
+ Object.entries(CAS).forEach(([n,d])=>{if(f(d.c))d.q.forEach(x=>P.push({t:"cas",th:d.c,n,x}));});return P;}
+function exPick(P,n){const by={q:[],pg:[],cas:[]};shuf(P).forEach(x=>by[x.t].push(x));const want={q:Math.round(n*.5),pg:Math.round(n*.25)};want.cas=n-want.q-want.pg;
+ let out=[];for(const t of["q","pg","cas"])out=out.concat(by[t].splice(0,want[t]));const rest=shuf([...by.q,...by.pg,...by.cas]);while(out.length<n&&rest.length)out.push(rest.pop());return out;}
+window.exStart=list=>{let o;if(list)o=list;else if(exMode==="w"){const ns=Math.round(exN*.65);o=exPick(exPool(k=>STAR.has(k)),ns).concat(exPick(exPool(k=>!STAR.has(k)),exN-ns));}
+ else if(exMode==="s")o=exPick(exPool(k=>STAR.has(k)),exN);else o=exPick(exPool(()=>true),exN);
+ exO=shuf(o);exI=0;exS=0;exW=[];exRes={};exRender();};
+function exRender(){const v=$("v-exam");if(exI>=exO.length)return exEnd();const it=exO[exI];exDone=false;const head=`<div class="stat"><span>Question <b>${exI+1}/${exO.length}</b></span><span>Score <b>${exS}</b></span></div><div class="bar"><div style="width:${exI/exO.length*100}%"></div></div><span class="tag">${COLN[it.th]}</span>`;
+ if(it.t==="q"){v.innerHTML=`<div class="card" ${ca(it.th)}>${head}<div class="big">${it.q[1]}</div><input id="exa" autocomplete="off" placeholder="Écris ta réponse…"><div id="exf"></div><div id="exb"><button class="p" onclick="exSubQ()">Valider</button><button class="s" onclick="exSubQ(true)">Je sais pas</button></div></div>`;const i=$("exa");i.focus();i.onkeydown=e=>{if(e.key==="Enter")exDone?exNext():exSubQ();};}
+ else if(it.t==="pg"){const p=it.p,opts=shuf([p[1],p[2]]);v.innerHTML=`<div class="card" ${ca(it.th)}>${head}<div class="mut" style="margin-top:6px">Choisis le bon terme</div><div class="big">${p[0]}</div><div class="duel">${opts.map(o=>`<button onclick="exPick2(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="exf"></div></div>`;}
+ else{const d=CAS[it.n];v.innerHTML=`<div class="card" ${ca(it.th)}>${head}<div class="mut" style="margin-top:6px">${it.n}</div><div class="big">${it.x[0]}</div><div class="opts">${d.o.map(o=>`<button onclick="exPick2(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="exf"></div></div>`;}
+ window.scrollTo(0,0);}
+function exMark(ok){const it=exO[exI];exRes[it.th]=exRes[it.th]||[0,0];exRes[it.th][1]++;if(ok){exS++;exRes[it.th][0]++;}else exW.push(it);}
+window.exSubQ=skip=>{if(exDone)return;const it=exO[exI],a=$("exa").value;if(!skip&&!a.trim())return;exDone=true;const ok=!skip&&check(it.q,a);exMark(ok);
+ $("exf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse.":"Pas tout à fait."}<br><b>Réponse :</b> ${it.q[3]}</div>`;
+ $("exb").innerHTML=`<button class="p" onclick="exNext()">Suivante →</button>${ok||skip?"":`<button class="s" onclick="exOver()">J'avais raison</button>`}`;$("exa").focus();};
+window.exOver=()=>{const it=exO[exI];exS++;exRes[it.th][0]++;exW.pop();exNext();};
+window.exPick2=(btn,o)=>{if(exDone)return;exDone=true;const it=exO[exI],good=it.t==="pg"?it.p[1]:it.x[1],ok=o===good;exMark(ok);
+ [...btn.parentNode.children].forEach(b=>{if(b.textContent===good)b.classList.add("good");else if(b===btn)b.classList.add("bad");});
+ $("exf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse.":"C'était : <b>"+good+"</b>"}${it.t==="pg"?`<div class="tip">${it.p[3]}</div>`:""}</div><button class="p" id="exn" onclick="exNext()">Suivante →</button>`;$("exn").focus();};
+window.exNext=()=>{exI++;exRender();};
+function exEnd(){const pct=Math.round(exS/exO.length*100);const rows=Object.keys(COL).filter(k=>exRes[k]).map(k=>{const [a,b]=exRes[k],p=Math.round(a/b*100);return `<tr><td style="color:${COL[k]}">${COLN[k]}</td><td>${a}/${b}</td><td style="width:45%"><div class="bar" style="margin:6px 0"><div style="width:${p}%;background:${COL[k]}"></div></div></td><td>${p} %</td></tr>`;}).join("");
+ const ans=it=>it.t==="q"?`<b>${it.q[1]}</b><br>→ ${it.q[3]}`:it.t==="pg"?`${it.p[0]} → <b>${it.p[1]}</b>`:`${it.x[0]} → <b>${it.x[1]}</b>`;
+ $("v-exam").innerHTML=`<div class="card"><h2>Résultat : ${exS}/${exO.length} (${pct} %)</h2><p>${pct>=85?"Solide. Refais tes erreurs et t'es prêt.":pct>=65?"Pas pire. Concentre-toi sur les blocs les plus bas ci-dessous.":"Retourne à la fiche des blocs les plus bas, puis refais un examen blanc."}</p>
+ <h3>Par bloc de matière</h3><table>${rows}</table>
+ ${exW.length?`<h3>À revoir (${exW.length})</h3><ul class="err">${exW.map(it=>`<li ${ca(it.th)}><span class="tag">${COLN[it.th]}</span> ${ans(it)}</li>`).join("")}</ul><button class="p" onclick="exStart(exW.slice())">Refaire seulement mes erreurs</button>`:""}
+ <button class="s" onclick="exHome()">Nouvel examen blanc</button></div>`;window.scrollTo(0,0);}
+exHome();
+
+show("plan");
+
+</script>
+</body></html>
