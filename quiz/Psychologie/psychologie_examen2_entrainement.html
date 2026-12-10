@@ -1,0 +1,948 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psychologie — Examen 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3efe6;--pan:#fbf9f4;--ink:#1c1b19;--mut:#6b665c;--line:#d9d2c3;--red:#c23a22;--ok:#2f7a3a;--no:#b3261e;--hl:#f0e3b8;--a:var(--red);--b:var(--ink)}
+@media(prefers-color-scheme:dark){:root{--paper:#181713;--pan:#211f1a;--ink:#ece6d8;--mut:#a39d8f;--line:#38342c;--hl:#4a4024;--ok:#5fae6a;--no:#e26a5c}
+ .card h2[style],.tag,td:first-child{filter:brightness(1.7) saturate(.8)}}
+*{box-sizing:border-box}
+body{font:15.5px/1.55 "IBM Plex Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);margin:0;padding:0 16px 40px}
+.wrap{max-width:860px;margin:auto}
+header{padding:28px 0 14px;border-bottom:1px solid var(--ink)}
+header .k{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+header h1{font:600 2.1em/1.1 Newsreader,serif;margin:.15em 0 .2em}
+header p{color:var(--mut);margin:0}
+nav{display:flex;overflow-x:auto;position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--line);margin-bottom:18px;counter-reset:t;scrollbar-width:none}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:12px 12px 10px;cursor:pointer;font:500 14px "IBM Plex Sans",sans-serif;margin:0;white-space:nowrap;border-radius:0}
+nav button::before{counter-increment:t;content:"0" counter(t) " ";font:500 11px "IBM Plex Mono",monospace;color:var(--mut)}
+nav button.on{color:var(--ink);border-bottom-color:var(--red)}
+nav button.on::before{color:var(--red)}
+.card{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--a);border-radius:3px;padding:20px 22px;margin-bottom:14px}
+h2{font:600 1.45em/1.2 Newsreader,serif;margin:.1em 0 .6em}
+h3{font:600 1.12em Newsreader,serif;margin:1.3em 0 .45em;padding-bottom:3px;border-bottom:1px solid var(--line)}
+button{font:600 14.5px "IBM Plex Sans",sans-serif;padding:9px 15px;border:0;border-radius:3px;cursor:pointer;margin:6px 6px 0 0}
+.p{background:var(--ink);color:var(--paper)}.p:hover{background:var(--red);color:#fff}
+.s{background:transparent;color:var(--ink);border:1px solid var(--line)}.s:hover{border-color:var(--ink)}
+input{width:100%;font:16px "IBM Plex Sans",sans-serif;padding:11px 12px;border:1px solid var(--line);border-bottom:2px solid var(--ink);border-radius:2px;background:var(--paper);color:var(--ink)}
+input:focus{outline:none;border-bottom-color:var(--a)}
+.fb{margin-top:12px;padding:11px 14px;border-radius:2px}.ok{background:color-mix(in srgb,var(--ok) 11%,transparent);border-left:3px solid var(--ok)}.no{background:color-mix(in srgb,var(--no) 9%,transparent);border-left:3px solid var(--no)}
+.tip{margin-top:9px;padding:9px 12px;background:var(--paper);border:1px dashed var(--line);font-size:.93em}
+.mut{color:var(--mut);font-size:.88em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.chip{border:1px solid var(--a);background:transparent;color:var(--ink);border-radius:2px;padding:6px 11px;margin:0;font-weight:500;font-size:.88em}
+.chip.on{background:var(--a);color:#fff}
+.tag{display:inline-block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--a);border:1px solid currentColor;padding:2px 7px;border-radius:2px}
+.big{font:500 1.18em/1.4 Newsreader,serif;margin:.6em 0 .5em}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:7px;margin-top:10px}
+.opts button,.duel button{margin:0;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-align:left;font-weight:500}
+.opts button{border-left:3px solid var(--a)}
+.opts button:hover,.duel button:hover{border-color:var(--ink)}
+.good{background:color-mix(in srgb,var(--ok) 16%,var(--paper))!important;border-color:var(--ok)!important}.bad{background:color-mix(in srgb,var(--no) 14%,var(--paper))!important;border-color:var(--no)!important}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.duel button{padding:16px 12px;font-size:1.02em;text-align:center}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font:500 12px "IBM Plex Mono",monospace;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}.stat b{color:var(--ink)}
+.bar{height:3px;background:var(--line);margin:6px 0 14px}.bar div{height:100%;background:var(--a);transition:.3s}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{border:1px solid var(--line);border-left:3px solid var(--a);border-radius:2px;padding:9px 11px;cursor:pointer;background:var(--paper);font-size:.93em;user-select:none;margin-bottom:7px}
+.tile.sel{background:var(--hl);border-color:var(--ink)}
+.tile.done{border-color:var(--ok);opacity:.45;cursor:default}
+ol li,ul li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.93em;margin:6px 0}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}th{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+td:first-child{font-weight:600;color:var(--a);width:30%}
+.leg{display:flex;flex-wrap:wrap;gap:6px}.leg span{color:#fff;border-radius:2px;padding:3px 9px;font:500 11.5px "IBM Plex Mono",monospace}
+.warn{background:var(--hl);border-left:3px solid #b8860b;padding:9px 12px;margin:10px 0;font-size:.93em}
+.g{font:500 11px "IBM Plex Mono",monospace;color:#8a5d00;background:var(--hl);padding:0 4px;border-radius:2px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.g{color:#f0c86a}}
+ul.err li{margin:7px 0}
+.steps{font:13.5px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;margin-top:7px}
+.form{border:1px solid var(--line);background:var(--paper);padding:8px 12px;margin:6px 0;font:14px "IBM Plex Mono",monospace}
+table.st{font:13.5px/1.5 "IBM Plex Mono",monospace;max-width:520px;border:1px solid var(--line);background:var(--paper)}
+.st td{padding:3px 10px;border:0;width:auto!important;color:var(--ink)!important;font-weight:400;filter:none!important}.st td:last-child{text-align:right;white-space:nowrap}.st tr.h td{font-weight:600;text-align:center;border-bottom:1px solid var(--ink)}.st tr.t td{border-top:1px solid var(--ink);font-weight:600}.st tr.s td{font-weight:600;padding-top:8px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.flow span{border:1px solid var(--line);background:var(--paper);padding:6px 10px;font-size:.9em}.flow i{color:var(--mut);font-style:normal}
+.ex{display:inline-block;vertical-align:middle;font:600 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);padding:2px 7px;border-radius:2px;margin-left:4px}
+@media print{
+ :root{--paper:#fff;--pan:#fff;--ink:#1c1b19;--mut:#555;--line:#ccc;--hl:#f3ead0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font-size:11pt;padding:0;background:#fff}
+ nav,.noprint,section:not(#v-fiche){display:none!important}
+ #v-fiche{display:block!important}
+ header{padding:0 0 8px}
+ .card{border:0;border-left:3px solid var(--a);padding:8px 0 4px 12px;margin:0 0 10px}
+ .card h2{break-after:avoid;filter:none!important}
+ h3{break-after:avoid}
+ tr,.form,.flow,.warn,table.st{break-inside:avoid}
+ td:first-child,.tag{filter:none!important}
+ @page{size:letter;margin:14mm 13mm}
+}
+.sim{width:100%;max-width:420px;display:block;margin:10px 0;background:var(--paper);border:1px solid var(--line)}
+.sim text{font:11px "IBM Plex Mono",monospace;fill:var(--mut)}
+.pickrow{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin:7px 0}
+.pickrow b{font-size:.9em}.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{margin:0;padding:7px 11px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:.88em}
+.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:600px){.pickrow{grid-template-columns:1fr;gap:4px}}
+@media(max-width:600px){.cols,.duel{grid-template-columns:1fr}td:first-child{width:auto}header h1{font-size:1.7em}.card{padding:16px}}
+#v-fiche .fs>h2{color:var(--a)}#v-fiche .fs>h2 small{display:block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.trap{background:var(--hl);border-left:3px solid #b8860b;padding:8px 12px;margin:10px 0;font-size:.92em}.trap b:first-child{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.exs{font-size:.88em;color:var(--mut)}.curve{display:block;width:100%;max-width:560px;margin:8px auto}
+.plu{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin:8px 0}.plu div{border:1px solid var(--line);background:var(--paper);padding:6px 9px;font-size:.92em}.plu b{color:var(--a)}
+.chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:.88em}.chk label{display:flex;gap:6px;align-items:center;cursor:pointer}.chk input{width:auto}
+@media(max-width:620px){#v-fiche td,#v-fiche th{padding:6px 5px}#v-fiche td:not(:first-child){overflow-wrap:anywhere;hyphens:auto}#v-fiche td:first-child{overflow-wrap:break-word}}
+@media print{.chk{display:none!important}.fs{scroll-margin:0}}
+</style></head><body><div class="wrap">
+<header><div class="k">Psychologie · examen 2</div><h1>Entraînement complet</h1><p>Seulement le guide du prof : intelligence · conscience et sommeil · mémoire · santé mentale · émotions · stress</p></header>
+<nav id="nav"></nav>
+<section id="v-plan"></section>
+<section id="v-fiche" hidden>
+<div class="card fs" id="int" style="--a:#2b4c7e"><h2><small>Thème 1</small>Intelligence</h2>
+<h3>Les principales théories</h3>
+<table>
+<tr><td>Spearman — facteur g</td><td>Une intelligence <b>générale</b> (facteur g) qui influence toutes les tâches, plus des aptitudes spécifiques (facteurs s).</td></tr>
+<tr><td>Cattell — fluide vs cristallisée</td><td><b>Fluide</b> : raisonner, résoudre des problèmes nouveaux (diminue avec l'âge). <b>Cristallisée</b> : connaissances acquises, vocabulaire (augmente ou reste stable avec l'âge).</td></tr>
+<tr><td>Sternberg — triarchique</td><td>3 formes : <b>analytique</b> (résoudre, analyser, comme à l'école) · <b>créative</b> (s'adapter au nouveau, inventer) · <b>pratique</b> (se débrouiller dans la vie de tous les jours).</td></tr>
+<tr><td>Gardner — intelligences multiples</td><td>Plusieurs intelligences <b>indépendantes</b> les unes des autres (voir ci-dessous).</td></tr></table>
+<h3>Les intelligences multiples de Gardner (à reconnaître en situation)</h3>
+<table><tr><th>Intelligence</th><th>Capacité</th><th>Exemple</th></tr>
+<tr><td>Linguistique</td><td>mots, langage, écrire, convaincre</td><td>écrivaine, avocat, poète</td></tr>
+<tr><td>Logico-mathématique</td><td>raisonnement, chiffres, logique</td><td>ingénieur, scientifique</td></tr>
+<tr><td>Spatiale</td><td>se représenter l'espace, visualiser</td><td>architecte, pilote, peintre</td></tr>
+<tr><td>Musicale</td><td>rythmes, sons, mélodies</td><td>compositeur, musicienne</td></tr>
+<tr><td>Corporelle-kinesthésique</td><td>contrôle du corps, gestes précis</td><td>athlète, danseuse, chirurgien</td></tr>
+<tr><td>Interpersonnelle</td><td>comprendre les autres, coopérer</td><td>enseignant, vendeuse, psychologue</td></tr>
+<tr><td>Intrapersonnelle</td><td>se connaître soi-même (émotions, forces, limites)</td><td>philosophe, quelqu'un qui fait de l'introspection</td></tr>
+<tr><td>Naturaliste</td><td>reconnaître et classer les éléments de la nature</td><td>biologiste, botaniste</td></tr></table>
+<div class="trap"><b>Piège</b> Interpersonnelle = les <b>autres</b>; intrapersonnelle = <b>soi</b>. Spatiale = l'espace (pas les chiffres).</div>
+<h3>Âge mental, QI de Binet-Simon et QI de Wechsler</h3>
+<table>
+<tr><td>Âge chronologique</td><td>l'âge réel de la personne</td></tr>
+<tr><td>Âge mental</td><td>le niveau de développement intellectuel : l'âge auquel correspondent les tâches que la personne réussit (Binet et Simon, 1905, pour repérer les enfants qui ont besoin d'aide à l'école)</td></tr>
+<tr><td>QI (Binet-Simon)</td><td>rapport entre l'âge mental et l'âge chronologique. Problème : ne fonctionne pas pour les adultes (l'âge mental cesse d'augmenter).</td></tr>
+<tr><td>QI (Wechsler)</td><td>QI de <b>déviation</b> : on compare le résultat à celui d'un <b>groupe normatif</b> du même âge. <b>Moyenne = 100</b>, <b>écart-type = 15</b>. Tests : WISC (enfants), WAIS (adultes).</td></tr></table>
+<div class="form">QI = (âge mental ÷ âge chronologique) × 100</div>
+<p class="exs">Ex. : un enfant de 8 ans qui réussit comme un enfant de 10 ans → (10 ÷ 8) × 100 = 125. Âge mental = âge chronologique → QI de 100.</p>
+<svg class="curve" viewBox="0 0 560 195" aria-label="Courbe normale du QI"><line x1="20" y1="165" x2="540" y2="165" stroke="currentColor"/><polygon points="154.0,165 154.0,146.7 154.5,146.4 155.1,146.1 155.6,145.8 156.1,145.5 156.6,145.2 157.1,144.8 157.7,144.5 158.2,144.2 158.7,143.8 159.2,143.5 159.8,143.1 160.3,142.8 160.8,142.4 161.3,142.1 161.9,141.7 162.4,141.4 162.9,141.0 163.4,140.6 164.0,140.2 164.5,139.9 165.0,139.5 165.6,139.1 166.1,138.7 166.6,138.3 167.1,137.9 167.6,137.5 168.2,137.1 168.7,136.6 169.2,136.2 169.8,135.8 170.3,135.4 170.8,134.9 171.3,134.5 171.8,134.1 172.4,133.6 172.9,133.2 173.4,132.7 173.9,132.3 174.5,131.8 175.0,131.3 175.5,130.9 176.1,130.4 176.6,129.9 177.1,129.4 177.6,128.9 178.1,128.5 178.7,128.0 179.2,127.5 179.7,127.0 180.2,126.5 180.8,125.9 181.3,125.4 181.8,124.9 182.3,124.4 182.9,123.9 183.4,123.3 183.9,122.8 184.4,122.3 185.0,121.7 185.5,121.2 186.0,120.6 186.6,120.1 187.1,119.5 187.6,119.0 188.1,118.4 188.6,117.8 189.2,117.2 189.7,116.7 190.2,116.1 190.8,115.5 191.3,114.9 191.8,114.3 192.3,113.7 192.8,113.1 193.4,112.5 193.9,111.9 194.4,111.3 194.9,110.7 195.5,110.1 196.0,109.5 196.5,108.9 197.1,108.3 197.6,107.6 198.1,107.0 198.6,106.4 199.1,105.7 199.7,105.1 200.2,104.5 200.7,103.8 201.2,103.2 201.8,102.5 202.3,101.9 202.8,101.3 203.3,100.6 203.9,99.9 204.4,99.3 204.9,98.6 205.4,98.0 206.0,97.3 206.5,96.6 207.0,96.0 207.6,95.3 208.1,94.6 208.6,94.0 209.1,93.3 209.6,92.6 210.2,92.0 210.7,91.3 211.2,90.6 211.8,89.9 212.3,89.2 212.8,88.6 213.3,87.9 213.8,87.2 214.4,86.5 214.9,85.8 215.4,85.2 215.9,84.5 216.5,83.8 217.0,83.1 217.0,165" fill="#2b4c7e" opacity=".1"/><polygon points="343.0,165 343.0,83.1 343.5,83.8 344.1,84.5 344.6,85.2 345.1,85.8 345.6,86.5 346.1,87.2 346.7,87.9 347.2,88.6 347.7,89.2 348.2,89.9 348.8,90.6 349.3,91.3 349.8,92.0 350.4,92.6 350.9,93.3 351.4,94.0 351.9,94.6 352.4,95.3 353.0,96.0 353.5,96.6 354.0,97.3 354.6,98.0 355.1,98.6 355.6,99.3 356.1,99.9 356.6,100.6 357.2,101.3 357.7,101.9 358.2,102.5 358.8,103.2 359.3,103.8 359.8,104.5 360.3,105.1 360.9,105.7 361.4,106.4 361.9,107.0 362.4,107.6 362.9,108.3 363.5,108.9 364.0,109.5 364.5,110.1 365.1,110.7 365.6,111.3 366.1,111.9 366.6,112.5 367.1,113.1 367.7,113.7 368.2,114.3 368.7,114.9 369.2,115.5 369.8,116.1 370.3,116.7 370.8,117.2 371.4,117.8 371.9,118.4 372.4,119.0 372.9,119.5 373.4,120.1 374.0,120.6 374.5,121.2 375.0,121.7 375.6,122.3 376.1,122.8 376.6,123.3 377.1,123.9 377.6,124.4 378.2,124.9 378.7,125.4 379.2,125.9 379.8,126.5 380.3,127.0 380.8,127.5 381.3,128.0 381.9,128.5 382.4,128.9 382.9,129.4 383.4,129.9 383.9,130.4 384.5,130.9 385.0,131.3 385.5,131.8 386.1,132.3 386.6,132.7 387.1,133.2 387.6,133.6 388.1,134.1 388.7,134.5 389.2,134.9 389.7,135.4 390.2,135.8 390.8,136.2 391.3,136.6 391.8,137.1 392.4,137.5 392.9,137.9 393.4,138.3 393.9,138.7 394.4,139.1 395.0,139.5 395.5,139.9 396.0,140.2 396.6,140.6 397.1,141.0 397.6,141.4 398.1,141.7 398.6,142.1 399.2,142.4 399.7,142.8 400.2,143.1 400.8,143.5 401.3,143.8 401.8,144.2 402.3,144.5 402.9,144.8 403.4,145.2 403.9,145.5 404.4,145.8 404.9,146.1 405.5,146.4 406.0,146.7 406.0,165" fill="#2b4c7e" opacity=".1"/><polygon points="217.0,165 217.0,83.1 218.1,81.8 219.1,80.4 220.2,79.0 221.2,77.7 222.2,76.3 223.3,75.0 224.3,73.6 225.4,72.3 226.4,70.9 227.5,69.6 228.6,68.3 229.6,67.0 230.7,65.7 231.7,64.4 232.8,63.1 233.8,61.8 234.8,60.6 235.9,59.3 236.9,58.1 238.0,56.9 239.1,55.7 240.1,54.5 241.2,53.4 242.2,52.2 243.2,51.1 244.3,50.0 245.3,48.9 246.4,47.9 247.4,46.9 248.5,45.9 249.6,44.9 250.6,43.9 251.7,43.0 252.7,42.1 253.8,41.2 254.8,40.4 255.8,39.6 256.9,38.8 257.9,38.0 259.0,37.3 260.1,36.6 261.1,35.9 262.1,35.3 263.2,34.7 264.2,34.2 265.3,33.6 266.4,33.1 267.4,32.7 268.4,32.2 269.5,31.9 270.6,31.5 271.6,31.2 272.6,30.9 273.7,30.7 274.8,30.5 275.8,30.3 276.9,30.2 277.9,30.1 278.9,30.0 280.0,30.0 281.1,30.0 282.1,30.1 283.1,30.2 284.2,30.3 285.2,30.5 286.3,30.7 287.4,30.9 288.4,31.2 289.4,31.5 290.5,31.9 291.6,32.2 292.6,32.7 293.6,33.1 294.7,33.6 295.8,34.2 296.8,34.7 297.9,35.3 298.9,35.9 299.9,36.6 301.0,37.3 302.1,38.0 303.1,38.8 304.1,39.6 305.2,40.4 306.2,41.2 307.3,42.1 308.4,43.0 309.4,43.9 310.4,44.9 311.5,45.9 312.6,46.9 313.6,47.9 314.6,48.9 315.7,50.0 316.8,51.1 317.8,52.2 318.9,53.4 319.9,54.5 320.9,55.7 322.0,56.9 323.1,58.1 324.1,59.3 325.1,60.6 326.2,61.8 327.2,63.1 328.3,64.4 329.4,65.7 330.4,67.0 331.4,68.3 332.5,69.6 333.6,70.9 334.6,72.3 335.6,73.6 336.7,75.0 337.8,76.3 338.8,77.7 339.9,79.0 340.9,80.4 341.9,81.8 343.0,83.1 343.0,165" fill="#2b4c7e" opacity=".22"/><polyline points="28.0,165.0 32.2,164.9 36.4,164.9 40.6,164.9 44.8,164.9 49.0,164.8 53.2,164.8 57.4,164.7 61.6,164.7 65.8,164.6 70.0,164.5 74.2,164.3 78.4,164.2 82.6,164.0 86.8,163.8 91.0,163.5 95.2,163.2 99.4,162.8 103.6,162.3 107.8,161.8 112.0,161.1 116.2,160.4 120.4,159.5 124.6,158.6 128.8,157.4 133.0,156.1 137.2,154.7 141.4,153.0 145.6,151.1 149.8,149.0 154.0,146.7 158.2,144.2 162.4,141.4 166.6,138.3 170.8,134.9 175.0,131.3 179.2,127.5 183.4,123.3 187.6,119.0 191.8,114.3 196.0,109.5 200.2,104.5 204.4,99.3 208.6,94.0 212.8,88.6 217.0,83.1 221.2,77.7 225.4,72.3 229.6,67.0 233.8,61.8 238.0,56.9 242.2,52.2 246.4,47.9 250.6,43.9 254.8,40.4 259.0,37.3 263.2,34.7 267.4,32.7 271.6,31.2 275.8,30.3 280.0,30.0 284.2,30.3 288.4,31.2 292.6,32.7 296.8,34.7 301.0,37.3 305.2,40.4 309.4,43.9 313.6,47.9 317.8,52.2 322.0,56.9 326.2,61.8 330.4,67.0 334.6,72.3 338.8,77.7 343.0,83.1 347.2,88.6 351.4,94.0 355.6,99.3 359.8,104.5 364.0,109.5 368.2,114.3 372.4,119.0 376.6,123.3 380.8,127.5 385.0,131.3 389.2,134.9 393.4,138.3 397.6,141.4 401.8,144.2 406.0,146.7 410.2,149.0 414.4,151.1 418.6,153.0 422.8,154.7 427.0,156.1 431.2,157.4 435.4,158.6 439.6,159.5 443.8,160.4 448.0,161.1 452.2,161.8 456.4,162.3 460.6,162.8 464.8,163.2 469.0,163.5 473.2,163.8 477.4,164.0 481.6,164.2 485.8,164.3 490.0,164.5 494.2,164.6 498.4,164.7 502.6,164.7 506.8,164.8 511.0,164.8 515.2,164.9 519.4,164.9 523.6,164.9 527.8,164.9 532.0,165.0" fill="none" stroke="currentColor" stroke-width="2"/>
+<g font-family="IBM Plex Mono" font-size="11" fill="currentColor" text-anchor="middle"><line x1="91.0" y1="165" x2="91.0" y2="170" stroke="currentColor"/><text x="91.0" y="183">55</text><line x1="154.0" y1="165" x2="154.0" y2="170" stroke="currentColor"/><text x="154.0" y="183">70</text><line x1="217.0" y1="165" x2="217.0" y2="170" stroke="currentColor"/><text x="217.0" y="183">85</text><line x1="280.0" y1="165" x2="280.0" y2="170" stroke="currentColor"/><text x="280.0" y="183">100</text><line x1="343.0" y1="165" x2="343.0" y2="170" stroke="currentColor"/><text x="343.0" y="183">115</text><line x1="406.0" y1="165" x2="406.0" y2="170" stroke="currentColor"/><text x="406.0" y="183">130</text><line x1="469.0" y1="165" x2="469.0" y2="170" stroke="currentColor"/><text x="469.0" y="183">145</text>
+<line x1="280.0" y1="30" x2="280.0" y2="165" stroke="currentColor" stroke-dasharray="3 3"/>
+<text x="280.0" y="120" font-weight="600">68 %</text><text x="280.0" y="20">moyenne 100 · écart-type 15</text>
+<text x="186" y="158" font-size="10">13,5 %</text><text x="374" y="158" font-size="10">13,5 %</text>
+<text x="70" y="120">déficience</text><text x="70" y="134">QI &lt; 70</text><text x="490" y="120">douance</text><text x="490" y="134">QI ≥ 130</text>
+<line x1="154.0" y1="140" x2="154.0" y2="165" stroke="#c23a22" stroke-width="2"/><line x1="406.0" y1="140" x2="406.0" y2="165" stroke="#c23a22" stroke-width="2"/></g></svg>
+<p class="exs">68 % des gens ont un QI entre 85 et 115 (± 1 écart-type) · 95 % entre 70 et 130 (± 2 écarts-types) · 99,7 % entre 55 et 145 (± 3).</p>
+<h3>Les caractéristiques d'un bon test (psychométrie)</h3>
+<table>
+<tr><td>Validité</td><td>le test mesure bien <b>ce qu'il prétend mesurer</b></td></tr>
+<tr><td>Fidélité</td><td>le test donne des résultats <b>constants</b> (même personne, même résultat à une autre passation : test-retest)</td></tr>
+<tr><td>Standardisation</td><td>des procédures <b>uniformes</b> d'administration et de correction (mêmes consignes, même temps, même correction pour tous)</td></tr>
+<tr><td>Normalisation</td><td>établir des <b>normes</b> à partir d'un <b>groupe normatif</b> représentatif, pour pouvoir comparer un résultat à celui des autres</td></tr></table>
+<div class="trap"><b>Piège</b> Une balance qui affiche toujours 2 kg de trop est <b>fidèle</b> (constante) mais pas <b>valide</b> (pas juste). Un test peut être fidèle sans être valide.</div>
+<h3>Déficience intellectuelle et douance</h3>
+<table>
+<tr><td>Déficience intellectuelle</td><td>1) QI <b>inférieur à 70</b> · 2) difficultés du <b>comportement adaptatif</b> (autonomie, communication, vie sociale, vie quotidienne) · 3) apparition <b>pendant le développement</b> (avant 18 ans). Niveaux : légère, moyenne, grave, profonde.</td></tr>
+<tr><td>Douance</td><td>QI de <b>130 et plus</b> (environ 2 % de la population), intelligence nettement supérieure à la moyenne</td></tr></table>
+<h3>Limites et critiques des tests de QI</h3>
+<ul>
+<li><b>Biais culturels</b> : les questions avantagent ceux qui partagent la langue, la culture et l'éducation de ceux qui ont créé le test.</li>
+<li>Ils mesurent surtout les habiletés <b>logiques et verbales</b>, pas la créativité, l'intelligence pratique ou émotionnelle (critique de Gardner et Sternberg).</li>
+<li>Le résultat est influencé par le <b>contexte</b> : anxiété, fatigue, motivation, familiarité avec les tests.</li>
+<li>Risque d'<b>étiquetage</b> : un score peut changer les attentes envers une personne et la façon dont on la traite.</li>
+<li>Un score de QI ne prédit pas tout (réussite dans la vie, bonheur) et ne dit pas pourquoi la personne a ce résultat.</li></ul>
+<div class="chk" data-s="int"></div></div>
+
+<div class="card fs" id="som" style="--a:#4e6a78"><h2><small>Thème 2</small>États de conscience et sommeil</h2>
+<h3>Les stades du sommeil</h3>
+<table><tr><th>Stade</th><th>Caractéristiques</th></tr>
+<tr><td>Stade 1</td><td>transition éveil-sommeil, sommeil <b>léger</b> (quelques minutes), ondes thêta, facile à réveiller, <b>secousses</b> (sensation de tomber)</td></tr>
+<tr><td>Stade 2</td><td>sommeil léger plus stable, <b>fuseaux du sommeil</b> et <b>complexes K</b> sur l'EEG; environ la moitié de la nuit</td></tr>
+<tr><td>Stades 3 et 4</td><td>sommeil <b>lent profond</b> : ondes <b>delta</b> (lentes, amples), très difficile à réveiller, récupération physique; c'est là que surviennent le <b>somnambulisme</b> et les <b>terreurs nocturnes</b></td></tr>
+<tr><td>Sommeil paradoxal (MOR)</td><td><b>mouvements oculaires rapides</b>, activité cérébrale rapide <b>semblable à l'éveil</b>, mais <b>muscles paralysés</b> (atonie) → d'où « paradoxal ». C'est le moment des <b>rêves</b> les plus vivants et des <b>cauchemars</b>.</td></tr></table>
+<p class="exs">Un cycle dure environ <b>90 minutes</b> (4 à 6 cycles par nuit). En début de nuit : plus de sommeil profond. En fin de nuit : des périodes de sommeil paradoxal plus longues.</p>
+<h3>Rythmes biologiques et mécanismes physiologiques</h3>
+<table>
+<tr><td>Rythme circadien</td><td>cycle d'environ <b>24 heures</b> (veille-sommeil, température du corps, hormones)</td></tr>
+<tr><td>Horloge biologique</td><td>le <b>noyau suprachiasmatique</b> de l'<b>hypothalamus</b>, réglé par la <b>lumière</b> captée par les yeux</td></tr>
+<tr><td>Mélatonine</td><td>hormone du sommeil sécrétée par la <b>glande pinéale</b> (épiphyse) quand il fait <b>noir</b>; la lumière (et les écrans) la freine</td></tr>
+<tr><td>Rythme ultradien</td><td>plus court que 24 h (ex. les cycles de sommeil de 90 min)</td></tr>
+<tr><td>Rythme infradien</td><td>plus long que 24 h (ex. le cycle menstruel)</td></tr>
+<tr><td>Désynchronisation</td><td>décalage horaire, travail de nuit : l'horloge interne n'est plus alignée sur l'environnement → fatigue, troubles du sommeil</td></tr></table>
+<h3>Troubles du sommeil, parasomnies et types de rêves</h3>
+<table>
+<tr><td>Insomnie</td><td>difficulté à s'<b>endormir</b>, à <b>rester endormi</b> ou réveil trop tôt, avec fatigue le jour</td></tr>
+<tr><td>Narcolepsie</td><td><b>accès soudains et irrésistibles</b> de sommeil le jour (souvent directement en sommeil paradoxal), parfois avec perte soudaine du tonus musculaire (cataplexie)</td></tr>
+<tr><td>Apnée du sommeil</td><td><b>arrêts respiratoires</b> répétés pendant le sommeil, ronflements, micro-réveils → somnolence le jour</td></tr>
+<tr><td colspan="2" style="color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Parasomnies : comportements anormaux pendant le sommeil</td></tr>
+<tr><td>Somnambulisme</td><td>marcher ou agir en dormant, <b>stades 3-4</b>, aucun souvenir au réveil</td></tr>
+<tr><td>Terreurs nocturnes</td><td>réveil brusque en panique (cris, cœur qui bat), <b>stades 3-4</b>, surtout chez les enfants, <b>aucun souvenir</b></td></tr>
+<tr><td>Cauchemars</td><td>rêves effrayants en <b>sommeil paradoxal</b>; on se réveille et on <b>s'en souvient</b></td></tr>
+<tr><td>Somniloquie</td><td>parler en dormant</td></tr>
+<tr><td colspan="2" style="color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Types de rêves</td></tr>
+<tr><td>Rêve lucide</td><td>on est <b>conscient de rêver</b> et on peut parfois contrôler le rêve</td></tr>
+<tr><td>Rêve récurrent</td><td>le même rêve (ou thème) qui revient souvent</td></tr>
+<tr><td>Cauchemar</td><td>rêve angoissant qui réveille</td></tr></table>
+<div class="trap"><b>Piège</b> Terreur nocturne = sommeil <b>profond</b>, pas de souvenir. Cauchemar = sommeil <b>paradoxal</b>, souvenir du rêve.</div>
+<h3>Les théories des rêves</h3>
+<table>
+<tr><td>Psychanalytique (Freud)</td><td>le rêve est la « voie royale vers l'<b>inconscient</b> » : la réalisation <b>déguisée</b> de désirs refoulés. <b>Contenu manifeste</b> (ce dont on se souvient) vs <b>contenu latent</b> (le sens caché à interpréter).</td></tr>
+<tr><td>Biologique (activation-synthèse)</td><td>pendant le sommeil paradoxal, le <b>tronc cérébral</b> envoie des signaux <b>aléatoires</b>; le cortex essaie d'en faire une histoire. Le rêve n'a pas de sens caché.</td></tr>
+<tr><td>Cognitive</td><td>le rêve sert à <b>traiter l'information</b> de la journée : organiser et consolider les souvenirs, régler des problèmes. Les rêves reflètent nos <b>préoccupations</b> de l'éveil.</td></tr></table>
+<h3>Les substances psychoactives</h3>
+<table><tr><th>Catégorie</th><th>Effet général sur le système nerveux</th><th>Exemples</th></tr>
+<tr><td>Dépresseurs</td><td><b>ralentissent</b> le système nerveux central : détente, somnolence, ralentissement des réflexes et de la respiration</td><td>alcool, somnifères et anxiolytiques (benzodiazépines), opiacés (héroïne, morphine)</td></tr>
+<tr><td>Stimulants</td><td><b>accélèrent</b> le système nerveux central : éveil, énergie, cœur plus rapide, moins d'appétit</td><td>caféine, nicotine, cocaïne, amphétamines</td></tr>
+<tr><td>Perturbateurs</td><td><b>modifient les perceptions</b>, les pensées et les émotions (hallucinations, distorsions du temps et de l'espace)</td><td>cannabis, LSD, champignons magiques (psilocybine), ecstasy (MDMA), PCP</td></tr></table>
+<div class="chk" data-s="som"></div></div>
+<div class="card fs" id="mem" style="--a:#4f7a2a"><h2><small>Thème 4</small>Mémoire</h2>
+<h3>Les 3 processus de la mémoire</h3>
+<table>
+<tr><td>Encodage</td><td><b>transformer</b> l'information en un code que le cerveau peut garder (sens, image, son)</td></tr>
+<tr><td>Entreposage (stockage)</td><td><b>conserver</b> l'information dans le temps</td></tr>
+<tr><td>Récupération</td><td><b>retrouver</b> l'information quand on en a besoin (rappel : « nomme… »; reconnaissance : choix de réponses)</td></tr></table>
+<h3>Le modèle d'Atkinson et Shiffrin</h3>
+<div class="form">Stimulus → mémoire sensorielle →(attention)→ mémoire à court terme →(répétition, encodage)→ mémoire à long terme<br>                                                ←(récupération)←</div>
+<table><tr><th>Mémoire</th><th>Capacité</th><th>Durée</th><th>À retenir</th></tr>
+<tr><td>Sensorielle</td><td>très grande</td><td>une fraction de seconde à quelques secondes</td><td>garde brièvement tout ce que captent les sens (iconique = vue, échoïque = ouïe); seul ce qui reçoit notre <b>attention</b> passe à la MCT</td></tr>
+<tr><td>Court terme / de travail</td><td><b>7 ± 2</b> éléments</td><td>environ <b>20 à 30 secondes</b> sans répétition</td><td>la <b>répétition</b> la maintient; le <b>regroupement</b> (ex. 418-555-1234) augmente la capacité. La <b>mémoire de travail</b> = la MCT vue comme un espace où on manipule activement l'information (calcul mental, raisonner)</td></tr>
+<tr><td>Long terme</td><td>pratiquement <b>illimitée</b></td><td>de longue durée, parfois toute la vie</td><td>on y arrive surtout en donnant du <b>sens</b> à l'information (la relier à ce qu'on sait déjà)</td></tr></table>
+<h3>Les formes de mémoire à long terme</h3>
+<table>
+<tr><td>Déclarative (explicite)</td><td>ce qu'on peut <b>dire</b> consciemment :<br>· <b>épisodique</b> = souvenirs d'événements <b>personnels</b> situés dans le temps et l'espace (mon bal de finissants)<br>· <b>sémantique</b> = <b>connaissances</b> générales, faits, mots (Québec est la capitale du Québec)</td></tr>
+<tr><td>Non déclarative (implicite)</td><td>s'exprime par la performance, sans effort conscient :<br>· <b>procédurale</b> = <b>habiletés</b> et savoir-faire (faire du vélo, taper au clavier)<br>· <b>autres formes</b> : amorçage (une exposition antérieure facilite une réponse sans qu'on s'en rende compte), conditionnement</td></tr></table>
+<div class="trap"><b>Piège</b> « Je me souviens de <b>ma</b> première journée au cégep » = épisodique. « Je sais ce qu'est un cégep » = sémantique. « Je sais skier sans y penser » = procédurale.</div>
+<h3>Les facteurs qui influencent la rétention</h3>
+<table>
+<tr><td>Position sérielle</td><td>dans une liste, on retient mieux le <b>début</b> et la <b>fin</b> que le milieu.<br>· <b>Effet de primauté</b> : les premiers éléments, répétés plus souvent, ont eu le temps de passer en <b>MLT</b>.<br>· <b>Effet de récence</b> : les derniers éléments sont encore en <b>MCT</b>.</td></tr>
+<tr><td>Effet Von Restorff</td><td>un élément <b>distinctif</b>, qui se démarque des autres, est mieux retenu (un mot écrit en rouge dans une liste en noir)</td></tr>
+<tr><td>Contexte externe</td><td>on se souvient mieux quand on est dans le <b>même environnement</b> qu'au moment de l'encodage (même local, même endroit)</td></tr>
+<tr><td>État interne</td><td>on se souvient mieux dans le <b>même état</b> physique ou émotionnel qu'à l'encodage (même humeur, même niveau de fatigue, etc.)</td></tr></table>
+<h3>Les théories de l'oubli</h3>
+<table>
+<tr><td>Interférence proactive</td><td>une information <b>ancienne</b> nuit au rappel d'une <b>nouvelle</b> (tu écris ton ancien code de casier au lieu du nouveau)</td></tr>
+<tr><td>Interférence rétroactive</td><td>une information <b>nouvelle</b> nuit au rappel d'une <b>ancienne</b> (après avoir appris l'espagnol, tu oublies des mots d'italien)</td></tr>
+<tr><td>Déclin (estompage)</td><td>la trace en mémoire s'<b>efface avec le temps</b> si on ne l'utilise pas</td></tr>
+<tr><td>Refoulement (oubli motivé)</td><td>Freud : on repousse <b>inconsciemment</b> dans l'inconscient des souvenirs <b>douloureux</b> ou menaçants</td></tr>
+<tr><td>Troubles de récupération</td><td>l'information est en mémoire mais on n'arrive pas à y <b>accéder</b>, souvent faute d'<b>indices</b> (le mot sur le bout de la langue)</td></tr></table>
+<div class="trap"><b>Truc</b> <b>Pro</b>active = l'ancien pousse vers l'avant. <b>Rétro</b>active = le nouveau nuit en arrière.</div>
+<div class="chk" data-s="mem"></div></div>
+
+<div class="card fs" id="sm" style="--a:#b23a24"><h2><small>Thème 5</small>Santé mentale</h2>
+<h3>Les 4 critères pour déterminer la présence d'un trouble</h3>
+<table>
+<tr><td>Déviation de la norme statistique</td><td>le comportement est <b>rare</b>, s'écarte de la moyenne. Limite : être rare n'est pas toujours un problème (la douance est rare).</td></tr>
+<tr><td>Déviation des normes sociales et culturelles</td><td>le comportement va à l'encontre de ce que la société juge acceptable. Limite : les normes <b>changent selon la culture et l'époque</b>.</td></tr>
+<tr><td>Malaise subjectif (détresse)</td><td>la personne <b>souffre</b>. Limite : certaines personnes n'ont pas de détresse (ex. personnalité antisociale) et la détresse n'est pas toujours un trouble (deuil).</td></tr>
+<tr><td>Dysfonctionnement</td><td>le comportement <b>nuit au fonctionnement</b> quotidien : études, travail, relations, s'occuper de soi.</td></tr></table>
+<p class="exs">Aucun critère ne suffit seul : on les considère ensemble.</p>
+<h3>Les principaux troubles psychologiques</h3>
+<table><tr><th>Trouble</th><th>Ce qui le caractérise</th></tr>
+<tr><td colspan="2" style="color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Troubles anxieux</td></tr>
+<tr><td>Phobie spécifique</td><td>peur <b>intense et irrationnelle</b> d'un objet ou d'une situation <b>précise</b> (araignées, hauteurs, avion) → évitement</td></tr>
+<tr><td>Phobie sociale</td><td>peur intense d'être <b>jugé, observé ou humilié</b> par les autres (parler en public, manger devant les autres)</td></tr>
+<tr><td>Trouble panique</td><td><b>attaques de panique</b> récurrentes et <b>inattendues</b> (cœur qui bat, souffle court, peur de mourir) + peur constante d'en refaire une</td></tr>
+<tr><td>Anxiété généralisée (TAG)</td><td><b>inquiétude excessive et constante</b> sur <b>plusieurs</b> sujets du quotidien (au moins 6 mois), difficile à contrôler</td></tr>
+<tr><td>Stress post-traumatique (TSPT)</td><td>après un <b>événement traumatisant</b> : reviviscences (flashbacks, cauchemars), évitement de ce qui rappelle l'événement, hypervigilance</td></tr>
+<tr><td colspan="2" style="color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Troubles de l'humeur</td></tr>
+<tr><td>Dépression</td><td>tristesse profonde et/ou <b>perte d'intérêt et de plaisir</b> pendant au moins <b>2 semaines</b>, avec fatigue, troubles du sommeil et de l'appétit, sentiment de dévalorisation, difficulté à se concentrer</td></tr>
+<tr><td>Bipolarité</td><td><b>alternance</b> d'épisodes <b>dépressifs</b> et d'épisodes de <b>manie</b> (euphorie ou irritabilité, grandiosité, peu de sommeil, parle vite, comportements impulsifs)</td></tr>
+<tr><td colspan="2" style="color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Troubles alimentaires</td></tr>
+<tr><td>Anorexie</td><td><b>restriction</b> alimentaire, <b>poids très bas</b>, peur intense de grossir, perception déformée de son corps</td></tr>
+<tr><td>Boulimie</td><td><b>crises</b> où on mange beaucoup avec perte de contrôle, suivies de <b>comportements compensatoires</b> (vomir, laxatifs, jeûne, exercice excessif); poids souvent <b>normal</b></td></tr>
+<tr><td colspan="2" style="color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Autres</td></tr>
+<tr><td>Schizophrénie</td><td><b>perte de contact avec la réalité</b>. Symptômes <b>positifs</b> (ajoutés) : hallucinations, délires, discours désorganisé. Symptômes <b>négatifs</b> (absents) : émotions émoussées, peu de paroles, perte de motivation. Ce n'est <b>pas</b> une « double personnalité ».</td></tr>
+<tr><td>Trouble obsessionnel-compulsif (TOC)</td><td><b>obsessions</b> (pensées intrusives qui causent de l'anxiété) + <b>compulsions</b> (gestes répétitifs pour diminuer l'anxiété : laver, vérifier, compter)</td></tr>
+<tr><td colspan="2" style="color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Troubles de la personnalité (façons d'être rigides et durables)</td></tr>
+<tr><td>Limite (borderline)</td><td><b>instabilité</b> des émotions, des relations et de l'image de soi, <b>impulsivité</b>, peur intense de l'<b>abandon</b></td></tr>
+<tr><td>Narcissique</td><td><b>grandiosité</b>, besoin d'être <b>admiré</b>, manque d'<b>empathie</b></td></tr>
+<tr><td>Antisociale</td><td><b>mépris des droits</b> des autres, manipulation, mensonges, <b>absence de remords</b></td></tr>
+<tr><td>Dépendante</td><td>besoin excessif d'être <b>pris en charge</b>, soumission, difficulté à décider seul, peur d'être séparé</td></tr>
+<tr><td>Paranoïaque</td><td><b>méfiance</b> et soupçons constants : pense que les autres lui veulent du mal</td></tr></table>
+<div class="trap"><b>Piège</b> Phobie spécifique = un objet précis. Phobie sociale = le regard des autres. TAG = s'inquiète de tout, tout le temps. Trouble panique = attaques soudaines.</div>
+<h3>Les approches thérapeutiques</h3>
+<table><tr><th>Approche</th><th>Objectif et techniques</th><th>Reconnaître en situation</th></tr>
+<tr><td>Psychodynamique</td><td>rendre <b>conscients</b> les conflits <b>inconscients</b> (souvent liés à l'enfance) : <b>association libre</b>, <b>interprétation des rêves</b>, analyse du <b>transfert</b> et des résistances</td><td>« Dites tout ce qui vous passe par la tête. » On parle de son enfance, de ses rêves.</td></tr>
+<tr><td>Cognitive-comportementale</td><td>modifier les <b>pensées irrationnelles</b> (restructuration cognitive) et les <b>comportements</b> appris : <b>exposition graduelle</b>, désensibilisation systématique, renforcement; thérapie courte, centrée sur le présent</td><td>Exposition progressive à la peur des araignées; remplacer « je vais échouer » par une pensée réaliste; devoirs entre les séances.</td></tr>
+<tr><td>Humaniste-existentielle</td><td>aider la personne à se réaliser (actualisation de soi) et à trouver un sens à sa vie. Rogers (thérapie centrée sur la personne) : <b>empathie</b>, <b>regard positif inconditionnel</b>, <b>authenticité</b> (congruence) du thérapeute</td><td>Le thérapeute écoute sans juger, reformule, laisse la personne trouver ses propres solutions.</td></tr>
+<tr><td>Psychobiologique</td><td>agir sur le <b>cerveau</b> par la <b>médication</b> : antidépresseurs, anxiolytiques, antipsychotiques, stabilisateurs de l'humeur (lithium)</td><td>Le médecin prescrit un médicament pour corriger un déséquilibre chimique.</td></tr></table>
+<div class="chk" data-s="sm"></div></div>
+
+<div class="card fs" id="emo" style="--a:#a86d12"><h2><small>Thème 8</small>Émotions</h2>
+<h3>Émotion, humeur, sentiment</h3>
+<table>
+<tr><td>Émotion</td><td>réaction <b>intense</b> et <b>brève</b>, déclenchée par un <b>événement précis</b>, accompagnée de réactions du corps (ex. la peur quand un chien fonce sur toi)</td></tr>
+<tr><td>Humeur</td><td>état affectif <b>diffus</b>, <b>moins intense</b> mais <b>plus durable</b>, souvent <b>sans cause précise</b> (être de mauvaise humeur toute la journée)</td></tr>
+<tr><td>Sentiment</td><td>état affectif <b>durable</b> envers une personne ou un objet, qui fait appel à la réflexion (amour, amitié, admiration, rancune)</td></tr></table>
+<h3>Les 4 composantes de l'émotion</h3>
+<table>
+<tr><td>Cognitive</td><td>l'<b>évaluation</b>, l'interprétation qu'on fait de la situation (« c'est dangereux »)</td></tr>
+<tr><td>Affective</td><td>le <b>ressenti</b> subjectif, agréable ou désagréable (se sentir effrayé)</td></tr>
+<tr><td>Corporelle</td><td>les <b>réactions du corps</b> : cœur qui accélère, souffle, sueur, expression du visage</td></tr>
+<tr><td>Situationnelle</td><td>la <b>situation</b> ou le contexte qui déclenche l'émotion (le chien qui fonce, l'examen qui commence)</td></tr></table>
+<h3>Le modèle de Plutchik</h3>
+<p><b>8 émotions primaires</b>, en 4 paires opposées : <b>joie ↔ tristesse</b> · <b>confiance ↔ dégoût</b> · <b>peur ↔ colère</b> · <b>surprise ↔ anticipation</b>. Les <b>émotions secondaires</b> sont des <b>mélanges</b> de deux émotions primaires voisines.</p>
+<div class="plu"><div><b>Amour</b> = joie + confiance</div><div><b>Soumission</b> = confiance + peur</div><div><b>Crainte</b> = peur + surprise</div><div><b>Désapprobation</b> = surprise + tristesse</div><div><b>Remords</b> = tristesse + dégoût</div><div><b>Mépris</b> = dégoût + colère</div><div><b>Agressivité</b> = colère + anticipation</div><div><b>Optimisme</b> = anticipation + joie</div></div>
+<p class="exs">Chaque émotion varie aussi en <b>intensité</b> (ex. sérénité → joie → extase; agacement → colère → rage).</p>
+<h3>Les fonctions des émotions</h3>
+<table>
+<tr><td>Adaptation (survie)</td><td>préparer le corps à réagir rapidement (la peur prépare à fuir)</td></tr>
+<tr><td>Communication (sociale)</td><td>montrer aux autres ce qu'on ressent et comprendre leurs intentions (expressions du visage)</td></tr>
+<tr><td>Motivation</td><td>pousser à agir ou à éviter quelque chose</td></tr>
+<tr><td>Prise de décision</td><td>guider nos choix et influencer ce qu'on retient</td></tr></table>
+<div class="chk" data-s="emo"></div></div>
+
+<div class="card fs" id="str" style="--a:#1f6f78"><h2><small>Thème 9</small>Stress</h2>
+<h3>Le syndrome général d'adaptation (Selye)</h3>
+<table>
+<tr><td>1. Alarme</td><td>le corps détecte le stresseur et se <b>mobilise</b> : sécrétion d'<b>adrénaline</b> et de <b>cortisol</b>, cœur et respiration accélèrent, énergie disponible (réaction de lutte ou de fuite)</td></tr>
+<tr><td>2. Résistance</td><td>le stresseur continue : le corps s'<b>adapte</b> et maintient un haut niveau de mobilisation, ce qui use ses ressources et le rend plus vulnérable</td></tr>
+<tr><td>3. Épuisement</td><td>les ressources sont <b>épuisées</b> : fatigue intense, système immunitaire affaibli, risque de maladies et de problèmes de santé mentale</td></tr></table>
+<h3>Les caractéristiques des stresseurs</h3>
+<table>
+<tr><td>Nouveauté</td><td>quelque chose de <b>nouveau</b>, qu'on n'a jamais vécu (premier emploi, nouvelle école)</td></tr>
+<tr><td>Imprévisibilité</td><td>on ne <b>peut pas prévoir</b> ce qui va arriver (examen surprise)</td></tr>
+<tr><td>Ego menacé</td><td>nos <b>compétences</b> ou notre image sont mises en doute (être jugé, critiqué)</td></tr>
+<tr><td>Contrôle</td><td>sentiment d'avoir <b>peu ou pas de contrôle</b> sur la situation</td></tr></table>
+<h3>Les étapes du coping (gestion du stress)</h3>
+<table>
+<tr><td>1. Reconnaissance du stresseur</td><td><b>identifier</b> ce qui cause le stress et évaluer la situation (quelle caractéristique : nouveau, imprévisible, ego menacé, peu de contrôle?)</td></tr>
+<tr><td>2. Adoption de stratégies</td><td><b>choisir</b> des moyens d'y faire face : agir sur le problème (planifier, demander de l'aide) ou sur ses émotions (relaxation, activité physique, en parler)</td></tr>
+<tr><td>3. Évaluation des stratégies</td><td><b>vérifier</b> si les stratégies fonctionnent; sinon, les ajuster ou en essayer d'autres</td></tr></table>
+<div class="chk" data-s="str"></div></div>
+<p class="mut">Basé uniquement sur le guide d'étude de l'examen 2 du prof. Si le prof a donné une définition différente en classe, c'est la sienne qui compte.</p></section>
+<section id="v-piege" hidden></section>
+<section id="v-assoc" hidden></section>
+<section id="v-cas" hidden></section>
+<section id="v-calc" hidden></section>
+<section id="v-exam" hidden></section>
+<section id="v-quiz" hidden></section>
+</div>
+<script>
+const COL={int:"#2b4c7e",som:"#4e6a78",mem:"#4f7a2a",sm:"#b23a24",emo:"#a86d12",str:"#1f6f78"};
+const COLN={int:"Intelligence",som:"Conscience et sommeil",mem:"Mémoire",sm:"Santé mentale",emo:"Émotions",str:"Stress"};
+const PG=[
+["Une seule intelligence générale qui influence toutes les tâches","Spearman (facteur g)","Gardner (intelligences multiples)","Spearman = UN facteur général. Gardner = plusieurs intelligences indépendantes.","int"],
+["Intelligence analytique, créative et pratique","Sternberg","Gardner","Triarchique = 3 formes = Sternberg.","int"],
+["Capacité à résoudre des problèmes nouveaux, diminue avec l'âge","Intelligence fluide","Intelligence cristallisée","Cristallisée = connaissances acquises, stable ou en hausse avec l'âge.","int"],
+["Vocabulaire et connaissances accumulées","Intelligence cristallisée","Intelligence fluide","Cristallisée = acquis.","int"],
+["Une psychologue qui comprend très bien les émotions de ses clients","Interpersonnelle","Intrapersonnelle","INTER = les autres. INTRA = soi.","int"],
+["Quelqu'un qui connaît très bien ses forces, ses limites et ses émotions","Intrapersonnelle","Interpersonnelle","INTRA = soi-même.","int"],
+["Une architecte qui visualise un bâtiment en 3D dans sa tête","Spatiale","Logico-mathématique","Se représenter l'espace = spatiale.","int"],
+["Un chirurgien aux gestes très précis","Corporelle-kinesthésique","Spatiale","Contrôle fin du corps = kinesthésique.","int"],
+["Un biologiste qui reconnaît et classe les espèces d'oiseaux","Naturaliste","Logico-mathématique","Classer la nature = naturaliste.","int"],
+["Le niveau des tâches qu'un enfant réussit (ex. comme un enfant de 10 ans)","Âge mental","Âge chronologique","Chronologique = l'âge réel.","int"],
+["QI = (âge mental ÷ âge chronologique) × 100","Binet-Simon","Wechsler","Wechsler = QI de déviation (comparaison au groupe normatif).","int"],
+["Comparer le résultat à un groupe normatif du même âge (moyenne 100, écart-type 15)","Wechsler","Binet-Simon","QI de déviation = Wechsler.","int"],
+["Le test mesure vraiment ce qu'il prétend mesurer","Validité","Fidélité","Fidélité = résultats constants.","int"],
+["Le test donne le même résultat si on le refait","Fidélité","Validité","Constance = fidélité.","int"],
+["Mêmes consignes, même temps, même correction pour tous","Standardisation","Normalisation","Normalisation = établir des normes avec un groupe normatif.","int"],
+["Établir des normes à partir d'un groupe représentatif","Normalisation","Standardisation","Standardisation = procédures uniformes.","int"],
+["QI de 130 et plus","Douance","Déficience intellectuelle","Déficience = QI sous 70 + difficultés d'adaptation.","int"],
+["QI sous 70 + difficultés du comportement adaptatif, avant 18 ans","Déficience intellectuelle","Douance","Les 3 critères ensemble.","int"],
+["Pourcentage de la population entre 85 et 115","68 %","95 %","± 1 écart-type = 68 %. ± 2 = 95 %.","int"],
+
+["Fuseaux du sommeil et complexes K","Stade 2","Stade 1","Stade 1 = transition, secousses.","som"],
+["Ondes delta, très difficile à réveiller","Stades 3 et 4","Sommeil paradoxal","Sommeil lent profond = delta.","som"],
+["Cerveau actif comme à l'éveil, muscles paralysés, rêves vivants","Sommeil paradoxal","Stade 4","Paradoxal = cerveau éveillé, corps paralysé.","som"],
+["Somnambulisme et terreurs nocturnes","Stades 3 et 4","Sommeil paradoxal","Parasomnies du sommeil profond.","som"],
+["Réveil en panique, aucun souvenir au matin, souvent chez l'enfant","Terreur nocturne","Cauchemar","Cauchemar = paradoxal, on s'en souvient.","som"],
+["Rêve effrayant dont on se souvient au réveil","Cauchemar","Terreur nocturne","Cauchemar = sommeil paradoxal.","som"],
+["Horloge biologique","Noyau suprachiasmatique","Glande pinéale","La glande pinéale sécrète la mélatonine.","som"],
+["Sécrète la mélatonine quand il fait noir","Glande pinéale","Noyau suprachiasmatique","Pinéale (épiphyse) = mélatonine.","som"],
+["Cycle d'environ 24 heures","Rythme circadien","Rythme ultradien","Ultradien = plus court (cycles de sommeil de 90 min).","som"],
+["Le cycle menstruel","Rythme infradien","Rythme circadien","Infradien = plus long que 24 h.","som"],
+["Accès soudains et irrésistibles de sommeil le jour","Narcolepsie","Insomnie","Insomnie = difficulté à dormir.","som"],
+["Arrêts respiratoires répétés pendant la nuit","Apnée du sommeil","Narcolepsie","Ronflements + somnolence le jour.","som"],
+["Savoir qu'on rêve pendant le rêve","Rêve lucide","Rêve récurrent","Récurrent = revient souvent.","som"],
+["Le rêve réalise de façon déguisée des désirs refoulés","Freud (psychanalytique)","Activation-synthèse (biologique)","Biologique = signaux aléatoires du tronc cérébral.","som"],
+["Le cortex invente une histoire à partir de signaux aléatoires du tronc cérébral","Biologique (activation-synthèse)","Cognitive","Cognitive = traiter l'information, consolider la mémoire.","som"],
+["Le rêve sert à traiter l'information et consolider les souvenirs","Cognitive","Psychanalytique","Freud = inconscient, désirs refoulés.","som"],
+["Le sens caché du rêve selon Freud","Contenu latent","Contenu manifeste","Manifeste = ce dont on se souvient.","som"],
+["Alcool","Dépresseur","Stimulant","L'alcool ralentit le système nerveux, même s'il désinhibe.","som"],
+["Cocaïne","Stimulant","Perturbateur","Accélère le système nerveux.","som"],
+["LSD","Perturbateur","Stimulant","Modifie les perceptions (hallucinations).","som"],
+["Cannabis","Perturbateur","Dépresseur","Classé perturbateur : altère les perceptions.","som"],
+["Héroïne (opiacé)","Dépresseur","Perturbateur","Opiacés = dépresseurs.","som"],
+["Caféine","Stimulant","Dépresseur","Accélère le système nerveux.","som"],
+
+["Transformer l'information en code","Encodage","Récupération","Encodage → entreposage → récupération.","mem"],
+["Retrouver l'information au moment voulu","Récupération","Entreposage","Entreposage = conserver.","mem"],
+["Capacité de 7 ± 2 éléments","Mémoire à court terme","Mémoire sensorielle","Sensorielle = très grande capacité, très courte durée.","mem"],
+["Garde tout ce que captent les sens pendant une fraction de seconde","Mémoire sensorielle","Mémoire à court terme","Seul ce qui reçoit l'attention passe en MCT.","mem"],
+["Capacité pratiquement illimitée","Mémoire à long terme","Mémoire à court terme","MCT = 7 ± 2.","mem"],
+["Souvenir de ton bal de finissants","Mémoire épisodique","Mémoire sémantique","Événement personnel daté = épisodique.","mem"],
+["Savoir que Paris est la capitale de la France","Mémoire sémantique","Mémoire épisodique","Connaissance générale = sémantique.","mem"],
+["Savoir faire du vélo sans y penser","Mémoire procédurale","Mémoire sémantique","Habileté = procédurale (non déclarative).","mem"],
+["On retient mieux les premiers mots d'une liste","Effet de primauté","Effet de récence","Primauté = début (passé en MLT).","mem"],
+["On retient mieux les derniers mots d'une liste","Effet de récence","Effet de primauté","Récence = fin (encore en MCT).","mem"],
+["Le seul mot écrit en rouge est le mieux retenu","Effet Von Restorff","Effet de primauté","Élément distinctif = Von Restorff.","mem"],
+["Ton ancien mot de passe te revient au lieu du nouveau","Interférence proactive","Interférence rétroactive","L'ancien nuit au nouveau = proactive.","mem"],
+["Après avoir appris ton nouveau numéro, tu oublies l'ancien","Interférence rétroactive","Interférence proactive","Le nouveau nuit à l'ancien = rétroactive.","mem"],
+["Un souvenir s'efface parce qu'on ne l'utilise plus","Déclin (estompage)","Refoulement","Refoulement = oubli motivé d'un souvenir douloureux.","mem"],
+["Un souvenir traumatisant repoussé dans l'inconscient","Refoulement","Déclin","Freud : oubli motivé.","mem"],
+["Le mot sur le bout de la langue","Trouble de récupération","Déclin","L'information est là, mais inaccessible.","mem"],
+["On se souvient mieux en repassant l'examen dans la même classe","Contexte externe","État interne","Même environnement = contexte externe.","mem"],
+
+["Le comportement est rare dans la population","Déviation de la norme statistique","Déviation des normes sociales","Rare ≠ forcément un trouble (douance).","sm"],
+["La personne souffre de sa situation","Malaise subjectif (détresse)","Dysfonctionnement","Dysfonctionnement = nuit au quotidien.","sm"],
+["Le comportement l'empêche d'aller au cégep et de garder un emploi","Dysfonctionnement","Malaise subjectif","Nuire au fonctionnement quotidien.","sm"],
+["Peur intense des araignées","Phobie spécifique","Phobie sociale","Un objet précis = spécifique.","sm"],
+["Peur intense d'être jugé en parlant devant la classe","Phobie sociale","Trouble panique","Le regard des autres = phobie sociale.","sm"],
+["S'inquiète de tout, tout le temps, depuis plus de 6 mois","Anxiété généralisée (TAG)","Trouble panique","TAG = inquiétude constante et diffuse.","sm"],
+["Crises soudaines : cœur qui bat, peur de mourir, sans raison","Trouble panique","Anxiété généralisée","Attaques inattendues = trouble panique.","sm"],
+["Flashbacks et cauchemars après un accident grave","Stress post-traumatique","Trouble panique","Après un trauma = TSPT.","sm"],
+["Alternance de dépression et d'euphorie avec peu de sommeil","Bipolarité","Dépression","Bipolarité = dépression + manie.","sm"],
+["Poids très bas, restriction, peur intense de grossir","Anorexie","Boulimie","Boulimie : crises + compensations, poids souvent normal.","sm"],
+["Crises de suralimentation suivies de vomissements","Boulimie","Anorexie","Comportements compensatoires = boulimie.","sm"],
+["Hallucinations et délires, perte de contact avec la réalité","Schizophrénie","Trouble de la personnalité limite","Symptômes psychotiques = schizophrénie.","sm"],
+["Se lave les mains 50 fois par jour pour calmer l'anxiété","TOC","Phobie spécifique","Obsession + compulsion = TOC.","sm"],
+["Hallucinations, délires","Symptômes positifs","Symptômes négatifs","Négatifs = ce qui manque (émotions, motivation).","sm"],
+["Instabilité émotionnelle, peur intense de l'abandon, impulsivité","Personnalité limite","Personnalité dépendante","Limite = instabilité.","sm"],
+["Grandiosité, besoin d'admiration, manque d'empathie","Personnalité narcissique","Personnalité antisociale","Narcissique = admiration.","sm"],
+["Manipule, ment, viole les droits des autres sans remords","Personnalité antisociale","Personnalité narcissique","Absence de remords = antisociale.","sm"],
+["Besoin excessif d'être pris en charge, n'arrive pas à décider seul","Personnalité dépendante","Personnalité limite","Dépendante = soumission.","sm"],
+["Croit que tout le monde lui veut du mal","Personnalité paranoïaque","Schizophrénie","Méfiance envahissante, sans perte de contact avec la réalité.","sm"],
+["Association libre et interprétation des rêves","Psychodynamique","Humaniste","Rendre conscient l'inconscient.","sm"],
+["Exposition graduelle à l'objet de la peur","Cognitive-comportementale","Psychodynamique","Désensibilisation = TCC.","sm"],
+["Empathie, regard positif inconditionnel, authenticité","Humaniste-existentielle","Cognitive-comportementale","Rogers = humaniste.","sm"],
+["Prescription d'antidépresseurs","Psychobiologique","Cognitive-comportementale","Médication = psychobiologique.","sm"],
+["Remplacer une pensée irrationnelle par une pensée réaliste","Cognitive-comportementale","Humaniste","Restructuration cognitive = TCC.","sm"],
+
+["Réaction intense et brève à un événement précis","Émotion","Humeur","Humeur = diffuse, durable, sans cause précise.","emo"],
+["De mauvaise humeur toute la journée sans savoir pourquoi","Humeur","Émotion","Diffus et durable = humeur.","emo"],
+["L'amour durable envers sa sœur","Sentiment","Émotion","Durable, lié à une personne = sentiment.","emo"],
+["« Ce chien est dangereux » (l'interprétation)","Composante cognitive","Composante affective","Cognitive = évaluation.","emo"],
+["Le cœur qui accélère et les mains moites","Composante corporelle","Composante affective","Réactions du corps.","emo"],
+["Se sentir effrayé (le ressenti)","Composante affective","Composante cognitive","Affective = ressenti subjectif.","emo"],
+["Le chien qui fonce vers toi (le déclencheur)","Composante situationnelle","Composante corporelle","Situationnelle = la situation, le contexte.","emo"],
+["Joie + confiance (Plutchik)","Amour","Optimisme","Optimisme = anticipation + joie.","emo"],
+["Dégoût + colère (Plutchik)","Mépris","Remords","Remords = tristesse + dégoût.","emo"],
+["Émotion opposée à la peur (Plutchik)","Colère","Tristesse","Paires : joie-tristesse, confiance-dégoût, peur-colère, surprise-anticipation.","emo"],
+["Émotion opposée à la joie (Plutchik)","Tristesse","Colère","Joie ↔ tristesse.","emo"],
+["La peur prépare le corps à fuir","Fonction adaptative","Fonction de communication","Survie = adaptative.","emo"],
+["Ton visage montre aux autres que tu es fâché","Fonction de communication","Fonction adaptative","Informer les autres = communication.","emo"],
+
+["Adrénaline et cortisol, mobilisation rapide du corps","Phase d'alarme","Phase de résistance","1re phase = alarme.","str"],
+["Le stress dure : le corps s'adapte mais s'use","Phase de résistance","Phase d'épuisement","2e phase = résistance.","str"],
+["Ressources épuisées, système immunitaire affaibli","Phase d'épuisement","Phase de résistance","3e phase = épuisement.","str"],
+["Premier jour dans un nouvel emploi","Nouveauté","Imprévisibilité","Jamais vécu = nouveauté.","str"],
+["Examen surprise","Imprévisibilité","Nouveauté","On ne pouvait pas le prévoir.","str"],
+["Ton patron critique tes compétences devant tout le monde","Ego menacé","Contrôle","Image et compétences remises en doute.","str"],
+["Bloqué dans un embouteillage, rien à faire","Faible contrôle","Ego menacé","Sentiment de n'avoir aucun contrôle.","str"],
+["Identifier ce qui cause le stress","Reconnaissance du stresseur","Évaluation des stratégies","1re étape du coping.","str"],
+["Vérifier si les moyens choisis fonctionnent","Évaluation des stratégies","Adoption de stratégies","3e étape du coping.","str"]
+];
+
+const AS={
+"Théories de l'intelligence":{c:"int",p:[["Spearman","Facteur g (intelligence générale)"],["Cattell","Fluide vs cristallisée"],["Sternberg","Analytique, créative, pratique"],["Gardner","Intelligences multiples indépendantes"],["Binet et Simon","Âge mental (1905)"],["Wechsler","QI de déviation"]]},
+"Gardner":{c:"int",p:[["Linguistique","Mots et langage"],["Logico-mathématique","Raisonnement et chiffres"],["Spatiale","Visualiser l'espace"],["Musicale","Rythmes et sons"],["Corporelle-kinesthésique","Contrôle du corps"],["Interpersonnelle","Comprendre les autres"],["Intrapersonnelle","Se connaître soi-même"],["Naturaliste","Classer la nature"]]},
+"Tests et psychométrie":{c:"int",p:[["Validité","Mesure ce qu'il prétend mesurer"],["Fidélité","Résultats constants"],["Standardisation","Procédures uniformes"],["Normalisation","Normes d'un groupe normatif"],["Moyenne du QI","100"],["Écart-type du QI","15"],["Douance","QI de 130 et plus"],["Déficience intellectuelle","QI sous 70 + adaptation"]]},
+"Stades du sommeil":{c:"som",p:[["Stade 1","Transition, secousses"],["Stade 2","Fuseaux et complexes K"],["Stades 3 et 4","Ondes delta, sommeil profond"],["Sommeil paradoxal","Mouvements oculaires rapides, rêves"],["Cycle de sommeil","Environ 90 minutes"],["Somnambulisme","Parasomnie du sommeil profond"]]},
+"Rythmes et rêves":{c:"som",p:[["Noyau suprachiasmatique","Horloge biologique"],["Mélatonine","Hormone sécrétée dans le noir"],["Rythme circadien","Environ 24 heures"],["Freud","Désirs refoulés, inconscient"],["Activation-synthèse","Signaux aléatoires du tronc cérébral"],["Théorie cognitive","Traiter l'information"],["Rêve lucide","Conscient de rêver"]]},
+"Substances":{c:"som",p:[["Dépresseurs","Ralentissent le système nerveux"],["Stimulants","Accélèrent le système nerveux"],["Perturbateurs","Modifient les perceptions"],["Alcool","Dépresseur"],["Nicotine","Stimulant"],["Psilocybine","Perturbateur"]]},
+"Atkinson et Shiffrin":{c:"mem",p:[["Mémoire sensorielle","Très brève, très grande capacité"],["Mémoire à court terme","7 ± 2 éléments, 20-30 s"],["Mémoire à long terme","Capacité illimitée"],["Attention","Fait passer à la MCT"],["Répétition","Maintient l'information en MCT"],["Encodage","Transformer l'information en code"],["Récupération","Retrouver l'information"]]},
+"Formes de mémoire":{c:"mem",p:[["Épisodique","Événements personnels datés"],["Sémantique","Connaissances générales"],["Procédurale","Habiletés motrices"],["Déclarative","Explicite, consciente"],["Non déclarative","Implicite, sans effort conscient"]]},
+"Rétention et oubli":{c:"mem",p:[["Primauté","Les premiers éléments mieux retenus"],["Récence","Les derniers éléments mieux retenus"],["Von Restorff","L'élément distinctif mieux retenu"],["Interférence proactive","L'ancien nuit au nouveau"],["Interférence rétroactive","Le nouveau nuit à l'ancien"],["Déclin","La trace s'efface avec le temps"],["Refoulement","Oubli motivé"],["Trouble de récupération","Mot sur le bout de la langue"]]},
+"Critères et troubles":{c:"sm",p:[["Norme statistique","Comportement rare"],["Normes sociales","Va contre ce qui est accepté"],["Détresse","La personne souffre"],["Dysfonctionnement","Nuit au quotidien"],["TAG","Inquiétude constante sur tout"],["Trouble panique","Attaques soudaines"],["TOC","Obsessions et compulsions"],["Schizophrénie","Perte de contact avec la réalité"]]},
+"Troubles de la personnalité":{c:"sm",p:[["Limite","Instabilité, peur de l'abandon"],["Narcissique","Grandiosité, besoin d'admiration"],["Antisociale","Absence de remords"],["Dépendante","Besoin d'être pris en charge"],["Paranoïaque","Méfiance envahissante"]]},
+"Approches thérapeutiques":{c:"sm",p:[["Psychodynamique","Association libre, rêves"],["Cognitive-comportementale","Pensées et exposition graduelle"],["Humaniste-existentielle","Empathie, regard positif inconditionnel"],["Psychobiologique","Médication"]]},
+"Émotions":{c:"emo",p:[["Émotion","Intense, brève, cause précise"],["Humeur","Diffuse, durable"],["Sentiment","Durable, lié à une personne"],["Cognitive","Évaluation de la situation"],["Affective","Ressenti subjectif"],["Corporelle","Réactions du corps"],["Situationnelle","Contexte déclencheur"]]},
+"Plutchik":{c:"emo",p:[["Amour","Joie + confiance"],["Soumission","Confiance + peur"],["Remords","Tristesse + dégoût"],["Mépris","Dégoût + colère"],["Agressivité","Colère + anticipation"],["Optimisme","Anticipation + joie"],["Désapprobation","Surprise + tristesse"]]},
+"Stress":{c:"str",p:[["Alarme","Mobilisation, adrénaline"],["Résistance","Adaptation prolongée"],["Épuisement","Ressources épuisées"],["Nouveauté","Jamais vécu"],["Imprévisibilité","Impossible à prévoir"],["Ego menacé","Compétences remises en doute"],["Contrôle","Peu ou pas de contrôle"]]}
+};
+
+const CAS={
+"Quelle intelligence (Gardner)?":{c:"int",o:["Linguistique","Logico-mathématique","Spatiale","Musicale","Corporelle-kinesthésique","Interpersonnelle","Intrapersonnelle","Naturaliste"],q:[
+["Léa écrit des poèmes et gagne tous les concours d'éloquence.","Linguistique"],["Un avocat convainc le jury avec ses mots.","Linguistique"],
+["Marc résout des équations complexes en quelques secondes.","Logico-mathématique"],["Une programmeuse trouve l'erreur logique dans un code.","Logico-mathématique"],
+["Un pilote se repère facilement dans l'espace.","Spatiale"],["Une sculptrice imagine sa statue en 3D avant de commencer.","Spatiale"],
+["Il reconnaît une note fausse dans un orchestre.","Musicale"],["Elle compose une chanson à l'oreille.","Musicale"],
+["Une gymnaste exécute une routine parfaite.","Corporelle-kinesthésique"],["Un menuisier fait des gestes précis avec ses outils.","Corporelle-kinesthésique"],
+["Un enseignant sent tout de suite quand un élève ne va pas bien.","Interpersonnelle"],["Une gérante règle facilement les conflits dans son équipe.","Interpersonnelle"],
+["Il tient un journal et comprend bien ses propres réactions.","Intrapersonnelle"],["Elle sait exactement ce qui la motive et quelles sont ses limites.","Intrapersonnelle"],
+["Il reconnaît tous les arbres de la forêt par leurs feuilles.","Naturaliste"],["Une botaniste classe des plantes selon leurs caractéristiques.","Naturaliste"]]},
+"Quelle notion psychométrique?":{c:"int",o:["Validité","Fidélité","Standardisation","Normalisation"],q:[
+["Un test d'intelligence qui mesure en fait surtout la culture générale manque de…","Validité"],["Le test prédit bien la réussite scolaire, comme prévu.","Validité"],
+["Paul obtient 112 en janvier et 111 en mars au même test.","Fidélité"],["Les résultats changent beaucoup d'une passation à l'autre : problème de…","Fidélité"],
+["Tous les élèves ont exactement 30 minutes et les mêmes consignes.","Standardisation"],["Le correcteur suit une grille identique pour tout le monde.","Standardisation"],
+["On fait passer le test à 2 000 jeunes représentatifs pour établir la moyenne.","Normalisation"],["On compare le résultat de Julie à celui des autres de son âge.","Normalisation"]]},
+"Quel classement du QI?":{c:"int",o:["Déficience intellectuelle","Dans la moyenne (85-115)","Douance"],q:[
+["QI de 62 et grandes difficultés d'autonomie depuis l'enfance.","Déficience intellectuelle"],["QI de 55, difficultés de communication et de vie quotidienne, depuis la petite enfance.","Déficience intellectuelle"],
+["QI de 100.","Dans la moyenne (85-115)"],["QI de 108.","Dans la moyenne (85-115)"],["QI de 92.","Dans la moyenne (85-115)"],
+["QI de 135.","Douance"],["QI de 142.","Douance"]]},
+"Quel stade du sommeil?":{c:"som",o:["Stade 1","Stade 2","Stades 3 et 4","Sommeil paradoxal"],q:[
+["Tu viens de t'endormir et tu sursautes comme si tu tombais.","Stade 1"],["Sommeil très léger, on te réveille facilement après 3 minutes.","Stade 1"],
+["L'EEG montre des fuseaux du sommeil.","Stade 2"],["Des complexes K apparaissent sur l'EEG.","Stade 2"],
+["Ondes delta lentes et amples.","Stades 3 et 4"],["Ton coloc marche dans le salon en dormant.","Stades 3 et 4"],["Il est presque impossible de te réveiller.","Stades 3 et 4"],
+["Tes yeux bougent rapidement sous tes paupières.","Sommeil paradoxal"],["Ton cerveau est aussi actif qu'à l'éveil, mais tes muscles sont paralysés.","Sommeil paradoxal"],["Tu fais un rêve très vivant et bizarre.","Sommeil paradoxal"]]},
+"Quel trouble ou parasomnie?":{c:"som",o:["Insomnie","Narcolepsie","Apnée du sommeil","Somnambulisme","Terreur nocturne","Cauchemar"],q:[
+["Elle met plus d'une heure à s'endormir chaque soir et se réveille à 4 h.","Insomnie"],
+["Il s'endort soudainement en plein cours, sans pouvoir résister.","Narcolepsie"],
+["Il ronfle fort et arrête de respirer plusieurs fois par nuit.","Apnée du sommeil"],
+["Un enfant se lève et ouvre le frigo en dormant.","Somnambulisme"],
+["Un enfant crie en pleine nuit, terrorisé, et ne se souvient de rien le matin.","Terreur nocturne"],
+["Tu te réveilles en sueur après un rêve où on te poursuivait, et tu t'en souviens.","Cauchemar"]]},
+"Quelle théorie des rêves?":{c:"som",o:["Psychanalytique (Freud)","Biologique (activation-synthèse)","Cognitive"],q:[
+["Rêver de perdre ses dents cache un désir refoulé à interpréter.","Psychanalytique (Freud)"],["Il faut trouver le contenu latent derrière le contenu manifeste.","Psychanalytique (Freud)"],
+["Les rêves viennent de signaux aléatoires du tronc cérébral que le cortex interprète.","Biologique (activation-synthèse)"],["Le rêve n'a pas de sens caché : c'est le cerveau qui fait une histoire avec des signaux.","Biologique (activation-synthèse)"],
+["Tu rêves de ton examen de demain : le cerveau traite tes préoccupations.","Cognitive"],["Le rêve aide à organiser et consolider ce qu'on a appris.","Cognitive"]]},
+"Quelle catégorie de substance?":{c:"som",o:["Dépresseur","Stimulant","Perturbateur"],q:[
+["Alcool.","Dépresseur"],["Somnifères (benzodiazépines).","Dépresseur"],["Héroïne.","Dépresseur"],["Morphine.","Dépresseur"],
+["Caféine.","Stimulant"],["Nicotine.","Stimulant"],["Cocaïne.","Stimulant"],["Amphétamines.","Stimulant"],
+["LSD.","Perturbateur"],["Cannabis.","Perturbateur"],["Champignons magiques.","Perturbateur"],["Ecstasy (MDMA).","Perturbateur"],
+["Une substance qui ralentit la respiration et les réflexes.","Dépresseur"],["Une substance qui accélère le cœur et donne de l'énergie.","Stimulant"],["Une substance qui provoque des hallucinations.","Perturbateur"]]},
+"Quelle mémoire?":{c:"mem",o:["Sensorielle","Court terme / de travail","Épisodique","Sémantique","Procédurale"],q:[
+["Tu vois encore une trace lumineuse une fraction de seconde après un flash.","Sensorielle"],
+["Tu répètes un numéro de téléphone le temps de le composer.","Court terme / de travail"],["Tu fais un calcul mental de tête.","Court terme / de travail"],
+["Tu te souviens de ta fête de 10 ans.","Épisodique"],["Tu te rappelles ce que tu as mangé hier soir.","Épisodique"],
+["Tu sais que l'eau bout à 100 °C.","Sémantique"],["Tu connais la définition du mot « mémoire ».","Sémantique"],
+["Tu sais nager sans réfléchir à chaque mouvement.","Procédurale"],["Tu tapes au clavier sans regarder les touches.","Procédurale"]]},
+"Quel facteur de rétention?":{c:"mem",o:["Effet de primauté","Effet de récence","Effet Von Restorff","Contexte externe","État interne"],q:[
+["Après une liste de 20 mots, tu te souviens surtout des 3 premiers.","Effet de primauté"],
+["Juste après la liste, tu te souviens surtout des derniers mots.","Effet de récence"],
+["Dans une liste de fruits, le mot « camion » est le mieux retenu.","Effet Von Restorff"],["Le seul mot souligné du texte est celui dont tu te souviens.","Effet Von Restorff"],
+["Tu te souviens mieux de la matière quand tu fais l'examen dans le local où tu as étudié.","Contexte externe"],
+["Tu te rappelles mieux un souvenir triste quand tu es triste.","État interne"]]},
+"Quelle théorie de l'oubli?":{c:"mem",o:["Interférence proactive","Interférence rétroactive","Déclin","Refoulement","Trouble de récupération"],q:[
+["Tu écris encore l'année passée sur tes travaux en janvier.","Interférence proactive"],["Tes vieilles habitudes d'espagnol nuisent à ton apprentissage de l'italien.","Interférence proactive"],
+["Après avoir appris ta nouvelle adresse, tu n'arrives plus à te rappeler l'ancienne.","Interférence rétroactive"],["Tes cours d'italien te font oublier ton espagnol.","Interférence rétroactive"],
+["Tu as oublié la matière de secondaire 1 parce que tu ne l'as jamais revue.","Déclin"],
+["Une victime d'accident n'a aucun souvenir de l'événement traumatisant.","Refoulement"],
+["Tu connais le nom de l'acteur, il est sur le bout de ta langue, mais il ne vient pas.","Trouble de récupération"],["Le nom te revient dès qu'on te donne la première lettre.","Trouble de récupération"]]},
+"Quel critère d'un trouble?":{c:"sm",o:["Norme statistique","Normes sociales et culturelles","Malaise subjectif (détresse)","Dysfonctionnement"],q:[
+["Seulement 1 % de la population a ce comportement.","Norme statistique"],
+["Ce comportement serait accepté dans une autre culture, mais pas ici.","Normes sociales et culturelles"],["Parler seul à voix haute dans l'autobus dérange les gens.","Normes sociales et culturelles"],
+["Elle se sent malheureuse et souffre beaucoup.","Malaise subjectif (détresse)"],
+["Il ne peut plus aller travailler ni voir ses amis.","Dysfonctionnement"],["Ses rituels lui prennent 4 heures par jour et il rate ses cours.","Dysfonctionnement"]]},
+"Quel trouble?":{c:"sm",o:["Phobie spécifique","Phobie sociale","Trouble panique","TAG","Stress post-traumatique","Dépression","Bipolarité","Anorexie","Boulimie","Schizophrénie","TOC"],q:[
+["Il refuse de prendre l'avion à cause d'une peur intense.","Phobie spécifique"],["Elle panique à la vue d'un chien, même petit.","Phobie spécifique"],
+["Il évite de manger à la cafétéria de peur d'être jugé.","Phobie sociale"],["Elle refuse de faire des exposés oraux par peur d'être humiliée.","Phobie sociale"],
+["Sans raison, il a des crises où il croit faire une crise cardiaque.","Trouble panique"],
+["Elle s'inquiète constamment de sa santé, de l'argent, de ses notes, depuis un an.","TAG"],
+["Un soldat revit l'explosion en flashbacks et évite les bruits forts.","Stress post-traumatique"],
+["Depuis 3 semaines, il n'a plus de plaisir à rien, dort mal et se sent sans valeur.","Dépression"],
+["Pendant une semaine, elle dort 2 h par nuit, dépense tout son argent et se sent invincible; avant, elle était déprimée.","Bipolarité"],
+["Elle mange très peu, a un poids très bas et se trouve trop grosse.","Anorexie"],
+["Il fait des crises de suralimentation puis se fait vomir; son poids est normal.","Boulimie"],
+["Il entend des voix qui commentent ce qu'il fait et croit être surveillé par la CIA.","Schizophrénie"],
+["Elle vérifie 20 fois que la porte est barrée avant de partir.","TOC"],["Il a des pensées intrusives de contamination et se lave les mains sans arrêt.","TOC"]]},
+"Quel trouble de la personnalité?":{c:"sm",o:["Limite","Narcissique","Antisociale","Dépendante","Paranoïaque"],q:[
+["Ses relations sont intenses et instables; elle passe de l'admiration au rejet et a très peur d'être abandonnée.","Limite"],
+["Il se croit supérieur, exige d'être admiré et se fiche des sentiments des autres.","Narcissique"],
+["Il escroque des personnes âgées et ne ressent aucun remords.","Antisociale"],
+["Elle ne prend aucune décision sans demander l'avis de son conjoint.","Dépendante"],
+["Il est convaincu que ses collègues complotent contre lui.","Paranoïaque"]]},
+"Quelle approche thérapeutique?":{c:"sm",o:["Psychodynamique","Cognitive-comportementale","Humaniste-existentielle","Psychobiologique"],q:[
+["Le thérapeute demande de dire tout ce qui passe par la tête.","Psychodynamique"],["On analyse les rêves et les conflits de l'enfance.","Psychodynamique"],["Le patient reporte sur le thérapeute des sentiments envers son père (transfert).","Psychodynamique"],
+["Exposition progressive aux araignées : photo, puis vidéo, puis araignée réelle.","Cognitive-comportementale"],["On remplace « je suis nul » par une pensée plus réaliste.","Cognitive-comportementale"],["Des exercices à faire à la maison entre les séances.","Cognitive-comportementale"],
+["Le thérapeute écoute sans juger et reformule les sentiments du client.","Humaniste-existentielle"],["On aide la personne à trouver un sens à sa vie et à se réaliser.","Humaniste-existentielle"],
+["Le psychiatre prescrit un antidépresseur.","Psychobiologique"],["Un stabilisateur de l'humeur (lithium) pour la bipolarité.","Psychobiologique"],["Un antipsychotique pour réduire les hallucinations.","Psychobiologique"]]},
+"Émotion, humeur ou sentiment?":{c:"emo",o:["Émotion","Humeur","Sentiment"],q:[
+["Tu sursautes de peur quand une porte claque.","Émotion"],["Une colère soudaine quand quelqu'un te coupe en auto.","Émotion"],
+["Tu te sens maussade toute la journée sans raison précise.","Humeur"],["Une journée où tout t'irrite un peu.","Humeur"],
+["L'amitié profonde que tu as pour ton meilleur ami.","Sentiment"],["L'admiration durable pour ton entraîneur.","Sentiment"]]},
+"Quelle composante de l'émotion?":{c:"emo",o:["Cognitive","Affective","Corporelle","Situationnelle"],q:[
+["« Je vais rater mon exposé » (ce que tu penses).","Cognitive"],["Tu juges que la situation est menaçante.","Cognitive"],
+["Tu te sens angoissé.","Affective"],["Un sentiment désagréable de honte.","Affective"],
+["Ton cœur bat vite et tes mains tremblent.","Corporelle"],["Tu rougis.","Corporelle"],
+["C'est ton tour de présenter devant la classe.","Situationnelle"],["Un examen qui commence dans 5 minutes.","Situationnelle"]]},
+"Quelle fonction de l'émotion?":{c:"emo",o:["Adaptation (survie)","Communication","Motivation"],q:[
+["La peur te fait sauter sur le trottoir pour éviter une auto.","Adaptation (survie)"],["Le dégoût t'empêche de manger un aliment pourri.","Adaptation (survie)"],
+["Ton ami voit sur ton visage que tu es triste.","Communication"],["Un bébé pleure pour signaler qu'il a faim.","Communication"],
+["La fierté anticipée te pousse à étudier fort.","Motivation"]]},
+"Quelle phase du stress?":{c:"str",o:["Alarme","Résistance","Épuisement"],q:[
+["Un chien grogne : ton cœur bat fort et tu es prêt à fuir.","Alarme"],["Juste avant l'examen, tu ressens une poussée d'adrénaline.","Alarme"],
+["Après 2 mois de fin de session, tu tiens le coup mais tu dors mal.","Résistance"],["Le stress dure, ton corps reste mobilisé et tu attrapes plus de rhumes.","Résistance"],
+["Après un an de stress au travail, tu es vidé et tombes malade.","Épuisement"],["Burnout : plus aucune énergie.","Épuisement"]]},
+"Quelle caractéristique du stresseur?":{c:"str",o:["Nouveauté","Imprévisibilité","Ego menacé","Contrôle"],q:[
+["Ta première journée au cégep.","Nouveauté"],["Déménager dans une nouvelle ville.","Nouveauté"],
+["Un examen surprise.","Imprévisibilité"],["Tu ne sais pas quand ton patron va annoncer les coupures.","Imprévisibilité"],
+["Ton prof remet en question ton intelligence devant la classe.","Ego menacé"],["Tu crains d'avoir l'air incompétent à ton nouvel emploi.","Ego menacé"],
+["Ton vol est annulé et tu ne peux rien y faire.","Contrôle"],["Tu attends un diagnostic médical sans pouvoir agir.","Contrôle"]]},
+"Quelle étape du coping?":{c:"str",o:["1. Reconnaissance du stresseur","2. Adoption de stratégies","3. Évaluation des stratégies"],q:[
+["Tu réalises que c'est la remise de ton travail qui t'angoisse.","1. Reconnaissance du stresseur"],["Tu identifies que c'est l'imprévisibilité de l'horaire qui te stresse.","1. Reconnaissance du stresseur"],
+["Tu fais un horaire d'étude et tu demandes de l'aide à ton prof.","2. Adoption de stratégies"],["Tu vas courir pour te calmer.","2. Adoption de stratégies"],
+["Tu remarques que ton horaire t'aide vraiment, alors tu le gardes.","3. Évaluation des stratégies"],["La méditation ne marche pas pour toi, tu essaies autre chose.","3. Évaluation des stratégies"]]}
+};
+
+const Q=[
+["int","Selon Spearman, comment appelle-t-on l'intelligence générale qui influence toutes les tâches?",[["facteur g","=g"]],"Le facteur g (plus des facteurs s, spécifiques)"],
+["int","Quelles sont les 2 formes d'intelligence selon Cattell?",[["fluide"],["cristal"]],"Fluide (raisonner, problèmes nouveaux) et cristallisée (connaissances acquises)"],
+["int","Laquelle diminue avec l'âge : l'intelligence fluide ou cristallisée?",[["fluide"]],"La fluide (la cristallisée augmente ou reste stable)"],
+["int","Nomme les 3 formes d'intelligence de la théorie triarchique de Sternberg.",[["analyti"],["creati"],["pratique"]],"Analytique, créative et pratique"],
+["int","Quel théoricien propose des intelligences multiples indépendantes les unes des autres?",[["gardner"]],"Gardner"],
+["int","Nomme les 8 intelligences de Gardner (au moins 6).",{n:6,k:[["linguist"],["logico","mathemat"],["spatial"],["musical"],["corporel","kinesthe"],["!interp"],["!intrap"],["naturalist"]]},"Linguistique, logico-mathématique, spatiale, musicale, corporelle-kinesthésique, interpersonnelle, intrapersonnelle, naturaliste"],
+["int","Quelle intelligence de Gardner permet de bien comprendre les autres et de coopérer?",[["!interp"]],"Interpersonnelle"],
+["int","Quelle intelligence de Gardner permet de se connaître soi-même?",[["!intrap"]],"Intrapersonnelle"],
+["int","Quelle intelligence de Gardner a un biologiste qui classe les espèces?",[["naturalist"]],"Naturaliste"],
+["int","Qu'est-ce que l'âge mental?",[["niveau","age","taches","developpement"],["reussi","intellect","developpement","correspond"]],"Le niveau de développement intellectuel : l'âge auquel correspondent les tâches que la personne réussit"],
+["int","Qui a créé le premier test d'intelligence avec la notion d'âge mental, et pourquoi?",[["binet"],["ecole","aide","enfant","scolaire"]],"Binet et Simon (1905), pour repérer les enfants qui avaient besoin d'aide à l'école"],
+["int","Donne la formule du QI de Binet-Simon.",[["mental","am"],["chronolog","ac","reel"],["100"]],"QI = (âge mental ÷ âge chronologique) × 100"],
+["int","Pourquoi le QI de Binet-Simon ne fonctionne-t-il pas pour les adultes?",[["mental"],["augment","cesse","arrete","stable","plafonn"]],"Parce que l'âge mental cesse d'augmenter à l'âge adulte"],
+["int","Comment fonctionne le QI de déviation de Wechsler?",[["compar"],["groupe","norm","meme age","autres"]],"On compare le résultat à celui d'un groupe normatif du même âge"],
+["int","Quelles sont la moyenne et l'écart-type du QI de Wechsler?",[["100"],["15"]],"Moyenne de 100, écart-type de 15"],
+["int","Quel pourcentage des gens a un QI entre 85 et 115?",[["68"]],"68 % (± 1 écart-type)"],
+["int","Quel pourcentage des gens a un QI entre 70 et 130?",[["95"]],"95 % (± 2 écarts-types)"],
+["int","Nomme les 2 tests de Wechsler et à qui ils s'adressent.",[["wisc"],["wais"]],"WISC (enfants) et WAIS (adultes)"],
+["int","Qu'est-ce que la validité d'un test?",[["mesure"],["pretend","cense","doit","ce qu"]],"Le test mesure bien ce qu'il prétend mesurer"],
+["int","Qu'est-ce que la fidélité d'un test?",[["constant","meme resultat","stable","similaire","pareil"]],"Le test donne des résultats constants (même résultat à une autre passation)"],
+["int","Qu'est-ce que la standardisation d'un test?",[["uniform","meme","identique"],["administr","correct","consigne","procedure","passation"]],"Des procédures uniformes d'administration et de correction pour tous"],
+["int","Qu'est-ce que la normalisation d'un test?",[["norme","normatif","moyenne"],["compar","groupe","representat"]],"Établir des normes à partir d'un groupe normatif représentatif pour pouvoir comparer les résultats"],
+["int","Un test peut-il être fidèle sans être valide? Explique.",[["oui"],["constant","balance","toujours","meme"]],"Oui : il donne des résultats constants mais ne mesure pas la bonne chose (balance toujours 2 kg de trop)"],
+["int","Nomme les 3 critères de la déficience intellectuelle.",[["70"],["adapta","autonomie"],["18","developpement","enfance"]],"QI inférieur à 70, difficultés du comportement adaptatif, apparition avant 18 ans"],
+["int","À partir de quel QI parle-t-on de douance?",[["130"]],"130 et plus (environ 2 % de la population)"],
+["int","Nomme 2 limites ou critiques des tests de QI.",{n:2,k:[["culture","biais","langue"],["creativ","pratique","emotion","logique","verbal"],["anxi","fatigue","contexte","motivation"],["etiquet","attente"],["predit","pourquoi","reussite","bonheur"]]},"Biais culturels · mesurent surtout le logique et le verbal · influencés par le contexte (anxiété, fatigue) · risque d'étiquetage · ne prédisent pas tout"],
+
+["som","Nomme les stades du sommeil.",[["1"],["2"],["3"],["4"],["paradox","mor"]],"Stades 1, 2, 3 et 4, et le sommeil paradoxal (MOR)"],
+["som","Que voit-on sur l'EEG au stade 2?",[["fuseau"],["complexe","=k"]],"Des fuseaux du sommeil et des complexes K"],
+["som","Quel type d'ondes caractérise les stades 3 et 4?",[["delta"]],"Les ondes delta (lentes et amples)"],
+["som","Pourquoi le sommeil paradoxal s'appelle-t-il « paradoxal »?",[["cerveau","cerebral","eveil"],["muscle","paralys","atonie","immobile"]],"Le cerveau est aussi actif qu'à l'éveil, mais les muscles sont paralysés"],
+["som","Pendant quel stade fait-on les rêves les plus vivants?",[["paradox","mor"]],"Le sommeil paradoxal (MOR)"],
+["som","Combien de temps dure un cycle de sommeil?",[["90"]],"Environ 90 minutes (4 à 6 cycles par nuit)"],
+["som","Au début ou à la fin de la nuit a-t-on plus de sommeil profond?",[["debut"]],"En début de nuit (en fin de nuit : plus de sommeil paradoxal)"],
+["som","Qu'est-ce qu'un rythme circadien?",[["24"]],"Un cycle d'environ 24 heures (veille-sommeil, température, hormones)"],
+["som","Quelle structure du cerveau sert d'horloge biologique?",[["suprachiasma","supra-chiasma"]],"Le noyau suprachiasmatique de l'hypothalamus"],
+["som","Quelle hormone du sommeil est sécrétée quand il fait noir, et par quelle glande?",[["melatonine"],["pineale","epiphyse"]],"La mélatonine, sécrétée par la glande pinéale (épiphyse)"],
+["som","Quelle est la différence entre un rythme ultradien et un rythme infradien?",[["court","moins"],["long","plus"]],"Ultradien = plus court que 24 h (cycles de sommeil); infradien = plus long que 24 h (cycle menstruel)"],
+["som","Donne un exemple de rythme infradien.",[["menstru","regle"]],"Le cycle menstruel"],
+["som","Qu'est-ce que la désynchronisation? Donne un exemple.",[["decal","nuit","horaire"]],"L'horloge interne n'est plus alignée sur l'environnement (décalage horaire, travail de nuit)"],
+["som","Qu'est-ce que l'insomnie?",[["endorm","reveil","dormir"]],"Difficulté à s'endormir, à rester endormi ou réveil trop tôt, avec fatigue le jour"],
+["som","Qu'est-ce que la narcolepsie?",[["soudain","irresistib","jour","attaque","acces"]],"Des accès soudains et irrésistibles de sommeil pendant le jour"],
+["som","Qu'est-ce que l'apnée du sommeil?",[["respir"]],"Des arrêts respiratoires répétés pendant le sommeil"],
+["som","Qu'est-ce qu'une parasomnie? Donne un exemple.",[["somnambul","terreur","cauchemar","somniloqu","parler"]],"Un comportement anormal pendant le sommeil (somnambulisme, terreurs nocturnes, cauchemars, somniloquie)"],
+["som","Pendant quels stades surviennent le somnambulisme et les terreurs nocturnes?",[["3"],["4"]],"Les stades 3 et 4 (sommeil profond)"],
+["som","Quelle est la différence entre une terreur nocturne et un cauchemar?",[["profond","3","4"],["paradox","souvien","souvenir","mor"]],"Terreur nocturne = sommeil profond, aucun souvenir; cauchemar = sommeil paradoxal, on s'en souvient"],
+["som","Comment appelle-t-on le fait de parler en dormant?",[["somniloqu"]],"La somniloquie"],
+["som","Qu'est-ce qu'un rêve lucide?",[["conscien","sait"]],"Un rêve où on est conscient de rêver (et qu'on peut parfois contrôler)"],
+["som","Selon Freud, quelle est la différence entre le contenu manifeste et le contenu latent du rêve?",[["souvien","souvenir","apparent","raconte"],["cache","sens","inconscient","interpret"]],"Manifeste = ce dont on se souvient; latent = le sens caché à interpréter"],
+["som","Que dit la théorie de l'activation-synthèse sur les rêves?",[["aleatoire","signaux","signal","tronc"],["cortex","histoire","sens","interpret"]],"Le tronc cérébral envoie des signaux aléatoires et le cortex essaie d'en faire une histoire : pas de sens caché"],
+["som","Selon la théorie cognitive, à quoi servent les rêves?",[["trait","organis","consolid","information","probleme","preoccup"]],"À traiter l'information de la journée : organiser et consolider les souvenirs, régler des problèmes"],
+["som","Nomme les 3 catégories de substances psychoactives.",[["!depresseur"],["stimulant"],["perturbateur"]],"Dépresseurs, stimulants, perturbateurs"],
+["som","Quel est l'effet des dépresseurs? Donne un exemple.",[["ralenti"],["alcool","somnif","benzo","heroine","morphine","opia","anxioly"]],"Ils ralentissent le système nerveux central (alcool, somnifères, opiacés)"],
+["som","Quel est l'effet des stimulants? Donne un exemple.",[["accel","eveil","energie","excit"],["cafe","nicotine","cocaine","amphet"]],"Ils accélèrent le système nerveux central (caféine, nicotine, cocaïne, amphétamines)"],
+["som","Quel est l'effet des perturbateurs? Donne un exemple.",[["percep","halluc","modifi"],["cannabis","lsd","champignon","psilocyb","ecstasy","mdma","pcp"]],"Ils modifient les perceptions, pensées et émotions (cannabis, LSD, champignons magiques)"],
+
+["mem","Nomme les 3 processus de la mémoire.",[["encod"],["entrepos","stock"],["recup"]],"Encodage, entreposage (stockage), récupération"],
+["mem","Nomme les 3 mémoires du modèle d'Atkinson et Shiffrin.",[["sensoriel"],["court"],["long"]],"Mémoire sensorielle, mémoire à court terme, mémoire à long terme"],
+["mem","Qu'est-ce qui fait passer l'information de la mémoire sensorielle à la mémoire à court terme?",[["attention"]],"L'attention"],
+["mem","Quelle est la capacité de la mémoire à court terme?",[["7"]],"7 ± 2 éléments"],
+["mem","Combien de temps dure la mémoire à court terme sans répétition?",[["20","30"]],"Environ 20 à 30 secondes"],
+["mem","Qu'est-ce qui permet de garder l'information en mémoire à court terme?",[["repet"]],"La répétition"],
+["mem","Qu'est-ce que la mémoire de travail?",[["manipul","calcul","raisonn","actif","activement"]],"La MCT vue comme un espace où on manipule activement l'information (calcul mental, raisonner)"],
+["mem","Quelle est la capacité de la mémoire à long terme?",[["illimit","infini"]],"Pratiquement illimitée"],
+["mem","Nomme les 2 formes de mémoire déclarative.",[["episod"],["semanti"]],"Épisodique (événements personnels) et sémantique (connaissances générales)"],
+["mem","Qu'est-ce que la mémoire épisodique?",[["evenement","souvenir","vecu"],["personnel","temps","moi","lieu","espace"]],"Les souvenirs d'événements personnels situés dans le temps et l'espace"],
+["mem","Qu'est-ce que la mémoire sémantique?",[["connaissance","fait","savoir","mots","general"]],"Les connaissances générales, les faits, les mots"],
+["mem","Qu'est-ce que la mémoire procédurale? Donne un exemple.",[["habilet","savoir-faire","savoir faire","geste","moteur"],["velo","clavier","nager","ski","conduire","marcher","patin"]],"Les habiletés et savoir-faire (faire du vélo, taper au clavier)"],
+["mem","La mémoire procédurale est-elle déclarative ou non déclarative?",[["non"]],"Non déclarative (implicite)"],
+["mem","Qu'est-ce que l'effet de position sérielle?",[["debut","premier"],["fin","dernier"]],"Dans une liste, on retient mieux le début et la fin que le milieu"],
+["mem","Explique l'effet de primauté.",[["premier","debut"]],"Les premiers éléments, répétés plus souvent, ont eu le temps de passer en MLT"],
+["mem","Explique l'effet de récence.",[["dernier","fin"]],"Les derniers éléments sont encore en mémoire à court terme"],
+["mem","Qu'est-ce que l'effet Von Restorff?",[["distinct","demarque","different","ressort","special"]],"Un élément distinctif, qui se démarque des autres, est mieux retenu"],
+["mem","Explique l'effet du contexte externe sur la mémoire.",[["meme","pareil"],["environnement","endroit","lieu","local","contexte"]],"On se souvient mieux dans le même environnement qu'au moment de l'encodage"],
+["mem","Explique l'effet de l'état interne sur la mémoire.",[["meme","pareil"],["etat","humeur","emotion","physique","fatigue"]],"On se souvient mieux dans le même état physique ou émotionnel qu'à l'encodage"],
+["mem","Qu'est-ce que l'interférence proactive?",[["ancien","vieux","avant"],["nouv"]],"Une information ancienne nuit au rappel d'une nouvelle"],
+["mem","Qu'est-ce que l'interférence rétroactive?",[["nouv"],["ancien","vieux","avant"]],"Une information nouvelle nuit au rappel d'une ancienne"],
+["mem","Qu'est-ce que la théorie du déclin?",[["temps","efface","estomp","utilis"]],"La trace en mémoire s'efface avec le temps si on ne l'utilise pas"],
+["mem","Qu'est-ce que le refoulement?",[["inconscien","douloureu","menac","motiv","traumat","freud"]],"Un oubli motivé : on repousse inconsciemment des souvenirs douloureux ou menaçants (Freud)"],
+["mem","Qu'est-ce qu'un trouble de récupération? Donne un exemple.",[["acces","indice","retrouv","bout de la langue","langue"]],"L'information est en mémoire mais on n'y accède pas, faute d'indices (le mot sur le bout de la langue)"],
+
+["sm","Nomme les 4 critères pour déterminer la présence d'un trouble.",{n:4,k:[["statisti","rare"],["social","culturel"],["detresse","malaise","subjecti"],["dysfonction","fonctionn"]]},"Déviation de la norme statistique, déviation des normes sociales et culturelles, malaise subjectif (détresse), dysfonctionnement"],
+["sm","Quelle est la limite du critère de la norme statistique?",[["rare","douance"]],"Être rare n'est pas toujours un problème (la douance est rare)"],
+["sm","Quelle est la limite du critère des normes sociales?",[["chang","culture","epoque","varie"]],"Les normes changent selon la culture et l'époque"],
+["sm","Pourquoi le malaise subjectif ne suffit-il pas seul?",[["antisoci","deuil","pas toujours","sans detresse"]],"Certaines personnes n'ont pas de détresse (personnalité antisociale) et la détresse n'est pas toujours un trouble (deuil)"],
+["sm","Quelle est la différence entre une phobie spécifique et une phobie sociale?",[["objet","situation","precis","araign"],["juge","regard","autres","humili"]],"Spécifique = un objet ou une situation précise; sociale = peur d'être jugé ou observé par les autres"],
+["sm","Qu'est-ce que le trouble panique?",[["attaque","crise"]],"Des attaques de panique récurrentes et inattendues + peur constante d'en refaire une"],
+["sm","Qu'est-ce que l'anxiété généralisée (TAG)?",[["inqui"],["constant","excessi","plusieurs","tout","sujet"]],"Une inquiétude excessive et constante sur plusieurs sujets du quotidien (au moins 6 mois)"],
+["sm","Nomme 2 symptômes du stress post-traumatique.",{n:2,k:[["revivi","flashback","flash-back","cauchemar"],["evit"],["hypervigil","vigil","sursaut"]]},"Reviviscences (flashbacks, cauchemars), évitement, hypervigilance"],
+["sm","Combien de temps doivent durer les symptômes pour parler de dépression?",[["2"],["semaine"]],"Au moins 2 semaines"],
+["sm","Qu'est-ce qui caractérise la bipolarité?",[["alterna","episode"],["manie","maniaque","euphor"]],"L'alternance d'épisodes dépressifs et d'épisodes de manie"],
+["sm","Quelle est la différence entre l'anorexie et la boulimie?",[["restri","poids tres bas","bas","maigr","mange peu"],["crise","compens","vomi","normal"]],"Anorexie = restriction, poids très bas; boulimie = crises suivies de comportements compensatoires, poids souvent normal"],
+["sm","Donne 2 symptômes positifs de la schizophrénie.",{n:2,k:[["halluc"],["delire"],["desorganis"]]},"Hallucinations, délires, discours désorganisé"],
+["sm","Donne un symptôme négatif de la schizophrénie.",[["emousse","emotion","parole","motivation","plat","retrait"]],"Émotions émoussées, peu de paroles, perte de motivation"],
+["sm","Vrai ou faux : la schizophrénie est une double personnalité.",[["faux"]],"Faux : c'est une perte de contact avec la réalité"],
+["sm","Dans le TOC, quelle est la différence entre une obsession et une compulsion?",[["pensee","idee"],["geste","comport","action","rituel","repet"]],"Obsession = pensée intrusive qui cause de l'anxiété; compulsion = geste répétitif pour diminuer l'anxiété"],
+["sm","Quel trouble de la personnalité se caractérise par l'instabilité et la peur intense de l'abandon?",[["limite","borderline"]],"La personnalité limite (borderline)"],
+["sm","Quel trouble de la personnalité se caractérise par la grandiosité et le besoin d'admiration?",[["narcis"]],"La personnalité narcissique"],
+["sm","Quel trouble de la personnalité se caractérise par la manipulation et l'absence de remords?",[["antisoci"]],"La personnalité antisociale"],
+["sm","Quel trouble de la personnalité se caractérise par une méfiance constante envers les autres?",[["paranoi"]],"La personnalité paranoïaque"],
+["sm","Quel trouble de la personnalité se caractérise par un besoin excessif d'être pris en charge?",[["dependant"]],"La personnalité dépendante"],
+["sm","Nomme les 4 approches thérapeutiques.",{n:4,k:[["psychodynam","psychanaly"],["cognitiv","comportement"],["humanist","existentiel"],["psychobiolog","biolog","medic"]]},"Psychodynamique, cognitive-comportementale, humaniste-existentielle, psychobiologique"],
+["sm","Nomme 2 techniques de l'approche psychodynamique.",{n:2,k:[["association libre","associat"],["reve"],["transfert"],["resistance"]]},"Association libre, interprétation des rêves, analyse du transfert et des résistances"],
+["sm","Nomme 2 techniques de l'approche cognitive-comportementale.",{n:2,k:[["exposition"],["desensibilis"],["restructur","pensee"],["renforce"],["devoir"]]},"Exposition graduelle, désensibilisation systématique, restructuration cognitive, renforcement"],
+["sm","Nomme les 3 attitudes du thérapeute selon Rogers (approche humaniste).",[["empath"],["#incond"],["authentic","congruen"]],"Empathie, regard positif inconditionnel, authenticité (congruence)"],
+["sm","Sur quoi agit l'approche psychobiologique? Donne un exemple.",[["medic","cerveau","antidep","anxioly","antipsych","lithium","stabilis"]],"Sur le cerveau par la médication (antidépresseurs, anxiolytiques, antipsychotiques, lithium)"],
+
+["emo","Quelle est la différence entre une émotion et une humeur?",[["intense","breve","courte","precis"],["diffus","durable","long","sans cause"]],"Émotion = intense, brève, cause précise; humeur = diffuse, moins intense, plus durable, souvent sans cause précise"],
+["emo","Qu'est-ce qu'un sentiment? Donne un exemple.",[["durable","personne","objet","reflexion"],["amour","amitie","admiration","rancune","haine"]],"Un état affectif durable envers une personne ou un objet (amour, amitié, admiration)"],
+["emo","Nomme les 4 composantes de l'émotion.",[["cognitiv"],["affecti"],["corporel","physiolog"],["situation"]],"Cognitive, affective, corporelle, situationnelle"],
+["emo","Qu'est-ce que la composante cognitive de l'émotion?",[["evalu","interpret","pense"]],"L'évaluation, l'interprétation qu'on fait de la situation"],
+["emo","Combien d'émotions primaires y a-t-il dans le modèle de Plutchik?",[["8","huit"]],"8, en 4 paires opposées"],
+["emo","Nomme les 8 émotions primaires de Plutchik (au moins 6).",{n:6,k:[["joie"],["tristesse"],["confiance"],["degout"],["peur"],["colere"],["surprise"],["anticip"]]},"Joie, tristesse, confiance, dégoût, peur, colère, surprise, anticipation"],
+["emo","Quelle est l'émotion opposée à la joie selon Plutchik?",[["tristesse"]],"La tristesse"],
+["emo","Quelle est l'émotion opposée à la peur selon Plutchik?",[["colere"]],"La colère"],
+["emo","Quelle est l'émotion opposée à la confiance selon Plutchik?",[["degout"]],"Le dégoût"],
+["emo","Quelle est l'émotion opposée à la surprise selon Plutchik?",[["anticip"]],"L'anticipation"],
+["emo","Selon Plutchik, l'amour est un mélange de quelles émotions?",[["joie"],["confiance"]],"Joie + confiance"],
+["emo","Selon Plutchik, le mépris est un mélange de quelles émotions?",[["degout"],["colere"]],"Dégoût + colère"],
+["emo","Selon Plutchik, l'optimisme est un mélange de quelles émotions?",[["anticip"],["joie"]],"Anticipation + joie"],
+["emo","Selon Plutchik, le remords est un mélange de quelles émotions?",[["tristesse"],["degout"]],"Tristesse + dégoût"],
+["emo","Selon Plutchik, la soumission est un mélange de quelles émotions?",[["confiance"],["peur"]],"Confiance + peur"],
+["emo","Selon Plutchik, la crainte est un mélange de quelles émotions?",[["peur"],["surprise"]],"Peur + surprise"],
+["emo","Selon Plutchik, l'agressivité est un mélange de quelles émotions?",[["colere"],["anticip"]],"Colère + anticipation"],
+["emo","Selon Plutchik, la désapprobation est un mélange de quelles émotions?",[["surprise"],["tristesse"]],"Surprise + tristesse"],
+["emo","Nomme 2 fonctions des émotions.",{n:2,k:[["adapt","survi"],["communic","social"],["motiv"],["decision","choix"]]},"Adaptation (survie), communication, motivation, prise de décision"],
+
+["str","Qui a décrit le syndrome général d'adaptation?",[["selye"]],"Hans Selye"],
+["str","Nomme les 3 phases du syndrome général d'adaptation.",[["alarme"],["resist"],["epuis"]],"Alarme, résistance, épuisement"],
+["str","Que se passe-t-il pendant la phase d'alarme?",[["adrenaline","cortisol","mobilis","coeur","lutte","fuite"]],"Le corps se mobilise : adrénaline et cortisol, cœur et respiration accélèrent (lutte ou fuite)"],
+["str","Que se passe-t-il pendant la phase de résistance?",[["adapt","maintien","continu","use","prolong"]],"Le stresseur continue : le corps s'adapte et reste mobilisé, ce qui use ses ressources"],
+["str","Que se passe-t-il pendant la phase d'épuisement?",[["epuis","immunit","malad","fatigue"]],"Les ressources sont épuisées : fatigue intense, système immunitaire affaibli, risque de maladies"],
+["str","Nomme les 4 caractéristiques des stresseurs.",{n:4,k:[["nouveau"],["imprevisib"],["ego"],["control"]]},"Nouveauté, imprévisibilité, ego menacé, (peu de) contrôle"],
+["str","Un examen surprise correspond à quelle caractéristique du stresseur?",[["imprevisib"]],"L'imprévisibilité"],
+["str","Nomme les 3 étapes du coping.",[["reconn","identif"],["strateg","adopt"],["evalu"]],"Reconnaissance du stresseur, adoption de stratégies, évaluation des stratégies"],
+["str","Donne 2 types de stratégies qu'on peut adopter face au stress.",[["probleme","planifi","aide","agir"],["emotion","relax","activite","sport","parler","respir"]],"Agir sur le problème (planifier, demander de l'aide) ou sur ses émotions (relaxation, activité physique, en parler)"]
+];
+const TRUC={
+int:"Spearman = <b>g</b> · Cattell = <b>fluide</b> (↓ avec l'âge) vs <b>cristallisée</b> · Sternberg = <b>analytique, créative, pratique</b> · Gardner = 8 intelligences <b>indépendantes</b>. QI = AM ÷ AC × 100. Wechsler : moyenne <b>100</b>, ET <b>15</b> → 68 % entre 85 et 115, 95 % entre 70 et 130. Fidèle ≠ valide.",
+som:"Stade 2 = fuseaux + complexes K · 3-4 = ondes <b>delta</b>, somnambulisme, terreurs nocturnes · paradoxal = cerveau actif + muscles paralysés, rêves, cauchemars. Cycle ≈ <b>90 min</b>. Horloge = noyau suprachiasmatique; mélatonine = glande pinéale. Dépresseur ralentit · stimulant accélère · perturbateur modifie les perceptions.",
+mem:"Encodage → entreposage → récupération. Sensorielle →(attention)→ MCT (<b>7 ± 2</b>, 20-30 s) →(répétition)→ MLT. Épisodique = <i>mon</i> souvenir · sémantique = un fait · procédurale = un geste. Primauté = début (en MLT) · récence = fin (encore en MCT). Proactive = l'<b>ancien</b> nuit au nouveau; rétroactive = le <b>nouveau</b> nuit à l'ancien.",
+sm:"4 critères : statistique, normes sociales, détresse, dysfonctionnement (aucun ne suffit seul). Spécifique = un objet · sociale = le regard des autres · TAG = tout, tout le temps · panique = attaques soudaines. Psychodynamique = inconscient, rêves · TCC = pensées + exposition · humaniste = Rogers, empathie · psychobiologique = médicaments.",
+emo:"Émotion = intense et brève · humeur = diffuse et durable · sentiment = durable envers quelqu'un. 4 composantes : <b>cognitive, affective, corporelle, situationnelle</b>. Plutchik : joie↔tristesse, confiance↔dégoût, peur↔colère, surprise↔anticipation; une secondaire = 2 primaires voisines.",
+str:"Selye : <b>alarme</b> (adrénaline, lutte ou fuite) → <b>résistance</b> (le corps tient mais s'use) → <b>épuisement</b>. Stresseurs : nouveauté, imprévisibilité, ego menacé, contrôle. Coping : reconnaître → adopter des stratégies → évaluer."
+};
+const CX=[
+["Un enfant de 8 ans réussit les tâches d'un enfant de 10 ans. Quel est son QI selon Binet-Simon?",125,"","QI = (âge mental ÷ âge chronologique) × 100\n= (10 ÷ 8) × 100 = 125","int"],
+["Un enfant de 10 ans a un âge mental de 10 ans. Son QI?",100,"","QI = (10 ÷ 10) × 100 = 100\nÂge mental = âge chronologique → QI de 100","int"],
+["Un enfant de 12 ans a un âge mental de 9 ans. Son QI?",75,"","QI = (9 ÷ 12) × 100 = 75","int"],
+["Quel pourcentage de la population a un QI entre 85 et 115?",68,"%","85 = 100 − 15 et 115 = 100 + 15 → ± 1 écart-type\n→ 68 % de la population","int",0.5],
+["Quel pourcentage de la population a un QI entre 70 et 130?",95,"%","70 = 100 − 2 × 15 et 130 = 100 + 2 × 15 → ± 2 écarts-types\n→ 95 % de la population","int",0.5],
+["Quel pourcentage de la population a un QI entre 55 et 145?",99.7,"%","55 = 100 − 3 × 15 et 145 = 100 + 3 × 15 → ± 3 écarts-types\n→ 99,7 % de la population","int",0.06],
+["Un QI de 130 est à combien d'écarts-types au-dessus de la moyenne?",2,"","(130 − 100) ÷ 15 = 30 ÷ 15 = 2 écarts-types","int"],
+["Tu dors 7 h 30. Combien de cycles complets de 90 minutes fais-tu?",5,"","7 h 30 = 450 minutes\n450 ÷ 90 = 5 cycles","som"]
+];
+const EV=[];
+
+const STAR=new Set(Object.keys(COL));
+
+</script>
+<script>
+
+
+const $=i=>document.getElementById(i);
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const esc=s=>String(s).replace(/'/g,"\\'");
+const ca=k=>`style="--a:${COL[k]}"`;
+const TABS=[["plan","Méthode"],["fiche","Fiche"],["piege","Pièges"],["assoc","Associer"],["cas","Cas pratiques"],["calc","Calculs"],["exam","Examen blanc"],["quiz","Quiz écrit"]];
+function show(t){TABS.forEach(([k])=>{$("v-"+k).hidden=k!==t;});[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo(0,0);}
+$("nav").innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" onclick="show('${k}')">${l}</button>`).join("");
+const legend=`<div class="leg">${Object.keys(COL).map(k=>`<span style="background:${COL[k]}">${COLN[k]}</span>`).join("")}</div>`;
+
+/* 01 MÉTHODE */
+const PROF=[["int","Intelligence",["Théories : Spearman (g), Cattell (fluide/cristallisée), Sternberg (triarchique), Gardner (multiples)","Reconnaître les 8 intelligences de Gardner en situation","Âge mental, QI de Binet-Simon, QI de Wechsler et courbe normale","Validité, fidélité, standardisation, normalisation","Déficience intellectuelle et douance","Limites des tests de QI"]],
+["som","États de conscience et sommeil",["Stades du sommeil et sommeil paradoxal","Rythmes biologiques (circadien, ultradien, infradien), noyau suprachiasmatique, mélatonine","Troubles du sommeil et parasomnies","Types de rêves et théories des rêves (Freud, activation-synthèse, cognitive)","Substances : dépresseurs, stimulants, perturbateurs"]],
+["mem","Mémoire",["Encodage, entreposage, récupération","Modèle d'Atkinson et Shiffrin","Épisodique, sémantique, procédurale","Primauté, récence, Von Restorff, contexte externe, état interne","Interférence proactive et rétroactive, déclin, refoulement, troubles de récupération"]],
+["sm","Santé mentale",["Les 4 critères d'un trouble","Troubles anxieux, de l'humeur, alimentaires, schizophrénie, TOC","Troubles de la personnalité","Les 4 approches thérapeutiques et les reconnaître en situation"]],
+["emo","Émotions",["Émotion, humeur, sentiment","Les 4 composantes","Plutchik : primaires, paires opposées, secondaires","Fonctions des émotions"]],
+["str","Stress",["Syndrome général d'adaptation : alarme, résistance, épuisement","Caractéristiques des stresseurs","Les 3 étapes du coping"]]];
+$("v-plan").innerHTML=`<div class="card">
+<h2>Ce qui est dans le guide du prof</h2>
+<p>Seulement ces 6 thèmes. Rien d'autre sur cette page. Pour chaque notion, le prof veut que tu puisses <b>l'expliquer</b>, la <b>reconnaître dans une mise en situation</b> et la <b>distinguer des autres</b>.</p>
+${PROF.map(([k,t,l])=>`<h3 style="color:${COL[k]}">${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul><button class="s" style="margin:0 0 4px;padding:4px 10px;font-size:12px" onclick="show('fiche');setTimeout(()=>{const e=document.getElementById('${k}');if(e)e.scrollIntoView();},80)">Voir la fiche</button>`).join("")}
+${legend}
+<h3>Le plan qui marche (environ 2 h 30)</h3>
+<ol>
+<li><b>Fiche (40 min)</b> : lis tout, puis cache la colonne de droite et récite. Coche « Je maîtrise » au bas de chaque thème.</li>
+<li><b>Associer (15 min)</b> : relier chaque notion à sa définition, pour fixer le vocabulaire.</li>
+<li><b>Cas pratiques (35 min)</b> : c'est le cœur de l'examen. Quelle intelligence? Quel stade? Quel trouble? Quelle approche? Quelle phase du stress?</li>
+<li><b>Pièges et calculs (25 min)</b> : les notions qui se ressemblent, puis le QI.</li>
+<li><b>Examen blanc (35 min)</b> puis refais seulement tes erreurs.</li>
+</ol>
+<h3>Les paires qui se mélangent le plus</h3>
+<table><tr><th>Ça</th><th>vs ça</th></tr>
+<tr><td>Interpersonnelle (les autres)</td><td>Intrapersonnelle (soi-même)</td></tr>
+<tr><td>Fidélité (résultats constants)</td><td>Validité (mesure la bonne chose)</td></tr>
+<tr><td>Terreur nocturne (stades 3-4, aucun souvenir)</td><td>Cauchemar (paradoxal, on s'en souvient)</td></tr>
+<tr><td>Épisodique (mon souvenir)</td><td>Sémantique (un fait) · procédurale (un geste)</td></tr>
+<tr><td>Proactive (l'ancien nuit au nouveau)</td><td>Rétroactive (le nouveau nuit à l'ancien)</td></tr>
+<tr><td>Primauté (début de la liste)</td><td>Récence (fin de la liste)</td></tr>
+<tr><td>Phobie spécifique (un objet)</td><td>Phobie sociale (le regard des autres) · TAG (tout, tout le temps)</td></tr>
+<tr><td>Psychodynamique (inconscient, rêves)</td><td>Humaniste (empathie, sans juger) · TCC (pensées, exposition)</td></tr>
+<tr><td>Émotion (brève, cause précise)</td><td>Humeur (diffuse, durable) · sentiment (envers quelqu'un)</td></tr>
+<tr><td>Résistance (le corps tient)</td><td>Épuisement (ressources vidées)</td></tr></table>
+<div class="warn">Si le prof a donné un exemple ou une définition différente en classe, c'est la sienne qui compte.</div></div>`;
+/* 02 FICHE */
+$("v-fiche").insertAdjacentHTML("afterbegin",`<div class="card"><h2>Fiche — examen 2</h2>${legend}<p class="mut noprint">Saute à un thème :</p><div class="chips noprint">${Object.keys(COL).map(k=>`<button class="chip" ${ca(k)} onclick="document.getElementById('${k}').scrollIntoView({behavior:'smooth'})">${COLN[k]}</button>`).join("")}</div><button class="p noprint" onclick="window.print()">Télécharger la fiche en PDF</button></div>`);
+(()=>{
+const CK={int:["Théories de l'intelligence","Gardner en situation","Âge mental vs chronologique","QI Binet-Simon","QI Wechsler (100, ET 15)","Validité, fidélité, standardisation, normalisation","Déficience et douance","Limites des tests de QI"],
+som:["Stades 1 à 4 + paradoxal","Rythmes et mécanismes physiologiques","Parasomnies et troubles du sommeil","Types de rêves","Freud, biologique, cognitive","Dépresseurs, stimulants, perturbateurs"],
+mem:["Encodage, entreposage, récupération","Atkinson et Shiffrin","Épisodique, sémantique, procédurale","Primauté et récence","Von Restorff","Contexte externe et état interne","Interférence pro/rétroactive","Déclin, refoulement, récupération"],
+sm:["4 critères","Troubles anxieux","Dépression et bipolarité","Anorexie et boulimie","Schizophrénie et TOC","Troubles de la personnalité","4 approches thérapeutiques","Approche ↔ intervention"],
+emo:["Émotion, humeur, sentiment","4 composantes","Plutchik : primaires et secondaires","Fonctions des émotions"],
+str:["Alarme, résistance, épuisement","Nouveauté, imprévisibilité, ego menacé, contrôle","3 étapes du coping"]};
+let saved={};try{saved=JSON.parse(localStorage.getItem("psy2_chk")||"{}");}catch(e){}
+document.querySelectorAll(".chk").forEach(d=>{const s=d.dataset.s;d.innerHTML='<b style="width:100%;font:500 11px IBM Plex Mono,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)">Je maîtrise</b>'+CK[s].map((t,i)=>`<label><input type="checkbox" data-k="${s}${i}" ${saved[s+i]?"checked":""}> ${t}</label>`).join("");});
+document.addEventListener("change",e=>{if(e.target.dataset.k){saved[e.target.dataset.k]=e.target.checked;try{localStorage.setItem("psy2_chk",JSON.stringify(saved));}catch(x){}}});
+})();
+/* ③ PIÈGES */
+let pgF=new Set(Object.keys(COL)),pgO,pgI,pgS,pgStreak,pgBest=0,pgW,pgDone;
+function pgHome(){$("v-piege").innerHTML=`<div class="card"><h2>Pièges : choisis le bon jumeau</h2>
+<p>Deux concepts qu'on confond facilement. Tu lis la situation et tu choisis le bon. Pas de chrono : vise la <b>série la plus longue sans erreur</b>.</p>
+<div class="chips">${Object.keys(COL).map(k=>`<button class="chip ${pgF.has(k)?"on":""}" ${ca(k)} onclick="pgTog('${k}')">${COLN[k]} (${PG.filter(p=>p[4]===k).length})</button>`).join("")}</div>
+<button class="p" onclick="pgStart()">Commencer (${PG.filter(p=>pgF.has(p[4])).length} pièges)</button></div>`;}
+window.pgTog=k=>{pgF.has(k)?pgF.delete(k):pgF.add(k);pgHome();};
+window.pgStart=(list)=>{pgO=shuf(list||PG.filter(p=>pgF.has(p[4])));if(!pgO.length)return;pgI=0;pgS=0;pgStreak=0;pgW=[];pgRender();};
+function pgRender(){const v=$("v-piege");if(pgI>=pgO.length){v.innerHTML=`<div class="card"><h2>Score : ${pgS}/${pgO.length}</h2><p>Meilleure série : <b>${pgBest}</b></p>${pgW.length?`<h3>Tes pièges à revoir</h3><ul class="err">${pgW.map(p=>`<li ${ca(p[4])}><span class="tag">${COLN[p[4]]}</span> ${p[0]} → <b>${p[1]}</b> (pas ${p[2]})</li>`).join("")}</ul><button class="p" onclick="pgStart(pgW.slice())">Refaire mes erreurs (${pgW.length})</button>`:"<p>Aucune erreur.</p>"}<button class="s" onclick="pgHome()">Menu</button></div>`;return;}
+ const p=pgO[pgI];pgDone=false;const opts=shuf([p[1],p[2]]);
+ v.innerHTML=`<div class="card" ${ca(p[4])}><div class="stat"><span>Piège <b>${pgI+1}/${pgO.length}</b></span><span>Score <b>${pgS}</b></span><span>Série <b>${pgStreak}</b></span><span>Record <b>${pgBest}</b></span></div><div class="bar"><div style="width:${pgI/pgO.length*100}%"></div></div>
+ <span class="tag">${COLN[p[4]]}</span><div class="big">${p[0]}</div>
+ <div class="duel">${opts.map(o=>`<button onclick="pgPick(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="pgf"></div></div>`;}
+window.pgPick=(btn,o)=>{if(pgDone)return;pgDone=true;const p=pgO[pgI],ok=o===p[1];
+ [...btn.parentNode.children].forEach(b=>{if(b.textContent===p[1])b.classList.add("good");else if(b===btn)b.classList.add("bad");});
+ if(ok){pgS++;pgStreak++;pgBest=Math.max(pgBest,pgStreak);}else{pgStreak=0;pgW.push(p);}
+ $("pgf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Oui!":"Piège!"} <b>${p[1]}</b>, pas ${p[2]}.<div class="tip">${p[3]}</div></div><button class="p" id="pgn" onclick="pgI++;pgRender()">Suivant →</button>`;$("pgn").focus();};
+pgHome();
+
+/* ④ ASSOCIER */
+let asN,asSel,asErr,asLeft;
+function asHome(){$("v-assoc").innerHTML=`<div class="card"><h2>Associer</h2><p>Clique un élément à gauche, puis sa définition à droite.</p>${Object.entries(AS).map(([n,d])=>`<button class="chip" ${ca(d.c)} style="--a:${COL[d.c]};margin:4px" onclick="asStart('${esc(n)}')">${n}</button>`).join("")}</div><div id="asb"></div>`;}
+window.asStart=n=>{asN=n;asSel=null;asErr=0;const d=AS[n];asLeft=d.p.length;
+ $("asb").innerHTML=`<div class="card" ${ca(d.c)}><h2 style="color:${COL[d.c]}">${n}</h2><div class="stat"><span>Restant <b id="asr">${asLeft}</b></span><span>Erreurs <b id="ase">0</b></span></div>
+ <div class="cols"><div>${shuf(d.p.map((x,i)=>[x[0],i])).map(([t,i])=>`<div class="tile" data-i="${i}" data-s="L" onclick="asClick(this)">${t}</div>`).join("")}</div>
+ <div>${shuf(d.p.map((x,i)=>[x[1],i])).map(([t,i])=>`<div class="tile" data-i="${i}" data-s="R" onclick="asClick(this)">${t}</div>`).join("")}</div></div><div id="asf"></div></div>`;$("asb").scrollIntoView({behavior:"smooth"});};
+window.asClick=el=>{if(el.classList.contains("done"))return;
+ if(!asSel||asSel.dataset.s===el.dataset.s){if(asSel)asSel.classList.remove("sel");asSel=el;el.classList.add("sel");return;}
+ if(asSel.dataset.i===el.dataset.i){[asSel,el].forEach(t=>{t.classList.remove("sel");t.classList.add("done");});asSel=null;asLeft--;$("asr").textContent=asLeft;
+  if(!asLeft)$("asf").innerHTML=`<div class="fb ok">${asErr===0?"Parfait, zéro erreur!":"Terminé avec "+asErr+" erreur(s). Refais-le pour viser 0."}</div><button class="p" onclick="asStart('${esc(asN)}')">Refaire</button>`;}
+ else{asErr++;$("ase").textContent=asErr;const a=asSel;[a,el].forEach(t=>t.classList.add("bad"));setTimeout(()=>{[a,el].forEach(t=>t.classList.remove("bad","sel"));},450);asSel=null;}};
+asHome();
+
+/* ⑤ CAS PRATIQUES */
+let csN,csO,csI,csS,csW,csDone;
+function csHome(){$("v-cas").innerHTML=`<div class="card"><h2>Cas pratiques</h2><p>Une situation concrète, tu choisis la bonne catégorie. C'est le format des questions d'application.</p>${Object.entries(CAS).map(([n,d])=>`<button class="chip" style="--a:${COL[d.c]};margin:4px" onclick="csStart('${esc(n)}')">${n} (${d.q.length})</button>`).join("")}<br><button class="p" style="margin-top:12px" onclick="csStart('Tout mélangé')">Tout mélangé (${Object.values(CAS).reduce((s,d)=>s+d.q.length,0)})</button></div><div id="csb"></div>`;}
+window.csStart=(n,list)=>{csN=n;const all=list||(n==="Tout mélangé"?Object.entries(CAS).flatMap(([k,d])=>d.q.map(q=>[q[0],q[1],k])):CAS[n].q.map(q=>[q[0],q[1],n]));csO=shuf(all);csI=0;csS=0;csW=[];csRender();$("csb").scrollIntoView({behavior:"smooth"});};
+function csRender(){const b=$("csb");if(csI>=csO.length){b.innerHTML=`<div class="card"><h2>Score : ${csS}/${csO.length}</h2>${csW.length?`<h3>À revoir</h3><ul class="err">${csW.map(q=>`<li>${q[0]} → <b>${q[1]}</b></li>`).join("")}</ul><button class="p" onclick="csStart(csN,csW.slice())">Refaire mes erreurs (${csW.length})</button>`:"<p>Parfait!</p>"}<button class="s" onclick="csStart(csN)">Recommencer</button></div>`;return;}
+ const q=csO[csI],d=CAS[q[2]];csDone=false;
+ b.innerHTML=`<div class="card" ${ca(d.c)}><div class="stat"><span>Cas <b>${csI+1}/${csO.length}</b></span><span>Score <b>${csS}</b></span></div><div class="bar"><div style="width:${csI/csO.length*100}%"></div></div>
+ <span class="tag">${q[2]}</span><div class="big">${q[0]}</div><div class="opts">${d.o.map(o=>`<button onclick="csPick(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="csf"></div></div>`;}
+window.csPick=(btn,o)=>{if(csDone)return;csDone=true;const q=csO[csI],ok=o===q[1];
+ [...btn.parentNode.children].forEach(x=>{if(x.textContent===q[1])x.classList.add("good");else if(x===btn)x.classList.add("bad");});
+ if(ok)csS++;else csW.push(q);
+ $("csf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse!":"C'était : <b>"+q[1]+"</b>"}</div><button class="p" id="csn" onclick="csI++;csRender()">Suivant →</button>`;$("csn").focus();};
+csHome();
+
+/* ⑥ CALCULS */
+const rnd=(a,b,s=1)=>Math.round((a+Math.random()*(b-a))/s)*s;
+const fr=(n,d=2)=>Number(n).toLocaleString("fr-CA",{minimumFractionDigits:0,maximumFractionDigits:d});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const GEN={
+int:[
+()=>{const ac=rnd(5,14),am=ac+pick([-4,-3,-2,-1,1,2,3,4]),q=am/ac*100;return{q:`Un enfant de ${ac} ans a un âge mental de ${am} ans. Quel est son QI (Binet-Simon)?`,ans:q,u:"",st:`QI = (âge mental ÷ âge chronologique) × 100\n= (${am} ÷ ${ac}) × 100 = ${fr(q)}`};},
+()=>{const ac=pick([4,5,8,10,12]),qi=pick([75,80,125,150,50,120]),am=qi*ac/100;return{q:`Un enfant de ${ac} ans a un QI de ${qi} (Binet-Simon). Quel est son âge mental?`,ans:am,u:"ans",st:`QI = (AM ÷ AC) × 100 → AM = QI × AC ÷ 100\nAM = ${qi} × ${ac} ÷ 100 = ${fr(am)} ans`};},
+()=>{const am=pick([6,9,10,12,15]),qi=pick([75,120,125,150,60]),ac=am*100/qi;return{q:`Un enfant a un âge mental de ${am} ans et un QI de ${qi} (Binet-Simon). Quel est son âge chronologique?`,ans:ac,u:"ans",st:`QI = (AM ÷ AC) × 100 → AC = AM × 100 ÷ QI\nAC = ${am} × 100 ÷ ${qi} = ${fr(ac)} ans`};},
+()=>{const k=pick([1,2,3]),P={1:68,2:95,3:99.7}[k];return{q:`Quel pourcentage de la population a un QI entre ${100-15*k} et ${100+15*k}?`,ans:P,u:"%",tol:0.06,st:`${100-15*k} = 100 − ${k} × 15 et ${100+15*k} = 100 + ${k} × 15 → ± ${k} écart${k>1?"s":""}-type${k>1?"s":""}\n→ ${fr(P)} % de la population`};},
+()=>{const k=pick([1,2]),P={1:34,2:47.5}[k];return{q:`Quel pourcentage de la population a un QI entre 100 et ${100+15*k}?`,ans:P,u:"%",tol:0.3,st:`Entre ${100-15*k} et ${100+15*k} (± ${k} ET) : ${k===1?68:95} %\nLa courbe est symétrique : la moitié est au-dessus de 100\n${k===1?68:95} ÷ 2 = ${fr(P)} %`};},
+()=>{const k=pick([1,2]),P={1:16,2:2.5}[k];return{q:`Environ quel pourcentage de la population a un QI de plus de ${100+15*k}?`,ans:P,u:"%",tol:k===1?0.3:0.55,st:`Entre ${100-15*k} et ${100+15*k} : ${k===1?68:95} %\nReste en dehors : 100 − ${k===1?68:95} = ${k===1?32:5} %\nLa moitié au-dessus : ${k===1?32:5} ÷ 2 = ${fr(P)} %${k===2?" (le guide dit « environ 2 % » de doués)":""}`};},
+()=>{const qi=pick([55,70,85,115,130,145]),z=(qi-100)/15;return{q:`Un QI de ${qi} se situe à combien d'écarts-types de la moyenne? (négatif si en dessous)`,ans:z,u:"",st:`(QI − moyenne) ÷ écart-type\n= (${qi} − 100) ÷ 15 = ${qi-100} ÷ 15 = ${fr(z)}`};},
+()=>{const z=pick([-3,-2,-1,1,2,3]),qi=100+15*z;return{q:`Quel QI se situe à ${z>0?"+":""}${z} écart${Math.abs(z)>1?"s":""}-type${Math.abs(z)>1?"s":""} de la moyenne (Wechsler)?`,ans:qi,u:"",st:`QI = 100 + (${z}) × 15 = ${qi}`};}
+],
+som:[
+()=>{const c=rnd(3,7),h=c*90;return{q:`Tu dors ${Math.floor(h/60)} h${h%60?" "+h%60:""}. Combien de cycles complets de 90 minutes fais-tu?`,ans:c,u:"cycles",st:`${Math.floor(h/60)} h${h%60?" "+h%60:""} = ${h} minutes\n${h} ÷ 90 = ${c} cycles`};}
+]
+};
+
+let caF=new Set(Object.keys(GEN)),caCur,caS=0,caN=0,caMode="gen",caX=0,caDone;
+function caHome(){$("v-calc").innerHTML=`<div class="card"><h2>Calculs</h2><p>Arrondis à 2 décimales (virgule ou point). Le QI de Binet-Simon, la courbe normale de Wechsler et les cycles de sommeil. Après chaque réponse, tu vois la solution étape par étape.</p>
+<button class="p" onclick="caCours()">Exercices types (${CX.length})</button>
+<h3>Ou génère des exercices au hasard</h3><div class="chips">${Object.keys(GEN).map(k=>`<button class="chip ${caF.has(k)?"on":""}" ${ca(k)} onclick="caTog('${k}')">${COLN[k]}</button>`).join("")}</div>
+<button class="p" onclick="caGo()">Générer des exercices</button></div><div id="cab"></div>`;}
+window.caTog=k=>{caF.has(k)?caF.delete(k):caF.add(k);caHome();};
+window.caCours=()=>{caMode="cours";caX=0;caS=0;caN=0;caNext();};
+window.caGo=()=>{if(!caF.size)return;caMode="gen";caS=0;caN=0;caNext();};
+function caNext(){if(caMode==="cours"){if(caX>=CX.length){$("cab").innerHTML=`<div class="card"><h2>Exercices types : ${caS}/${CX.length}</h2><button class="p" onclick="caCours()">Recommencer</button> <button class="s" onclick="caGo()">Passer aux exercices au hasard</button></div>`;return;}
+  const x=CX[caX];caCur={q:x[0],ans:x[1],u:x[2],st:x[3],c:x[4],tol:x[5]};caX++;}
+ else{const k=pick([...caF]);caCur=pick(GEN[k])();caCur.c=k;}
+ caDone=false;const c=caCur;
+ $("cab").innerHTML=`<div class="card" ${ca(c.c)}><div class="stat"><span>${caMode==="cours"?"Exercice type <b>"+caX+"/"+CX.length+"</b>":"Exercice au hasard"}</span><span>Score <b>${caS}/${caN}</b></span></div>
+ <span class="tag">${COLN[c.c]}</span><div class="big">${c.q}</div><input id="cai" inputmode="decimal" autocomplete="off" placeholder="Ta réponse${c.u?" (en "+c.u+")":""}…"><div id="caf"></div><div id="cabt"><button class="p" onclick="caSub()">Valider</button><button class="s" onclick="caSub(true)">Montre-moi</button></div></div>`;
+ const i=$("cai");i.focus();i.onkeydown=e=>{if(e.key==="Enter"){caDone?caNext():caSub();}};$("cab").scrollIntoView({behavior:"smooth",block:"nearest"});}
+window.caNext=caNext;
+window.caSub=skip=>{if(caDone)return;const raw=$("cai").value.replace(/\s/g,"").replace(/[%$]|G\$/gi,"").replace(",",".");const v=parseFloat(raw);if(!skip&&isNaN(v))return;caDone=true;caN++;
+ const c=caCur,tol=c.tol!==undefined?c.tol:Math.max(0.06,Math.abs(c.ans)*0.003);const ok=!skip&&Math.abs(v-c.ans)<=tol;if(ok)caS++;
+ $("caf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Exact!":skip?"Voici la solution :":"Pas tout à fait."} <b>Réponse : ${fr(c.ans,2)}${c.u?" "+c.u:""}</b><div class="steps">${c.st}</div></div>`;
+ $("cabt").innerHTML=`<button class="p" onclick="caNext()">Suivant →</button>`;$("cai").focus();};
+caHome();
+
+/* ⑦ QUIZ ÉCRIT */
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j<=b.length;j++)m[i][j]=i?Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j;}return m[a.length][b.length];}
+const words=a=>a.split(/[^a-z0-9-]+/).filter(Boolean);
+function has(a,kk){if(a.includes(kk))return true;if(kk.includes(" ")||kk.length<5)return false;const tol=kk.length>=8?2:1;
+ return words(a).some(w=>{for(let L=kk.length-1;L<=kk.length+1;L++){if(w.length>=L-1&&lev(w.slice(0,L),kk)<=tol)return true;}return false;});}
+function match(a,k){const kk=norm(k);
+ if(kk==="#incond")return a.includes("inconditionn")||a.includes("inconditon");
+ if(kk==="#cond")return /conditionn|conditon/.test(a.replace(/inconditi?on+\w*/g,""));
+ if(kk[0]==="="){const t=kk.slice(1);return words(a).concat(words(a.replace(/-/g," "))).some(w=>w===t||(t.length>=6&&lev(w,t)<=1));}
+ if(kk[0]==="!"){const t=kk.slice(1);return words(a).concat(words(a.replace(/-/g," "))).some(w=>w.startsWith(t));}
+ if(/^\d+$/.test(kk))return new RegExp("(^|\\D)"+kk+"(\\D|$)").test(a);
+ return has(a,kk);}
+function check(q,a){a=norm(a);const r=q[2];if(!Array.isArray(r))return r.k.filter(g=>g.some(k=>match(a,k))).length>=r.n;return r.every(g=>g.some(k=>match(a,k)));}
+let qzF=new Set(Object.keys(COL)),qzO,qzI,qzS,qzW,qzDone,qzRound=1;
+function qzHome(){$("v-quiz").innerHTML=`<div class="card"><h2>Quiz écrit</h2><p>Tu écris la réponse. Accents, majuscules et petites fautes sont acceptés. Après chaque question : la réponse + un truc de la couleur du thème.</p>
+<div class="chips">${Object.keys(COL).map(k=>`<button class="chip ${qzF.has(k)?"on":""}" ${ca(k)} onclick="qzTog('${k}')">${COLN[k]} (${Q.filter(q=>q[0]===k).length})</button>`).join("")}</div>
+<button class="p" onclick="qzGo()">Commencer (${Q.filter(q=>qzF.has(q[0])).length} questions)</button></div>`;}
+window.qzTog=k=>{qzF.has(k)?qzF.delete(k):qzF.add(k);qzHome();};
+window.qzGo=()=>{const l=Q.filter(q=>qzF.has(q[0]));if(!l.length)return;qzRound=1;qzStart(l);};
+function qzStart(l){qzO=shuf(l);qzI=0;qzS=0;qzW=[];qzRender();}
+function qzRender(){const v=$("v-quiz");if(qzI>=qzO.length)return qzEnd();const q=qzO[qzI];qzDone=false;
+ v.innerHTML=`<div class="card" ${ca(q[0])}><div class="stat"><span>Question <b>${qzI+1}/${qzO.length}</b> ${qzRound>1?"(reprise des erreurs)":""}</span><span>Score <b>${qzS}</b></span></div><div class="bar"><div style="width:${qzI/qzO.length*100}%"></div></div>
+ <span class="tag">${COLN[q[0]]}</span><div class="big">${q[1]}</div><input id="qa" autocomplete="off" placeholder="Écris ta réponse…"><div class="mut" style="margin-top:5px">Entrée = valider</div>
+ <div id="qf"></div><div id="qb"><button class="p" onclick="qzSub()">Valider</button><button class="s" onclick="qzSub(true)">Je sais pas</button></div></div>`;
+ const i=$("qa");i.focus();i.onkeydown=e=>{if(e.key==="Enter"){qzDone?qzNext():qzSub();}};}
+window.qzSub=skip=>{if(qzDone)return;const q=qzO[qzI],a=$("qa").value;if(!skip&&!a.trim())return;qzDone=true;
+ const ok=!skip&&check(q,a);if(ok)qzS++;else qzW.push(q);
+ $("qf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse!":"Pas tout à fait."}<br><b>Réponse :</b> ${q[3]}<div class="tip">${TRUC[q[0]]}</div></div>`;
+ $("qb").innerHTML=`<button class="p" onclick="qzNext()">Suivante →</button>${ok||skip?"":`<button class="s" onclick="qzOver()">J'avais raison</button>`}`;$("qa").focus();};
+window.qzOver=()=>{qzS++;qzW.pop();qzNext();};
+window.qzNext=()=>{qzI++;qzRender();};
+function qzEnd(){const pct=Math.round(qzS/qzO.length*100);
+ $("v-quiz").innerHTML=`<div class="card"><h2>Terminé! ${qzS}/${qzO.length} (${pct} %)</h2><p>${pct>=90?"T'es prêt.":pct>=70?"Pas pire! Revois tes erreurs.":"Relis la fiche des couleurs où tu as le plus d'erreurs, puis refais-les."}</p>
+ ${qzW.length?`<h3>À revoir</h3><ul class="err">${qzW.map(q=>`<li ${ca(q[0])}><span class="tag">${COLN[q[0]]}</span> <b>${q[1]}</b><br>→ ${q[3]}</li>`).join("")}</ul><button class="p" onclick="qzRound++;qzStart(qzW.slice())">Refaire seulement mes erreurs (${qzW.length})</button>`:""}
+ <button class="s" onclick="qzHome()">Menu du quiz</button></div>`;}
+qzHome();
+/* EXAMEN BLANC */
+let exN=40,exMode="a",exO,exI,exS,exW,exDone,exRes;
+function exHome(){$("v-exam").innerHTML=`<div class="card"><h2>Examen blanc</h2><p>Un mélange comme le vrai examen : questions à écrire, pièges et cas pratiques, de toute la matière. Seulement les notions du guide d'étude du prof, environ la moitié à écrire et la moitié à choix.</p>
+<label class="lab" style="display:block;font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:12px 0 6px">Longueur</label><div class="chips">${[20,40,60,100].map(n=>`<button class="chip ${exN===n?"on":""}" onclick="exN=${n};exHome()">${n} questions</button>`).join("")}</div>
+<button class="p" style="margin-top:14px" onclick="exStart()">Commencer l'examen blanc</button></div>`;}
+function exPool(f){const P=[];Q.filter(q=>f(q[0])).forEach(q=>P.push({t:"q",th:q[0],q}));PG.filter(p=>f(p[4])).forEach(p=>P.push({t:"pg",th:p[4],p}));
+ Object.entries(CAS).forEach(([n,d])=>{if(f(d.c))d.q.forEach(x=>P.push({t:"cas",th:d.c,n,x}));});return P;}
+function exPick(P,n){const by={q:[],pg:[],cas:[]};shuf(P).forEach(x=>by[x.t].push(x));const want={q:Math.round(n*.5),pg:Math.round(n*.25)};want.cas=n-want.q-want.pg;
+ let out=[];for(const t of["q","pg","cas"])out=out.concat(by[t].splice(0,want[t]));const rest=shuf([...by.q,...by.pg,...by.cas]);while(out.length<n&&rest.length)out.push(rest.pop());return out;}
+window.exStart=list=>{let o;if(list)o=list;else if(exMode==="w"){const ns=Math.round(exN*.65);o=exPick(exPool(k=>STAR.has(k)),ns).concat(exPick(exPool(k=>!STAR.has(k)),exN-ns));}
+ else if(exMode==="s")o=exPick(exPool(k=>STAR.has(k)),exN);else o=exPick(exPool(()=>true),exN);
+ exO=shuf(o);exI=0;exS=0;exW=[];exRes={};exRender();};
+function exRender(){const v=$("v-exam");if(exI>=exO.length)return exEnd();const it=exO[exI];exDone=false;const head=`<div class="stat"><span>Question <b>${exI+1}/${exO.length}</b></span><span>Score <b>${exS}</b></span></div><div class="bar"><div style="width:${exI/exO.length*100}%"></div></div><span class="tag">${COLN[it.th]}</span>`;
+ if(it.t==="q"){v.innerHTML=`<div class="card" ${ca(it.th)}>${head}<div class="big">${it.q[1]}</div><input id="exa" autocomplete="off" placeholder="Écris ta réponse…"><div id="exf"></div><div id="exb"><button class="p" onclick="exSubQ()">Valider</button><button class="s" onclick="exSubQ(true)">Je sais pas</button></div></div>`;const i=$("exa");i.focus();i.onkeydown=e=>{if(e.key==="Enter")exDone?exNext():exSubQ();};}
+ else if(it.t==="pg"){const p=it.p,opts=shuf([p[1],p[2]]);v.innerHTML=`<div class="card" ${ca(it.th)}>${head}<div class="mut" style="margin-top:6px">Choisis le bon terme</div><div class="big">${p[0]}</div><div class="duel">${opts.map(o=>`<button onclick="exPick2(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="exf"></div></div>`;}
+ else{const d=CAS[it.n];v.innerHTML=`<div class="card" ${ca(it.th)}>${head}<div class="mut" style="margin-top:6px">${it.n}</div><div class="big">${it.x[0]}</div><div class="opts">${d.o.map(o=>`<button onclick="exPick2(this,'${esc(o)}')">${o}</button>`).join("")}</div><div id="exf"></div></div>`;}
+ window.scrollTo(0,0);}
+function exMark(ok){const it=exO[exI];exRes[it.th]=exRes[it.th]||[0,0];exRes[it.th][1]++;if(ok){exS++;exRes[it.th][0]++;}else exW.push(it);}
+window.exSubQ=skip=>{if(exDone)return;const it=exO[exI],a=$("exa").value;if(!skip&&!a.trim())return;exDone=true;const ok=!skip&&check(it.q,a);exMark(ok);
+ $("exf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse.":"Pas tout à fait."}<br><b>Réponse :</b> ${it.q[3]}</div>`;
+ $("exb").innerHTML=`<button class="p" onclick="exNext()">Suivante →</button>${ok||skip?"":`<button class="s" onclick="exOver()">J'avais raison</button>`}`;$("exa").focus();};
+window.exOver=()=>{const it=exO[exI];exS++;exRes[it.th][0]++;exW.pop();exNext();};
+window.exPick2=(btn,o)=>{if(exDone)return;exDone=true;const it=exO[exI],good=it.t==="pg"?it.p[1]:it.x[1],ok=o===good;exMark(ok);
+ [...btn.parentNode.children].forEach(b=>{if(b.textContent===good)b.classList.add("good");else if(b===btn)b.classList.add("bad");});
+ $("exf").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"Bonne réponse.":"C'était : <b>"+good+"</b>"}${it.t==="pg"?`<div class="tip">${it.p[3]}</div>`:""}</div><button class="p" id="exn" onclick="exNext()">Suivante →</button>`;$("exn").focus();};
+window.exNext=()=>{exI++;exRender();};
+function exEnd(){const pct=Math.round(exS/exO.length*100);const rows=Object.keys(COL).filter(k=>exRes[k]).map(k=>{const [a,b]=exRes[k],p=Math.round(a/b*100);return `<tr><td style="color:${COL[k]}">${COLN[k]}</td><td>${a}/${b}</td><td style="width:45%"><div class="bar" style="margin:6px 0"><div style="width:${p}%;background:${COL[k]}"></div></div></td><td>${p} %</td></tr>`;}).join("");
+ const ans=it=>it.t==="q"?`<b>${it.q[1]}</b><br>→ ${it.q[3]}`:it.t==="pg"?`${it.p[0]} → <b>${it.p[1]}</b>`:`${it.x[0]} → <b>${it.x[1]}</b>`;
+ $("v-exam").innerHTML=`<div class="card"><h2>Résultat : ${exS}/${exO.length} (${pct} %)</h2><p>${pct>=85?"Solide. Refais tes erreurs et t'es prêt.":pct>=65?"Pas pire. Concentre-toi sur les blocs les plus bas ci-dessous.":"Retourne à la fiche des blocs les plus bas, puis refais un examen blanc."}</p>
+ <h3>Par bloc de matière</h3><table>${rows}</table>
+ ${exW.length?`<h3>À revoir (${exW.length})</h3><ul class="err">${exW.map(it=>`<li ${ca(it.th)}><span class="tag">${COLN[it.th]}</span> ${ans(it)}</li>`).join("")}</ul><button class="p" onclick="exStart(exW.slice())">Refaire seulement mes erreurs</button>`:""}
+ <button class="s" onclick="exHome()">Nouvel examen blanc</button></div>`;window.scrollTo(0,0);}
+exHome();
+
+show("plan");
+
+</script>
+</body></html>
